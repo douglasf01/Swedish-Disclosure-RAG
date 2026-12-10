@@ -1,7 +1,7 @@
 import numpy as np
 
 from disclosures.index import Index, build, chunk_release, chunk_report, split_text
-from disclosures.retrieve import Filters
+from disclosures.retrieve import Filters, Retriever
 
 from .conftest import RELEASES, REPORTS, HashEmbedder, release
 
@@ -43,6 +43,27 @@ def test_filters_by_company_and_category(retriever):
     hits = retriever.search("Alfa", filters=Filters(category="insider"))
     assert [h.chunk.release_id for h in hits] == [3]
     assert retriever.search("Alfa", filters=Filters(as_of="2020-01-01")) == []
+
+
+def test_latest_lists_documents_newest_first(retriever):
+    assert [c.release_id for c in retriever.latest()] == [3, 2, 1]
+    assert [c.release_id for c in retriever.latest(k=1)] == [3]
+
+
+def test_latest_gives_one_opening_passage_per_document():
+    long = release(5, "Epsilon AB", "Epsilon rapporterar", "2026-10-01T07:00:00Z", "rad\n" * 400)
+    many = [*RELEASES, long]
+    embedder = HashEmbedder()
+    r = Retriever(build(chunks(many), embedder), embedder)
+    (newest, *rest) = r.latest()
+    assert len(chunks([long])) > 1 and newest.id == "5-1"
+    assert [c.release_id for c in rest] == [3, 2, 1]
+
+
+def test_latest_applies_the_filters(retriever):
+    assert [c.release_id for c in retriever.latest(filters=Filters(as_of="2026-08-01"))] == [2, 1]
+    assert [c.release_id for c in retriever.latest(filters=Filters(company="alfa"))] == [3, 1]
+    assert retriever.latest(filters=Filters(as_of="2020-01-01")) == []
 
 
 def test_companies_respects_as_of(retriever):

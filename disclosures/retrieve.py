@@ -1,4 +1,5 @@
-"""Hybrid retrieval over one index, with a hard point-in-time filter.
+"""Hybrid retrieval over one index, with a hard point-in-time filter, and a list of the
+newest documents for questions about the latest ones.
 
 `as_of` is applied before ranking: a passage published after that moment cannot be returned,
 whatever the query says. Evaluation and the live service use the same code path, and the
@@ -48,6 +49,13 @@ class Retriever:
         self.company = np.array([c.company.lower() for c in index.chunks])
         self.category = np.array([c.category.lower() for c in index.chunks])
         self.event = np.array([c.event or "" for c in index.chunks])
+        # The opening passage of every document, newest document first. A report PDF is a
+        # document of its own, so a release with two PDFs has two entries in the reports index.
+        first: dict[tuple[int, str], int] = {}
+        for i, c in enumerate(index.chunks):
+            first.setdefault((c.release_id, c.url), i)
+        by_date = sorted(first.values(), key=lambda i: index.chunks[i].published, reverse=True)
+        self.openings = np.array(by_date, dtype=np.int64)
 
     def mask(self, f: Filters) -> np.ndarray:
         keep = np.ones(len(self.index.chunks), dtype=bool)
@@ -107,6 +115,12 @@ class Retriever:
                 taken[chunk.release_id] = taken.get(chunk.release_id, 0) + 1
                 hits.append(Hit(chunk, float(fused[i])))
         return hits
+
+    def latest(self, k: int = 10, filters: Filters | None = None) -> list[Chunk]:
+        """The opening passage of each of the `k` newest documents that pass `filters`,
+        newest first. `search` ranks by relevance, so it cannot answer "what is the latest"."""
+        keep = self.mask(filters or Filters())
+        return [self.index.chunks[i] for i in self.openings[keep[self.openings]][:k]]
 
     def newest(self) -> str | None:
         """Publication time of the newest passage in the index."""

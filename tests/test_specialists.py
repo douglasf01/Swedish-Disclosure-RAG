@@ -59,6 +59,21 @@ def test_model_until_narrows_the_search(retriever):
     assert {p["published"][:7] for p in tool_result(model)["passages"]} == {"2026-03"}
 
 
+def test_latest_lists_newest_first_and_stops_at_as_of(retriever):
+    model = ScriptedModel(tool_call("latest"), final("Alfa sänker prognosen [P1]."))
+    finding = PressSpecialist(retriever, model).run("Vilket är det senaste pressmeddelandet?")
+    assert [p["source"] for p in tool_result(model)["passages"]] == ["P1", "P2", "P3"]
+    assert finding.answerable and finding.sources[0].release_id == 3
+    assert finding.tool_calls[0]["result"] == "3 passages → P1–P3"
+
+    model = ScriptedModel(tool_call("latest", until="2026-12-31"), final("NO_ANSWER"))
+    PressSpecialist(retriever, model).run("Senaste pressmeddelandet?", as_of="2026-06-30")
+    assert [p["headline"] for p in tool_result(model)["passages"]] == [
+        "Beta förvärvar Gamma",
+        "Alfa byter vd",
+    ]
+
+
 def test_finding_records_rounds_sources_seen_and_tool_results(retriever):
     model = ScriptedModel(
         search(query="Alfa"),

@@ -11,6 +11,8 @@ from langchain_core.language_models import BaseChatModel
 from ..retrieve import Filters, Retriever
 from .base import NO_ANSWER, Sources, Specialist, day_end, tool
 
+LATEST = 10  # documents the latest tool lists
+
 PROMPT = """You are an analyst assistant for {documents} from companies listed on Nasdaq \
 Stockholm. Today's date is {today}. You only know {documents} published up to and \
 including that date.
@@ -22,6 +24,9 @@ never your own knowledge about the companies.
 user's terms when the question is in another language (for example "acting CEO" becomes \
 "tillförordnad vd", "net sales" becomes "nettoomsättning").
 - If a search finds nothing useful, try once more with other words or with a company filter.
+- Search ranks by relevance, not by date. When the question asks for the latest or most \
+recent {documents}, use the latest tool, with a company or category filter if the question \
+names one.
 - Follow every claim with source ids in square brackets, for example [{prefix}3] or \
 [{prefix}2][{prefix}5].
 - If the search results are not enough to answer: reply with {no_answer} on the first line, \
@@ -36,31 +41,32 @@ class DocumentSpecialist(Specialist):
 
     def __init__(self, retriever: Retriever, model: BaseChatModel) -> None:
         self.retriever = retriever
+        filters = {
+            "company": {
+                "type": "string",
+                "description": "Part of a company name, to restrict the results",
+            },
+            "category": {
+                "type": "string",
+                "description": f"Part of the exchange's category, e.g. {self.categories}",
+            },
+            "since": {"type": "string", "description": "Earliest publication date, YYYY-MM-DD"},
+            "until": {"type": "string", "description": "Latest publication date, YYYY-MM-DD"},
+        }
         self.tools = [
             tool(
                 "search",
-                f"Search {self.documents}. Returns passages, each with a source id, company, "
-                "headline and publication time. The query must be in Swedish.",
-                {
-                    "query": {"type": "string", "description": "What to look for"},
-                    "company": {
-                        "type": "string",
-                        "description": "Part of a company name, to restrict the search",
-                    },
-                    "category": {
-                        "type": "string",
-                        "description": f"Part of the exchange's category, e.g. {self.categories}",
-                    },
-                    "since": {
-                        "type": "string",
-                        "description": "Earliest publication date, YYYY-MM-DD",
-                    },
-                    "until": {
-                        "type": "string",
-                        "description": "Latest publication date, YYYY-MM-DD",
-                    },
-                },
+                f"Search {self.documents} by relevance. Returns passages, each with a source "
+                "id, company, headline and publication time. The query must be in Swedish.",
+                {"query": {"type": "string", "description": "What to look for"}} | filters,
                 required=["query"],
+            ),
+            tool(
+                "latest",
+                f"List the {LATEST} newest {self.documents}, newest first, with the opening "
+                "passage of each, its source id, company, headline and publication time.",
+                filters,
+                required=[],
             ),
             tool(
                 "list_companies",
@@ -80,23 +86,25 @@ class DocumentSpecialist(Specialist):
     def call(self, name: str, args: dict, as_of: str | None, sources: Sources) -> dict:
         if name == "list_companies":
             return {"companies": self.retriever.companies(str(args.get("name", "")), as_of=as_of)}
-        if name != "search":
+        if name not in ("search", "latest"):
             return {"error": f"unknown tool {name}"}
 
         # The earlier of the model's `until` and the server's `as_of` wins.
         cutoff = min(filter(None, [day_end(args.get("until")), day_end(as_of)]), default=None)
-        hits = self.retriever.search(
-            str(args.get("query", "")),
-            filters=Filters(
-                as_of=cutoff,
-                since=args.get("since"),
-                company=args.get("company"),
-                category=args.get("category"),
-            ),
+        filters = Filters(
+            as_of=cutoff,
+            since=args.get("since"),
+            company=args.get("company"),
+            category=args.get("category"),
         )
+        if name == "latest":
+            chunks = self.retriever.latest(LATEST, filters=filters)
+        else:
+            hits = self.retriever.search(str(args.get("query", "")), filters=filters)
+            chunks = [hit.chunk for hit in hits]
+
         passages = []
-        for hit in hits:
-            c = hit.chunk
+        for c in chunks:
             source = sources.add(
                 c.id,
                 title=c.headline,

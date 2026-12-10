@@ -9,8 +9,8 @@ It holds data from 1 August 2026 onwards, updated twice every weekday.
 
 | Specialist | Source | How it answers |
 |---|---|---|
-| `press` | Press releases from Nasdaq's company news service | Hybrid search over passages |
-| `reports` | The report PDFs attached to those releases | Hybrid search over passages, cited by page |
+| `press` | Press releases from Nasdaq's company news service | Hybrid search over passages, or the newest releases first |
+| `reports` | The report PDFs attached to those releases | Hybrid search over passages, or the newest reports first, cited by page |
 | `insider` | Insider trades from Finansinspektionen's register | Writes SQL against a table |
 
 > "Vilken soliditet redovisade MEKO efter tredje kvartalet 2026, och har vd köpt aktier i
