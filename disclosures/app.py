@@ -20,6 +20,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from .agents import Assistant
+from .agents.base import today
+from .agents.graph import Step
 from .config import Settings
 from .index import CORPORA
 from .retrieve import Filters, Retriever
@@ -33,6 +35,15 @@ DATE = r"^\d{4}-\d{2}-\d{2}$"
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     as_of: str | None = Field(default=None, pattern=DATE, description="Answer as of this date")
+
+
+def step(s: Step) -> dict:
+    """The supervisor's or the judge's part in an answer, as the client draws it."""
+    return {
+        "ran": s.ran,
+        "latency_ms": s.latency_ms,
+        "tokens": {"in": s.tokens_in, "out": s.tokens_out},
+    }
 
 
 class Limiter:
@@ -146,19 +157,34 @@ def create_app(
             as_of=body.as_of,
             model=cfg.llm_model,
         )
+        # The parallel specialists finish in any order. The client draws them in team order.
+        findings = sorted(ans.findings, key=lambda f: ans.team.index(f.specialist))
         return {
             "answer": ans.text,
             "answerable": ans.answerable,
             "citations": [asdict(s) for s in ans.citations],
+            "as_of": today(body.as_of),
+            "team": ans.team,
+            "supervisor": step(ans.supervisor),
             "specialists": [
                 {
                     "name": f.specialist,
                     "question": f.question,
                     "answerable": f.answerable,
+                    # A finding without an answer is uncited text, which the judge never
+                    # sees either, so only its absence is shown.
+                    "text": f.text if f.answerable else "",
                     "tool_calls": f.tool_calls,
+                    "cited": [s.id for s in f.sources],
+                    "seen": f.seen,
+                    "rounds": f.rounds,
+                    "stopped_early": f.stopped_early,
+                    "latency_ms": f.latency_ms,
+                    "tokens": {"in": f.usage.tokens_in, "out": f.usage.tokens_out},
                 }
-                for f in ans.findings
+                for f in findings
             ],
+            "judge": step(ans.judge),
             "latency_ms": ans.latency_ms,
             "tokens": {"in": ans.tokens_in, "out": ans.tokens_out},
             "cost_usd": cost,

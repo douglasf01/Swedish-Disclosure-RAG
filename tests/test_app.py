@@ -23,7 +23,30 @@ def test_ask_returns_answer_citations_and_cost(retriever):
     assert body["tokens"] == {"in": 400, "out": 50} and body["cost_usd"] > 0
     (asked,) = body["specialists"]
     assert asked["name"] == "press" and asked["answerable"]
-    assert asked["tool_calls"] == [{"name": "search", "args": {"query": "förvärv Gamma"}}]
+    assert asked["tool_calls"] == [
+        {"name": "search", "args": {"query": "förvärv Gamma"}, "result": "3 passages → P1–P3"}
+    ]
+
+
+def test_ask_returns_the_flow_of_the_answer(retriever):
+    replies = [search(query="förvärv Gamma"), final("Beta förvärvar Gamma för 400 MSEK [P1].")]
+    with client(retriever, replies) as c:
+        body = c.post("/ask", json={"question": "Vad köper Beta?", "as_of": "2026-12-31"}).json()
+    assert body["as_of"] == "2026-12-31" and body["team"] == ["press"]
+    # One specialist: nothing to route and nothing to combine, so no model call for either.
+    assert not body["supervisor"]["ran"] and not body["judge"]["ran"]
+    (asked,) = body["specialists"]
+    assert asked["text"] == "Beta förvärvar Gamma för 400 MSEK [P1]."
+    assert (asked["cited"], asked["seen"], asked["rounds"]) == (["P1"], 3, 1)
+    assert asked["tokens"] == {"in": 400, "out": 50} and asked["latency_ms"] >= 0
+
+
+def test_a_finding_without_an_answer_shows_no_text(retriever):
+    replies = [search(query="utdelning"), final("NO_ANSWER\nUtdelningen är 5 kronor, tror jag.")]
+    with client(retriever, replies) as c:
+        body = c.post("/ask", json={"question": "Vad blir utdelningen?"}).json()
+    (asked,) = body["specialists"]
+    assert not asked["answerable"] and asked["text"] == "" and asked["cited"] == []
 
 
 def test_ask_validates_input(retriever):

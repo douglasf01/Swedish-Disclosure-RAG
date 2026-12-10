@@ -1,7 +1,7 @@
 """Each specialist on its own: the tool loop, the two enforced rules, and its tools."""
 
 from disclosures.agents import REFUSAL, InsiderSpecialist, PressSpecialist, ReportsSpecialist
-from disclosures.agents.base import MAX_STEPS
+from disclosures.agents.base import MAX_STEPS, outcome
 
 from .conftest import ScriptedModel, final, search, tool_call, tool_result
 
@@ -57,6 +57,27 @@ def test_model_until_narrows_the_search(retriever):
     model = ScriptedModel(search(query="Alfa", until="2026-03-31"), final("NO_ANSWER"))
     PressSpecialist(retriever, model).run("Vad hände i Alfa under första kvartalet?")
     assert {p["published"][:7] for p in tool_result(model)["passages"]} == {"2026-03"}
+
+
+def test_finding_records_rounds_sources_seen_and_tool_results(retriever):
+    model = ScriptedModel(
+        search(query="Alfa"),
+        search(query="Alfa"),
+        final("Alfa bytte vd [P1]."),
+    )
+    finding = PressSpecialist(retriever, model).run("Vad har hänt i Alfa?")
+    assert finding.rounds == 2 and finding.seen == 3 and finding.latency_ms >= 0
+    results = [call["result"] for call in finding.tool_calls]
+    assert results == ["3 passages → P1–P3", "3 passages, all seen before"]
+
+
+def test_outcome_describes_each_kind_of_result():
+    passages = {"passages": [{}] * 8}
+    assert outcome(passages, [f"R{i}" for i in range(9, 13)]) == "8 passages, 4 new → R9–R12"
+    assert outcome({"passages": [], "note": "nothing matched"}, []) == "0 passages"
+    assert outcome({"source": "I2", "rows": [{}, {}]}, ["I2"]) == "2 rows → I2"
+    assert outcome({"companies": ["Alfa AB"]}, []) == "1 company"
+    assert outcome({"error": "only SELECT is allowed"}, []) == "error: only SELECT is allowed"
 
 
 def test_stops_after_max_steps(retriever):

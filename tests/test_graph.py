@@ -55,6 +55,9 @@ def test_only_the_chosen_specialist_runs_and_its_finding_is_the_answer(team):
     assert models["reports"].sent == [] and models["insider"].sent == []
     assert len(models["lead"].sent) == 1  # one specialist asked: nothing for the judge to combine
     assert (ans.tokens_in, ans.tokens_out) == (50 + 400, 5 + 50)
+    assert ans.team == ["press", "reports", "insider"]
+    assert ans.supervisor.ran and (ans.supervisor.tokens_in, ans.supervisor.tokens_out) == (50, 5)
+    assert not ans.judge.ran and ans.judge.tokens_in == 0
 
 
 def test_each_specialist_gets_its_own_question(team):
@@ -84,6 +87,7 @@ def test_judge_combines_findings_and_keeps_their_sources(team):
     brief = models["lead"].sent[1][1].content  # what the judge was shown
     assert "[P1] Alfa AB, Alfa sänker prognosen, 2026-09-10" in brief and "[I1]" in brief
     assert ans.tokens_in == 50 + 400 + 400 + 300
+    assert ans.judge.ran and ans.judge.tokens_in == 300 and ans.judge.latency_ms >= 0
 
 
 def test_judge_answer_must_cite_what_the_specialists_cited(team):
@@ -146,3 +150,4 @@ def test_a_single_specialist_needs_no_supervisor_and_no_judge(retriever):
     assistant = Assistant([PressSpecialist(retriever, ScriptedModel(*PRESS_ANSWER))], lead)
     ans = assistant.answer("Har Alfa sänkt prognosen?")
     assert ans.answerable and lead.sent == []
+    assert not ans.supervisor.ran and not ans.judge.ran

@@ -44,6 +44,7 @@ class Verdict:
     answerable: bool
     citations: list[Source] = field(default_factory=list)
     usage: Usage = field(default_factory=Usage)
+    combined: bool = False  # the model wrote the answer from several findings
 
 
 def _brief(finding: Finding) -> str:
@@ -77,7 +78,7 @@ class Judge:
                 HumanMessage(f"Question: {question}\n\n{briefs}"),
             ]
         )
-        verdict = Verdict("", answerable=False)
+        verdict = Verdict("", answerable=False, combined=True)
         verdict.usage.count(reply)
         cited = [s for f in answered for s in f.sources]
         verdict.text, verdict.answerable, verdict.citations = check_citations(

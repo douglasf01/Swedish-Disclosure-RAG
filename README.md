@@ -4,7 +4,8 @@ An analyst assistant for companies listed on Nasdaq Stockholm. A supervisor send
 question to the specialists it needs, and a judge combines their findings into one answer
 with a source for every claim. Questions can be in Swedish or English.
 
-Live demo: https://disclosures-api-bgfm7xmzdq-lz.a.run.app (limited to 50 questions per day)
+Live demo: https://disclosures-api-bgfm7xmzdq-lz.a.run.app (limited to 50 questions per day).
+It holds data from 1 August 2026 onwards, updated twice every weekday.
 
 | Specialist | Source | How it answers |
 |---|---|---|
@@ -48,6 +49,11 @@ The chosen specialists run in parallel, each in a loop of at most five rounds of
 calls. A question for one specialist skips the judge. The graph is built with LangGraph and
 the model is Gemini. There is no database server and no vector database: each index is two
 files that the service loads into memory.
+
+Under each answer the web client draws how it was made: which specialists the supervisor
+asked and with what question, each specialist's searches or SQL with what they returned,
+and what the judge combined. Selecting a step shows its details, with its time and tokens.
+`POST /ask` returns all of it, so the picture needs no extra model calls.
 
 Three rules are enforced in code, not in the prompts:
 

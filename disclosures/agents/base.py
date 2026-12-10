@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
@@ -81,9 +82,12 @@ class Finding:
     text: str
     answerable: bool
     sources: list[Source] = field(default_factory=list)  # the sources the text cites
-    tool_calls: list[dict] = field(default_factory=list)  # {"name": ..., "args": ...}
+    tool_calls: list[dict] = field(default_factory=list)  # {"name", "args", "result"}
     usage: Usage = field(default_factory=Usage)
     stopped_early: bool = False  # ran out of steps while still calling tools
+    rounds: int = 0  # replies in which the model called tools
+    seen: int = 0  # sources the tools showed the model, cited or not
+    latency_ms: int = 0
 
 
 def tool(name: str, description: str, properties: dict, required: list[str]) -> dict:
@@ -131,6 +135,31 @@ def check_citations(text: str, sources: list[Source]) -> tuple[str, bool, list[S
     return text, True, valid
 
 
+def outcome(result: dict, new: list[str]) -> str:
+    """What one tool call returned, in a few words, such as "8 passages, 4 new → P9–P12".
+
+    `new` holds the ids of the sources the call registered. The web client shows this text
+    under each tool call in its picture of how an answer was made.
+    """
+    if "error" in result:
+        return f"error: {result['error']}"[:200]
+    if "companies" in result:
+        n = len(result["companies"])
+        return f"{n} {'company' if n == 1 else 'companies'}"
+    noun = "passage" if "passages" in result else "row" if "rows" in result else ""
+    if not noun:
+        return ""
+    items = result["passages" if noun == "passage" else "rows"]
+    text = f"{len(items)} {noun}{'' if len(items) == 1 else 's'}"
+    if noun == "passage" and 0 < len(new) < len(items):
+        text += f", {len(new)} new"
+    if new:
+        text += f" → {new[0] if len(new) == 1 else f'{new[0]}–{new[-1]}'}"
+    elif items:
+        text += ", all seen before"
+    return text
+
+
 class Specialist:
     """A model with tools over one data source. Subclasses supply the prompt and the tools."""
 
@@ -150,6 +179,7 @@ class Specialist:
         raise NotImplementedError
 
     def run(self, question: str, as_of: str | None = None) -> Finding:
+        started = time.monotonic()
         sources = Sources(self.name, self.prefix)
         finding = Finding(self.name, question, text="", answerable=False)
         messages = [SystemMessage(self.system_prompt(today(as_of))), HumanMessage(question)]
@@ -159,12 +189,17 @@ class Specialist:
             finding.usage.count(reply)
             if not reply.tool_calls:
                 break
+            finding.rounds += 1
             messages.append(reply)
             for call in reply.tool_calls:
+                before = len(sources.by_key)
                 result = self.call(call["name"], call["args"], as_of, sources)
+                new = [s.id for s in sources.all()[before:]]
                 content = json.dumps(result, ensure_ascii=False)
                 messages.append(ToolMessage(content, tool_call_id=call["id"]))
-                finding.tool_calls.append({"name": call["name"], "args": call["args"]})
+                finding.tool_calls.append(
+                    {"name": call["name"], "args": call["args"], "result": outcome(result, new)}
+                )
             reply = self.model.invoke(messages)
         else:
             finding.usage.count(reply)
@@ -173,4 +208,6 @@ class Specialist:
         finding.text, finding.answerable, finding.sources = check_citations(
             str(reply.text), sources.all()
         )
+        finding.seen = len(sources.by_key)
+        finding.latency_ms = int((time.monotonic() - started) * 1000)
         return finding

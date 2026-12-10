@@ -25,14 +25,30 @@ from .judge import Judge, Verdict
 from .supervisor import Assignment, Supervisor
 
 
+@dataclass
+class Step:
+    """The supervisor's or the judge's part in one answer, for the web client's picture of it."""
+
+    ran: bool  # False when there was nothing to route or combine, so no model was called
+    latency_ms: int = 0
+    tokens_in: int = 0
+    tokens_out: int = 0
+
+
+def timed(started: float) -> int:
+    return int((time.monotonic() - started) * 1000)
+
+
 class State(TypedDict, total=False):
     question: str
     as_of: str | None
     assignments: list[Assignment]
+    planning: Step
     # Written by several nodes in the same step, so new values are appended, not assigned.
     findings: Annotated[list[Finding], operator.add]
     usage: Annotated[list[Usage], operator.add]
     verdict: Verdict
+    judging: Step
 
 
 class Task(TypedDict):
@@ -51,6 +67,9 @@ class Answer:
     tokens_in: int = 0
     tokens_out: int = 0
     latency_ms: int = 0
+    team: list[str] = field(default_factory=list)  # every specialist the supervisor could ask
+    supervisor: Step = field(default_factory=lambda: Step(ran=False))
+    judge: Step = field(default_factory=lambda: Step(ran=False))
 
 
 class Assistant:
@@ -79,8 +98,11 @@ class Assistant:
         return graph.compile()
 
     def _plan(self, state: State) -> dict:
+        started = time.monotonic()
         assignments, usage = self.supervisor.plan(state["question"], today(state["as_of"]))
-        return {"assignments": assignments, "usage": [usage]}
+        ran = len(self.specialists) > 1
+        step = Step(ran, timed(started), usage.tokens_in, usage.tokens_out)
+        return {"assignments": assignments, "usage": [usage], "planning": step}
 
     @staticmethod
     def _dispatch(state: State) -> list[Send]:
@@ -99,8 +121,11 @@ class Assistant:
         return node
 
     def _rule(self, state: State) -> dict:
+        started = time.monotonic()
         verdict = self.judge.rule(state["question"], today(state["as_of"]), state["findings"])
-        return {"verdict": verdict, "usage": [verdict.usage]}
+        u = verdict.usage
+        step = Step(verdict.combined, timed(started), u.tokens_in, u.tokens_out)
+        return {"verdict": verdict, "usage": [verdict.usage], "judging": step}
 
     def answer(self, question: str, as_of: str | None = None) -> Answer:
         started = time.monotonic()
@@ -113,5 +138,8 @@ class Assistant:
             findings=state["findings"],
             tokens_in=sum(u.tokens_in for u in state["usage"]),
             tokens_out=sum(u.tokens_out for u in state["usage"]),
-            latency_ms=int((time.monotonic() - started) * 1000),
+            latency_ms=timed(started),
+            team=list(self.specialists),
+            supervisor=state["planning"],
+            judge=state["judging"],
         )

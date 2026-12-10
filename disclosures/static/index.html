@@ -5,15 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swedish Disclosure RAG</title>
 <style>
-  :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#dedbd2; --accent:#0b5d4a; --card:#fff; }
+  :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#dedbd2; --accent:#0b5d4a; --card:#fff;
+    --soft:#f4f2ec; --pick:#eef5f2; --wire:#8a8378; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#161614; --fg:#ecebe6; --muted:#9b9a94; --line:#33322e; --accent:#6fcfb5; --card:#1e1e1b; }
+    :root { --bg:#161614; --fg:#ecebe6; --muted:#9b9a94; --line:#33322e; --accent:#6fcfb5; --card:#1e1e1b;
+      --soft:#262622; --pick:#1d2f29; --wire:#77746c; }
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, sans-serif; }
   main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; }
-  p.lead { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 1.15rem; margin: 36px 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 12px; }
+  p.coverage { color: var(--muted); font-size: .85rem; margin: 0 0 24px; }
   form { display:grid; gap:12px; }
   textarea, input { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line);
     border-radius:8px; padding:10px 12px; width:100%; }
@@ -22,6 +26,7 @@
   button { font:inherit; font-weight:600; background:var(--accent); color:var(--bg); border:0;
     border-radius:8px; padding:10px 20px; cursor:pointer; }
   button:disabled { opacity:.5; cursor:wait; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   #answer { white-space:pre-wrap; margin:28px 0 8px; }
   #meta { color:var(--muted); font-size:.85rem; }
   ol { padding-left: 0; list-style:none; display:grid; gap:10px; }
@@ -29,7 +34,43 @@
   li b { color:var(--accent); }
   li small { color:var(--muted); display:block; }
   li p { margin:6px 0 0; font-size:.9rem; color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; }
+  li .head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
   a { color:var(--accent); }
+
+  /* How an answer was made: a diagram of the steps, and a panel for the one selected. */
+  p.hint { color: var(--muted); font-size: .85rem; margin: 0 0 16px; }
+  .scroll { overflow-x: auto; }
+  .flow { position: relative; display: grid; gap: 48px; min-width: 340px; }
+  .flow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .flow svg path { fill: none; stroke: var(--wire); stroke-width: 2; stroke-linecap: round; }
+  .flow svg path.tip { fill: var(--wire); stroke: none; }
+  .tier { position: relative; display: flex; justify-content: center; }
+  .tier.lanes { display: grid; gap: 24px; }
+  .node { position: relative; width: 296px; max-width: 100%; padding: 8px 12px; font: inherit; font-size: 14px;
+    line-height: 20px; color: inherit; text-align: center; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; }
+  .lanes .node { width: auto; min-height: 96px; display: flex; align-items: center; justify-content: center; }
+  .node.end { background: var(--soft); }
+  .node.off { background: transparent; border-style: dashed; color: var(--muted); }
+  button.node[aria-pressed="true"] { border: 2px solid var(--accent); padding: 7px 11px; background: var(--pick); }
+  button.node.off[aria-pressed="true"] { border-style: dashed; }
+  .step { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .step-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+  .step h3 { margin: 0; font-size: 1.1rem; }
+  .step-head span, .line small { color: var(--muted); font-size: .85rem; }
+  .block { margin-top: 16px; display: grid; gap: 6px; }
+  .block .label { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .line { display: grid; gap: 2px; }
+  .line p { margin: 0; font-size: .95rem; white-space: pre-wrap; }
+  .line pre { margin: 0; padding: 8px 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 6px;
+    white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  @media (max-width: 560px) {
+    .tier.lanes { gap: 10px; }
+    .lanes .node { padding: 8px 6px; font-size: 13px; line-height: 18px; }
+    .lanes button.node[aria-pressed="true"] { padding: 7px 5px; }
+  }
+  button.via { font-size: .8rem; color: var(--accent); background: var(--pick); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 14px; min-height: 36px; }
 </style>
 </head>
 <body>
@@ -37,10 +78,12 @@
   <h1>Swedish Disclosure RAG</h1>
   <p class="lead">Ask about companies listed on Nasdaq Stockholm. Three specialists answer from
     their own source: press releases, financial reports and the insider-trade register. A judge
-    combines what they find. The sources are in Swedish; you can ask in Swedish or English. Every
-    answer links to what it is based on.</p>
+    combines what they find. The sources are in Swedish, and you can ask in Swedish or English.
+    Every answer links to what it is based on.</p>
+  <p class="coverage">Data from 1 August 2026, updated twice every weekday (09:30 and 19:30
+    Stockholm time).<span id="newest"></span></p>
   <form id="f">
-    <textarea id="q" rows="3" required minlength="3" maxlength="500"
+    <textarea id="q" rows="3" required minlength="3" maxlength="500" aria-label="Question"
       placeholder="Vad var nettoomsättningen i MEKO under tredje kvartalet, och har ledningen köpt aktier sedan rapporten?"></textarea>
     <div class="row">
       <label>Answer as of date (optional)<input type="date" id="asof"></label>
@@ -49,36 +92,281 @@
   </form>
   <div id="answer"></div>
   <div id="meta"></div>
+  <section id="flow" hidden>
+    <h2>How this answer was made</h2>
+    <p class="hint">Each box is one model call. Select one to see what it was asked, the tools it
+      called and what it passed on. The supervisor gives each chosen specialist its own question,
+      and they run in parallel. Dashed boxes were not needed for this question.</p>
+    <div class="scroll"><div class="flow" id="diagram"></div></div>
+    <section class="step" id="step" aria-live="polite"></section>
+  </section>
+  <h2 id="sources" hidden>Sources</h2>
   <ol id="cites"></ol>
 </main>
 <script>
-const $ = id => document.getElementById(id);
-const KINDS = {press: "press release", reports: "report", insider: "insider register"};
+const $ = id => document.getElementById(id)
+const KINDS = {press: "press release", reports: "report", insider: "insider register"}
+const TOOLS = {
+  search: ["search", "searches"],
+  list_companies: ["name lookup", "name lookups"],
+  query_trades: ["SQL query", "SQL queries"],
+}
+const SVG = "http://www.w3.org/2000/svg"
+
+let shown = null  // the last answer, with the question it answers
+let picked = "supervisor"  // the step whose panel is open
+
+function el(tag, props = {}, ...kids) {
+  const node = Object.assign(document.createElement(tag), props)
+  node.append(...kids)
+  return node
+}
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
+const secs = ms => `${(ms / 1000).toFixed(1)} s`
+const tokens = step => (step.tokens.in + step.tokens.out).toLocaleString("en-US")
+const status = s => s.stopped_early ? "stopped early" : s.answerable ? "answered" : "no finding"
+const cites = ids => ids.length ? `cites ${ids.join(", ")}` : "cites nothing"
+const capital = text => text.charAt(0).toUpperCase() + text.slice(1)
+
+function toolSummary(calls) {
+  const counts = new Map()
+  for (const c of calls) counts.set(c.name, (counts.get(c.name) || 0) + 1)
+  if (!counts.size) return "no tool calls"
+  return Array.from(counts, ([name, n]) => plural(n, ...(TOOLS[name] || [name, name]))).join(" · ")
+}
+
+function callText(c) {
+  if (c.args.sql) return c.args.sql
+  const args = Object.entries(c.args).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", ")
+  return `${c.name}(${args})`
+}
+
+// A box in the diagram: a bold name and the rest of its first line, then more lines.
+// With a key it is a button that opens that step's panel.
+function box(name, first, lines, {key = "", off = false, end = false} = {}) {
+  const label = el("span", {}, el("b", {textContent: name}), first ? ` · ${first}` : "")
+  for (const line of lines) label.append(el("br"), line)
+  const classes = ["node", off ? "off" : "", end ? "end" : ""].filter(Boolean).join(" ")
+  const node = el(key ? "button" : "div", {className: classes}, label)
+  if (key) {
+    node.type = "button"
+    node.dataset.key = key
+    node.setAttribute("aria-pressed", String(key === picked))
+    node.addEventListener("click", () => pick(key))
+  }
+  return node
+}
+
+function drawFlow() {
+  const d = shown
+  const byName = new Map(d.specialists.map(s => [s.name, s]))
+  const answered = d.specialists.filter(s => s.answerable)
+  const tier = node => el("div", {className: "tier"}, node)
+
+  const lanes = el("div", {className: "tier lanes"})
+  lanes.style.gridTemplateColumns = `repeat(${d.team.length}, minmax(0, 1fr))`
+  for (const name of d.team) {
+    const s = byName.get(name)
+    if (!s) lanes.append(box(name, "", ["not asked"], {off: true}))
+    else lanes.append(box(name, status(s), [toolSummary(s.tool_calls), `${cites(s.cited)} · ${secs(s.latency_ms)}`], {key: name}))
+  }
+  const routed = d.supervisor.ran
+    ? `chose ${d.specialists.length} of ${d.team.length} specialists · ${secs(d.supervisor.latency_ms)}`
+    : "not needed: one specialist"
+  const judged = d.judge.ran
+    ? `answer from ${plural(answered.length, "finding", "findings")} · ${secs(d.judge.latency_ms)}`
+    : d.specialists.length === 1 ? "not needed: one specialist" : "not needed: nothing to combine"
+  const ids = d.citations.map(c => c.id).join(", ")
+
+  $("diagram").replaceChildren(
+    document.createElementNS(SVG, "svg"),
+    tier(box("Question", `as of ${d.as_of}`, [], {end: true})),
+    tier(box("Supervisor", "", [routed], {key: "supervisor", off: !d.supervisor.ran})),
+    lanes,
+    tier(box("Judge", "", [judged], {key: "judge", off: !d.judge.ran})),
+    tier(box("Answer", ids ? `cites ${ids}` : "a refusal", [`${secs(d.latency_ms)} in all`], {end: true})),
+  )
+  wire()
+}
+
+// Draws the lines between the boxes from where they ended up, so they follow any width.
+function wire() {
+  const diagram = $("diagram")
+  const svg = diagram.querySelector("svg")
+  if (!svg || !shown || $("flow").hidden) return
+  const frame = diagram.getBoundingClientRect()
+  const place = node => {
+    const r = node.getBoundingClientRect()
+    return {x: r.left - frame.left + r.width / 2, top: r.top - frame.top, bottom: r.bottom - frame.top}
+  }
+  const tiers = Array.from(diagram.querySelectorAll(".tier"))
+  const [question, supervisor, , judge, answer] = tiers.map(t => place(t.firstElementChild))
+  const row = place(tiers[2])
+  const asked = Array.from(tiers[2].children).filter(n => n.tagName === "BUTTON").map(place)
+  const xs = asked.map(p => p.x)
+
+  const lines = []
+  const heads = []
+  const line = (x1, y1, x2, y2) => lines.push(`M ${x1} ${y1} L ${x2} ${y2}`)
+  const arrow = (x, from, to) => {
+    line(x, from, x, to - 8)
+    heads.push(`M ${x - 5} ${to - 10} L ${x + 5} ${to - 10} L ${x} ${to - 1} Z`)
+  }
+  arrow(question.x, question.bottom, supervisor.top)
+  const out = (supervisor.bottom + row.top) / 2
+  line(supervisor.x, supervisor.bottom, supervisor.x, out)
+  line(Math.min(supervisor.x, ...xs), out, Math.max(supervisor.x, ...xs), out)
+  for (const p of asked) arrow(p.x, out, p.top)
+  const back = (row.bottom + judge.top) / 2
+  for (const p of asked) line(p.x, p.bottom, p.x, back)
+  line(Math.min(judge.x, ...xs), back, Math.max(judge.x, ...xs), back)
+  arrow(judge.x, back, judge.top)
+  arrow(judge.x, judge.bottom, answer.top)
+
+  svg.setAttribute("aria-hidden", "true")
+  svg.innerHTML = lines.map(p => `<path d="${p}"/>`).join("") + heads.map(p => `<path class="tip" d="${p}"/>`).join("")
+}
+
+function supervisorStep(d) {
+  const asked = new Map(d.specialists.map(s => [s.name, s.question]))
+  const plan = d.team.map(name => ({text: `${name}: ${asked.has(name) ? asked.get(name) : "not asked"}`}))
+  const blocks = [
+    {label: "Question it got", lines: [{text: d.question}]},
+    {label: "Plan it made", lines: plan},
+  ]
+  if (!d.supervisor.ran) {
+    blocks.push({label: "Why no model call", lines: [{text: "Only one specialist is set up, so it got the question as it was."}]})
+  }
+  const meta = d.supervisor.ran ? `${secs(d.supervisor.latency_ms)} · ${tokens(d.supervisor)} tokens` : "no model call"
+  return {title: "Supervisor", meta, blocks}
+}
+
+function specialistStep(d, s) {
+  const calls = s.tool_calls.map(c => ({code: true, text: callText(c), note: c.result}))
+  const blocks = [
+    {label: "Its question", lines: [{text: s.question}]},
+    {label: "Tool calls", lines: calls.length ? calls : [{text: "None."}]},
+  ]
+  if (s.answerable) {
+    blocks.push({label: d.judge.ran ? "Handed to the judge" : "Its answer, passed on as it was", lines: [{text: s.text}]})
+  } else {
+    blocks.push({label: "No finding", lines: [{text: "It found nothing it could cite, so it passed on no finding."}]})
+  }
+  if (s.stopped_early) {
+    blocks.push({label: "Stopped early", lines: [{text: "It used all five rounds of tool calls without finishing."}]})
+  }
+  blocks.push({label: "Point in time", lines: [{text: `The server limited every tool call to data published up to ${d.as_of}.`}]})
+  const meta = [
+    secs(s.latency_ms),
+    plural(s.rounds, "round of tool calls", "rounds of tool calls"),
+    `${tokens(s)} tokens`,
+    plural(s.seen, "source seen", "sources seen"),
+  ].join(" · ")
+  return {title: `${capital(s.name)} specialist`, meta, blocks}
+}
+
+function judgeStep(d) {
+  const ids = d.citations.map(c => c.id).join(", ")
+  const check = d.answerable
+    ? `Every source id in the answer (${ids}) was shown to a specialist, so the answer stands.`
+    : "The answer cites no source a specialist was shown, so the user gets a refusal."
+  if (!d.judge.ran) {
+    const why = d.specialists.length === 1
+      ? "Only one specialist was asked, so what it found is passed on as it was."
+      : "No specialist found an answer, so there was nothing to combine."
+    return {title: "Judge", meta: "no model call", blocks: [
+      {label: "Why no model call", lines: [{text: why}]},
+      {label: "Citation check, in code", lines: [{text: check}]},
+      {label: "What the user got", lines: [{text: d.answer}]},
+    ]}
+  }
+  const got = d.specialists.map(s => ({text: s.answerable ? `${s.name}: a finding citing ${s.cited.join(", ")}` : `${s.name}: no finding`}))
+  return {title: "Judge", meta: `${secs(d.judge.latency_ms)} · ${tokens(d.judge)} tokens`, blocks: [
+    {label: "What it got", lines: [{text: "The question, and each specialist's finding with the sources it cites:"}, ...got]},
+    {label: "Citation check, in code", lines: [{text: check}]},
+    {label: "What it wrote", lines: [{text: d.answer}]},
+  ]}
+}
+
+function drawStep() {
+  const d = shown
+  const specialist = d.specialists.find(s => s.name === picked)
+  const step = specialist ? specialistStep(d, specialist) : picked === "judge" ? judgeStep(d) : supervisorStep(d)
+  const line = l => {
+    const wrap = el("div", {className: "line"})
+    wrap.append(l.code ? el("pre", {}, el("code", {textContent: l.text})) : el("p", {textContent: l.text}))
+    if (l.note) wrap.append(el("small", {textContent: l.note}))
+    return wrap
+  }
+  const blocks = step.blocks.map(b => el("div", {className: "block"}, el("div", {className: "label", textContent: b.label}), ...b.lines.map(line)))
+  $("step").replaceChildren(
+    el("div", {className: "step-head"}, el("h3", {textContent: step.title}), el("span", {textContent: step.meta})),
+    ...blocks,
+  )
+}
+
+function pick(key) {
+  picked = key
+  for (const b of $("diagram").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.key === key))
+  drawStep()
+}
+
+function drawSources(d) {
+  for (const c of d.citations) {
+    const b = el("b", {textContent: `[${c.id}] `})
+    const a = el("a", {href: c.url, target: "_blank", rel: "noopener", textContent: c.title})
+    const via = el("button", {type: "button", className: "via", textContent: `via ${c.kind}`})
+    via.setAttribute("aria-label", `Show the ${c.kind} specialist's step`)
+    via.addEventListener("click", () => {
+      pick(c.kind)
+      $("flow").scrollIntoView({behavior: "smooth", block: "start"})
+    })
+    const about = [c.company, c.published.slice(0, 10), KINDS[c.kind] || c.kind, c.page ? `page ${c.page}` : ""]
+    const small = el("small", {textContent: about.filter(Boolean).join(" · ")})
+    $("cites").append(el("li", {}, el("div", {className: "head"}, el("span", {}, b, a), via), small, el("p", {textContent: c.text})))
+  }
+  $("sources").hidden = !d.citations.length
+}
+
+fetch("/health").then(r => r.json()).then(d => {
+  const newest = d.corpora.press && d.corpora.press.newest
+  if (newest) $("newest").textContent = ` Newest press release: ${newest.slice(0, 10)}.`
+}).catch(() => {})
+
+new ResizeObserver(() => wire()).observe($("diagram"))
+
 $("f").addEventListener("submit", async e => {
-  e.preventDefault();
-  $("go").disabled = true; $("answer").textContent = "Searching…"; $("meta").textContent = ""; $("cites").replaceChildren();
+  e.preventDefault()
+  const question = $("q").value
+  $("go").disabled = true
+  $("answer").textContent = "Searching…"
+  $("meta").textContent = ""
+  $("cites").replaceChildren()
+  $("flow").hidden = true
+  $("sources").hidden = true
   try {
-    const r = await fetch("/ask", {method:"POST", headers:{"content-type":"application/json"},
-      body: JSON.stringify({question: $("q").value, as_of: $("asof").value || null})});
-    const d = await r.json();
-    if (!r.ok) { $("answer").textContent = d.detail || "Something went wrong."; return; }
-    $("answer").textContent = d.answer;
-    const asked = d.specialists.map(x => x.name).join(", ");
-    $("meta").textContent = `${(d.latency_ms/1000).toFixed(1)} s · ${d.tokens.in + d.tokens.out} tokens · about $${d.cost_usd.toFixed(4)} · asked: ${asked}`;
-    for (const c of d.citations) {
-      const li = document.createElement("li");
-      const head = document.createElement("div");
-      const b = document.createElement("b"); b.textContent = `[${c.id}] `;
-      const a = document.createElement("a"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = c.title;
-      head.append(b, a);
-      const about = [c.company, c.published.slice(0,10), KINDS[c.kind] || c.kind, c.page ? `page ${c.page}` : ""];
-      const s = document.createElement("small"); s.textContent = about.filter(Boolean).join(" · ");
-      const p = document.createElement("p"); p.textContent = c.text;
-      li.append(head, s, p); $("cites").append(li);
+    const r = await fetch("/ask", {method: "POST", headers: {"content-type": "application/json"},
+      body: JSON.stringify({question, as_of: $("asof").value || null})})
+    const d = await r.json()
+    if (!r.ok) {
+      $("answer").textContent = d.detail || "Something went wrong."
+      return
     }
-  } catch { $("answer").textContent = "Could not reach the service."; }
-  finally { $("go").disabled = false; }
-});
+    $("answer").textContent = d.answer
+    const asked = d.specialists.map(x => x.name).join(", ")
+    $("meta").textContent = `${secs(d.latency_ms)} · ${tokens(d)} tokens · about $${d.cost_usd.toFixed(4)} · asked: ${asked}`
+    shown = {...d, question}
+    picked = "supervisor"
+    $("flow").hidden = false
+    drawFlow()
+    drawStep()
+    drawSources(d)
+  } catch {
+    $("answer").textContent = "Could not reach the service."
+  } finally {
+    $("go").disabled = false
+  }
+})
 </script>
 </body>
 </html>
