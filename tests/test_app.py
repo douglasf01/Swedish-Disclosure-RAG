@@ -55,6 +55,6 @@ def test_search_and_health_need_no_model(retriever):
         assert hits[0]["release_id"] == 2
         assert c.get("/search", params={"q": "x", "corpus": "reports"}).status_code == 404
         assert c.get("/health").json()["corpora"] == {
-            "press": {"passages": 3, "newest": "2026-09-10T16:00:00Z"}
+            "press": {"passages": 3, "newest": "2026-09-10T16:00:00Z", "version": ""}
         }
         assert "Swedish Disclosure RAG" in c.get("/").text

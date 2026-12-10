@@ -1,7 +1,8 @@
 # Two identities, so that the public service can read data but never change it.
 #
 #   runtime   the web service: calls Vertex AI, reads the bucket, queries the warehouse
-#   ingest    the daily job: writes the bucket and replaces the warehouse table
+#   ingest    the daily job: writes the bucket, replaces the warehouse table, and restarts
+#             the web service so that it loads the new indexes
 resource "google_service_account" "runtime" {
   account_id   = "${local.name}-runtime"
   display_name = "Disclosure assistant runtime"
@@ -72,7 +73,13 @@ resource "google_cloud_run_v2_service" "api" {
   }
 
   lifecycle {
-    ignore_changes = [template[0].containers[0].image, client, client_version]
+    # The image is set by each deploy, the label by each restart from the ingestion job.
+    ignore_changes = [
+      template[0].containers[0].image,
+      template[0].labels,
+      client,
+      client_version,
+    ]
   }
   depends_on = [google_project_service.apis]
 }
@@ -111,6 +118,10 @@ resource "google_cloud_run_v2_job" "ingest" {
             value = env.value
           }
         }
+        env {
+          name  = "API_SERVICE" # restarted when the indexes change
+          value = google_cloud_run_v2_service.api.id
+        }
       }
     }
   }
@@ -119,6 +130,22 @@ resource "google_cloud_run_v2_job" "ingest" {
     ignore_changes = [template[0].template[0].containers[0].image, client, client_version]
   }
   depends_on = [google_project_service.apis]
+}
+
+# Each instance of the web service loads the indexes only when it starts, so the job starts
+# a new revision after publishing new ones. Changing a service means acting as the identity
+# it runs as, hence the second grant. Both are limited to this service and its identity.
+resource "google_cloud_run_v2_service_iam_member" "ingest_restarts_api" {
+  name     = google_cloud_run_v2_service.api.name
+  location = var.region
+  role     = "roles/run.developer"
+  member   = google_service_account.ingest.member
+}
+
+resource "google_service_account_iam_member" "ingest_acts_as_runtime" {
+  service_account_id = google_service_account.runtime.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = google_service_account.ingest.member
 }
 
 # Runs the ingestion job twice every weekday, after the morning and evening release peaks.

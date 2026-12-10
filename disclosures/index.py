@@ -11,12 +11,16 @@ There is one index per corpus, each in its own directory:
 Rebuilding reuses the vectors of passages that are already indexed, so the daily job only
 embeds what is new.
 
+An index's version is a fingerprint of its two files. The web service reports the versions
+it has loaded, so the job can tell whether the service has its latest indexes.
+
     uv run python -m disclosures.index [--only press] [--fresh]
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sqlite3
@@ -166,10 +170,21 @@ def corpus_chunks(con: sqlite3.Connection, corpus: str) -> list[Chunk]:
     raise ValueError(f"unknown corpus {corpus!r}")
 
 
+def index_version(index_dir: Path) -> str:
+    """Fingerprint of an index's files: it changes whenever their content does."""
+    digest = hashlib.sha256()
+    for name in FILES:
+        with (index_dir / name).open("rb") as f:
+            while block := f.read(1 << 20):
+                digest.update(block)
+    return digest.hexdigest()[:12]
+
+
 @dataclass
 class Index:
     chunks: list[Chunk]
     vectors: np.ndarray
+    version: str = ""  # of the files it was loaded from, empty when built in memory
 
     @classmethod
     def load(cls, index_dir: Path) -> Index:
@@ -178,7 +193,7 @@ class Index:
         vectors = np.load(index_dir / "embeddings.npy")
         if len(chunks) != len(vectors):
             raise ValueError(f"index is inconsistent: {len(chunks)} chunks, {len(vectors)} vectors")
-        return cls(chunks, vectors)
+        return cls(chunks, vectors, index_version(index_dir))
 
     def save(self, index_dir: Path) -> None:
         index_dir.mkdir(parents=True, exist_ok=True)

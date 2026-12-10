@@ -16,6 +16,7 @@ dependencies = [
     "langchain-google-genai>=4.5.0",
     "pypdf>=7.0.1",
     "google-cloud-bigquery>=3.47.0",
+    "google-cloud-run>=0.16.3",
 ]
 
 [dependency-groups]

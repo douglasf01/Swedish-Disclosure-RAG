@@ -31,6 +31,11 @@ Nasdaq news service ──> press releases ──┐
 Finansinspektionen ───> insider trades ──┘             └──> insider-trade table ─> BigQuery
 ```
 
+The service loads the indexes only when it starts. So after each run the job asks the
+service's `/health` endpoint which index versions it has loaded. If they are not the ones
+just published, the job starts a new revision of the service and waits until it reports
+them. The old revision answers in the meantime.
+
 Answering a question:
 
 ```
@@ -62,7 +67,7 @@ Three rules are enforced in code, not in the prompts:
 | Passages and embeddings (multilingual E5 on CPU) | `disclosures/index.py` |
 | BM25 and dense search with date filters | `disclosures/retrieve.py` |
 | Supervisor, specialists, judge and graph | `disclosures/agents/` |
-| Bucket, warehouse and model adapters | `disclosures/cloud/` |
+| Bucket, warehouse, model and service-restart adapters | `disclosures/cloud/` |
 | API: `POST /ask`, `GET /search`, `GET /health`, web client | `disclosures/app.py` |
 | Daily job | `disclosures/job.py` |
 | Questions and metrics | `evals/` |
@@ -155,8 +160,10 @@ Pushes to `main` deploy through GitHub Actions once `github_repo` is set in
 `.github/workflows/deploy.yml` are filled in. The workflow first runs the retrieval
 evaluation and stops on a low hit rate or a leak.
 
-The service scales to zero and runs at most one instance. It answers six questions per
-minute per address and 50 per day in total (`DAILY_QUESTION_CAP`). Each question costs
+The service keeps one instance warm and runs at most one. It answers six questions per
+minute per address and 50 per day (`DAILY_QUESTION_CAP`). The counts are kept in memory, so
+they start over when the instance restarts, which happens after each ingestion run that
+brings new data. Each question costs
 about 0.2 cents in tokens, and everything else stays inside the free tier at demo traffic.
 Every question is logged as one JSON line that feeds a dashboard of volume, latency and cost.
 

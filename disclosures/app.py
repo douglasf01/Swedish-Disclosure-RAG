@@ -2,7 +2,7 @@
 
 POST /ask      runs the multi-agent assistant
 GET  /search   retrieval only, in one corpus (no model call)
-GET  /health   which indexes are loaded and how fresh they are
+GET  /health   which indexes are loaded, their versions and how fresh they are
 GET  /         a one-page web client
 """
 
@@ -38,8 +38,9 @@ class AskRequest(BaseModel):
 class Limiter:
     """Spending guard for a public endpoint: a per-client rate limit and a daily total.
 
-    Counters live in memory, so they hold per instance. The service runs with at most one
-    instance (see infra/), which makes the daily total a real ceiling.
+    Counters live in memory, so they hold per instance and start over when it restarts,
+    as it does after each ingestion run that brings new indexes. The service runs at most
+    one instance (see infra/), so the daily total holds between restarts.
     """
 
     def __init__(self, per_minute: int, per_day: int) -> None:
@@ -91,8 +92,13 @@ def create_app(
 
     @app.get("/health")
     def health() -> dict:
+        # The ingestion job compares the versions with the indexes it just published.
         corpora = {
-            name: {"passages": len(r.index.chunks), "newest": r.newest()}
+            name: {
+                "passages": len(r.index.chunks),
+                "newest": r.newest(),
+                "version": r.index.version,
+            }
             for name, r in app.state.retrievers.items()
         }
         return {"status": "ok", "corpora": corpora}

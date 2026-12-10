@@ -45,6 +45,10 @@ class Settings:
     # Which specialists the assistant may consult, comma-separated.
     specialists: str = field(default_factory=lambda: _env("SPECIALISTS", "press,reports,insider"))
 
+    # The web service, as projects/PROJECT/locations/REGION/services/NAME. The ingestion job
+    # restarts it when the indexes have changed. Empty = restart nothing (local runs).
+    api_service: str = field(default_factory=lambda: _env("API_SERVICE", ""))
+
     # Spending guards for the public endpoint.
     daily_cap: int = field(default_factory=lambda: int(_env("DAILY_QUESTION_CAP", "50")))
     per_ip_per_min: int = field(default_factory=lambda: int(_env("PER_IP_PER_MINUTE", "6")))

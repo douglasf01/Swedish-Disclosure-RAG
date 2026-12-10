@@ -1,0 +1,399 @@
+[1mdiff --git a/README.md b/README.md[m
+[1mindex 8587566..82ac4d1 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -31,6 +31,11 @@[m [mNasdaq news service ──> press releases ──┐[m
+ Finansinspektionen ───> insider trades ──┘             └──> insider-trade table ─> BigQuery[m
+ ```[m
+ [m
+[32m+[m[32mThe service loads the indexes only when it starts. So after each run the job asks the[m
+[32m+[m[32mservice's `/health` endpoint which index versions it has loaded. If they are not the ones[m
+[32m+[m[32mjust published, the job starts a new revision of the service and waits until it reports[m
+[32m+[m[32mthem. The old revision answers in the meantime.[m
+[32m+[m
+ Answering a question:[m
+ [m
+ ```[m
+[36m@@ -62,7 +67,7 @@[m [mThree rules are enforced in code, not in the prompts:[m
+ | Passages and embeddings (multilingual E5 on CPU) | `disclosures/index.py` |[m
+ | BM25 and dense search with date filters | `disclosures/retrieve.py` |[m
+ | Supervisor, specialists, judge and graph | `disclosures/agents/` |[m
+[31m-| Bucket, warehouse and model adapters | `disclosures/cloud/` |[m
+[32m+[m[32m| Bucket, warehouse, model and service-restart adapters | `disclosures/cloud/` |[m
+ | API: `POST /ask`, `GET /search`, `GET /health`, web client | `disclosures/app.py` |[m
+ | Daily job | `disclosures/job.py` |[m
+ | Questions and metrics | `evals/` |[m
+[36m@@ -155,8 +160,10 @@[m [mPushes to `main` deploy through GitHub Actions once `github_repo` is set in[m
+ `.github/workflows/deploy.yml` are filled in. The workflow first runs the retrieval[m
+ evaluation and stops on a low hit rate or a leak.[m
+ [m
+[31m-The service scales to zero and runs at most one instance. It answers six questions per[m
+[31m-minute per address and 50 per day in total (`DAILY_QUESTION_CAP`). Each question costs[m
+[32m+[m[32mThe service keeps one instance warm and runs at most one. It answers six questions per[m
+[32m+[m[32mminute per address and 50 per day (`DAILY_QUESTION_CAP`). The counts are kept in memory, so[m
+[32m+[m[32mthey start over when the instance restarts, which happens after each ingestion run that[m
+[32m+[m[32mbrings new data. Each question costs[m
+ about 0.2 cents in tokens, and everything else stays inside the free tier at demo traffic.[m
+ Every question is logged as one JSON line that feeds a dashboard of volume, latency and cost.[m
+ [m
+[1mdiff --git a/disclosures/app.py b/disclosures/app.py[m
+[1mindex f1c5e33..7666966 100644[m
+[1m--- a/disclosures/app.py[m
+[1m+++ b/disclosures/app.py[m
+[36m@@ -2,7 +2,7 @@[m
+ [m
+ POST /ask      runs the multi-agent assistant[m
+ GET  /search   retrieval only, in one corpus (no model call)[m
+[31m-GET  /health   which indexes are loaded and how fresh they are[m
+[32m+[m[32mGET  /health   which indexes are loaded, their versions and how fresh they are[m
+ GET  /         a one-page web client[m
+ """[m
+ [m
+[36m@@ -38,8 +38,9 @@[m [mclass AskRequest(BaseModel):[m
+ class Limiter:[m
+     """Spending guard for a public endpoint: a per-client rate limit and a daily total.[m
+ [m
+[31m-    Counters live in memory, so they hold per instance. The service runs with at most one[m
+[31m-    instance (see infra/), which makes the daily total a real ceiling.[m
+[32m+[m[32m    Counters live in memory, so they hold per instance and start over when it restarts,[m
+[32m+[m[32m    as it does after each ingestion run that brings new indexes. The service runs at most[m
+[32m+[m[32m    one instance (see infra/), so the daily total holds between restarts.[m
+     """[m
+ [m
+     def __init__(self, per_minute: int, per_day: int) -> None:[m
+[36m@@ -91,8 +92,13 @@[m [mdef create_app([m
+ [m
+     @app.get("/health")[m
+     def health() -> dict:[m
+[32m+[m[32m        # The ingestion job compares the versions with the indexes it just published.[m
+         corpora = {[m
+[31m-            name: {"passages": len(r.index.chunks), "newest": r.newest()}[m
+[32m+[m[32m            name: {[m
+[32m+[m[32m                "passages": len(r.index.chunks),[m
+[32m+[m[32m                "newest": r.newest(),[m
+[32m+[m[32m                "version": r.index.version,[m
+[32m+[m[32m            }[m
+             for name, r in app.state.retrievers.items()[m
+         }[m
+         return {"status": "ok", "corpora": corpora}[m
+[1mdiff --git a/disclosures/cloud/__init__.py b/disclosures/cloud/__init__.py[m
+[1mindex 96fc620..186ee96 100644[m
+[1m--- a/disclosures/cloud/__init__.py[m
+[1m+++ b/disclosures/cloud/__init__.py[m
+[36m@@ -3,6 +3,7 @@[m
+     storage.BlobStore      copies data files to and from a bucket[m
+     warehouse.Warehouse    runs SQL over the insider-trade table[m
+     llm.chat_model         returns the language model, as a LangChain chat model[m
+[32m+[m[32m    service.ApiService     restarts the web service so that it loads new indexes[m
+ [m
+ Each module holds the interface, today's implementations and a factory that picks one from[m
+ the settings. Porting to another cloud means adding an implementation here and rewriting[m
+[1mdiff --git a/disclosures/config.py b/disclosures/config.py[m
+[1mindex f64408c..a5b5108 100644[m
+[1m--- a/disclosures/config.py[m
+[1m+++ b/disclosures/config.py[m
+[36m@@ -45,6 +45,10 @@[m [mclass Settings:[m
+     # Which specialists the assistant may consult, comma-separated.[m
+     specialists: str = field(default_factory=lambda: _env("SPECIALISTS", "press,reports,insider"))[m
+ [m
+[32m+[m[32m    # The web service, as projects/PROJECT/locations/REGION/services/NAME. The ingestion job[m
+[32m+[m[32m    # restarts it when the indexes have changed. Empty = restart nothing (local runs).[m
+[32m+[m[32m    api_service: str = field(default_factory=lambda: _env("API_SERVICE", ""))[m
+[32m+[m
+     # Spending guards for the public endpoint.[m
+     daily_cap: int = field(default_factory=lambda: int(_env("DAILY_QUESTION_CAP", "50")))[m
+     per_ip_per_min: int = field(default_factory=lambda: int(_env("PER_IP_PER_MINUTE", "6")))[m
+[1mdiff --git a/disclosures/index.py b/disclosures/index.py[m
+[1mindex 557a8fa..988977b 100644[m
+[1m--- a/disclosures/index.py[m
+[1m+++ b/disclosures/index.py[m
+[36m@@ -11,12 +11,16 @@[m [mThere is one index per corpus, each in its own directory:[m
+ Rebuilding reuses the vectors of passages that are already indexed, so the daily job only[m
+ embeds what is new.[m
+ [m
+[32m+[m[32mAn index's version is a fingerprint of its two files. The web service reports the versions[m
+[32m+[m[32mit has loaded, so the job can tell whether the service has its latest indexes.[m
+[32m+[m
+     uv run python -m disclosures.index [--only press] [--fresh][m
+ """[m
+ [m
+ from __future__ import annotations[m
+ [m
+ import argparse[m
+[32m+[m[32mimport hashlib[m
+ import json[m
+ import re[m
+ import sqlite3[m
+[36m@@ -166,10 +170,21 @@[m [mdef corpus_chunks(con: sqlite3.Connection, corpus: str) -> list[Chunk]:[m
+     raise ValueError(f"unknown corpus {corpus!r}")[m
+ [m
+ [m
+[32m+[m[32mdef index_version(index_dir: Path) -> str:[m
+[32m+[m[32m    """Fingerprint of an index's files: it changes whenever their content does."""[m
+[32m+[m[32m    digest = hashlib.sha256()[m
+[32m+[m[32m    for name in FILES:[m
+[32m+[m[32m        with (index_dir / name).open("rb") as f:[m
+[32m+[m[32m            while block := f.read(1 << 20):[m
+[32m+[m[32m                digest.update(block)[m
+[32m+[m[32m    return digest.hexdigest()[:12][m
+[32m+[m
+[32m+[m
+ @dataclass[m
+ class Index:[m
+     chunks: list[Chunk][m
+     vectors: np.ndarray[m
+[32m+[m[32m    version: str = ""  # of the files it was loaded from, empty when built in memory[m
+ [m
+     @classmethod[m
+     def load(cls, index_dir: Path) -> Index:[m
+[36m@@ -178,7 +193,7 @@[m [mclass Index:[m
+         vectors = np.load(index_dir / "embeddings.npy")[m
+         if len(chunks) != len(vectors):[m
+             raise ValueError(f"index is inconsistent: {len(chunks)} chunks, {len(vectors)} vectors")[m
+[31m-        return cls(chunks, vectors)[m
+[32m+[m[32m        return cls(chunks, vectors, index_version(index_dir))[m
+ [m
+     def save(self, index_dir: Path) -> None:[m
+         index_dir.mkdir(parents=True, exist_ok=True)[m
+[1mdiff --git a/disclosures/job.py b/disclosures/job.py[m
+[1mindex 4b36b05..416285a 100644[m
+[1m--- a/disclosures/job.py[m
+[1m+++ b/disclosures/job.py[m
+[36m@@ -5,6 +5,7 @@[m
+ 3. extend each index with the new passages[m
+ 4. replace the warehouse table with the insider trades[m
+ 5. upload the store and the indexes[m
+[32m+[m[32m6. restart the web service if it has not loaded these indexes, and wait until it has[m
+ [m
+ python -m disclosures.job [--since YYYY-MM-DD][m
+ """[m
+[36m@@ -12,15 +13,57 @@[m [mpython -m disclosures.job [--since YYYY-MM-DD][m
+ from __future__ import annotations[m
+ [m
+ import argparse[m
+[32m+[m[32mimport json[m
+[32m+[m[32mimport time[m
+[32m+[m[32mimport urllib.request[m
+[32m+[m[32mfrom collections.abc import Callable[m
+ from datetime import UTC, datetime[m
+ [m
+ from . import ingest, store[m
+[32m+[m[32mfrom .cloud.service import ApiService, api_service[m
+ from .cloud.storage import blob_store[m
+ from .cloud.warehouse import warehouse[m
+ from .config import Settings[m
+[31m-from .index import CORPORA, FastEmbedder, index_files, rebuild[m
+[32m+[m[32mfrom .index import CORPORA, FastEmbedder, index_files, index_version, rebuild[m
+ from .telemetry import log[m
+ [m
+[32m+[m[32mPOLL_SECONDS = 15  # between health checks while the new instance starts[m
+[32m+[m[32mWAIT_SECONDS = 900  # it downloads the indexes and loads them and the model: a minute or two[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef loaded(url: str) -> dict[str, str]:[m
+[32m+[m[32m    """The index versions the web service has loaded, per corpus. Empty if it does not answer."""[m
+[32m+[m[32m    try:[m
+[32m+[m[32m        with urllib.request.urlopen(f"{url}/health", timeout=30) as response:[m
+[32m+[m[32m            corpora = json.load(response)["corpora"][m
+[32m+[m[32m        return {name: corpus["version"] for name, corpus in corpora.items()}[m
+[32m+[m[32m    except (OSError, ValueError, KeyError, TypeError):[m
+[32m+[m[32m        return {}[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef refresh([m
+[32m+[m[32m    service: ApiService,[m
+[32m+[m[32m    versions: dict[str, str],[m
+[32m+[m[32m    check: Callable[[str], dict[str, str]] = loaded,[m
+[32m+[m[32m    sleep: Callable[[float], None] = time.sleep,[m
+[32m+[m[32m) -> bool:[m
+[32m+[m[32m    """Make the web service serve `versions` of the indexes. Returns whether it was restarted.[m
+[32m+[m
+[32m+[m[32m    The service loads the indexes only when it starts, so new ones reach it through a[m
+[32m+[m[32m    restart. One that already has them, for example because Cloud Run restarted it on its[m
+[32m+[m[32m    own, is left alone. Raises TimeoutError if the new instance never reports them, so the[m
+[32m+[m[32m    job fails visibly instead of leaving the service on old data.[m
+[32m+[m[32m    """[m
+[32m+[m[32m    url = service.url()[m
+[32m+[m[32m    if check(url) == versions:[m
+[32m+[m[32m        return False[m
+[32m+[m[32m    service.restart()[m
+[32m+[m[32m    for _ in range(WAIT_SECONDS // POLL_SECONDS):[m
+[32m+[m[32m        sleep(POLL_SECONDS)[m
+[32m+[m[32m        if check(url) == versions:[m
+[32m+[m[32m            return True[m
+[32m+[m[32m    raise TimeoutError(f"the web service did not load the new indexes within {WAIT_SECONDS} s")[m
+[32m+[m
+ [m
+ def main() -> None:[m
+     ap = argparse.ArgumentParser(description="Fetch new data and publish the updated indexes.")[m
+[36m@@ -50,7 +93,12 @@[m [mdef main() -> None:[m
+ [m
+     if bucket:[m
+         bucket.upload(files, cfg.data_dir)[m
+[31m-    log("ingest_done", new=new, passages=passages)[m
+[32m+[m[32m    versions = {corpus: index_version(cfg.index_dir(corpus)) for corpus in CORPORA}[m
+[32m+[m[32m    log("ingest_done", new=new, passages=passages, versions=versions)[m
+[32m+[m
+[32m+[m[32m    if service := api_service(cfg):[m
+[32m+[m[32m        restarted = refresh(service, versions)[m
+[32m+[m[32m        log("api_restarted" if restarted else "api_current", versions=versions)[m
+ [m
+ [m
+ if __name__ == "__main__":[m
+[1mdiff --git a/infra/run.tf b/infra/run.tf[m
+[1mindex 8533732..dd6b5d3 100644[m
+[1m--- a/infra/run.tf[m
+[1m+++ b/infra/run.tf[m
+[36m@@ -1,7 +1,8 @@[m
+ # Two identities, so that the public service can read data but never change it.[m
+ #[m
+ #   runtime   the web service: calls Vertex AI, reads the bucket, queries the warehouse[m
+[31m-#   ingest    the daily job: writes the bucket and replaces the warehouse table[m
+[32m+[m[32m#   ingest    the daily job: writes the bucket, replaces the warehouse table, and restarts[m
+[32m+[m[32m#             the web service so that it loads the new indexes[m
+ resource "google_service_account" "runtime" {[m
+   account_id   = "${local.name}-runtime"[m
+   display_name = "Disclosure assistant runtime"[m
+[36m@@ -72,7 +73,13 @@[m [mresource "google_cloud_run_v2_service" "api" {[m
+   }[m
+ [m
+   lifecycle {[m
+[31m-    ignore_changes = [template[0].containers[0].image, client, client_version][m
+[32m+[m[32m    # The image is set by each deploy, the label by each restart from the ingestion job.[m
+[32m+[m[32m    ignore_changes = [[m
+[32m+[m[32m      template[0].containers[0].image,[m
+[32m+[m[32m      template[0].labels,[m
+[32m+[m[32m      client,[m
+[32m+[m[32m      client_version,[m
+[32m+[m[32m    ][m
+   }[m
+   depends_on = [google_project_service.apis][m
+ }[m
+[36m@@ -111,6 +118,10 @@[m [mresource "google_cloud_run_v2_job" "ingest" {[m
+             value = env.value[m
+           }[m
+         }[m
+[32m+[m[32m        env {[m
+[32m+[m[32m          name  = "API_SERVICE" # restarted when the indexes change[m
+[32m+[m[32m          value = google_cloud_run_v2_service.api.id[m
+[32m+[m[32m        }[m
+       }[m
+     }[m
+   }[m
+[36m@@ -121,6 +132,22 @@[m [mresource "google_cloud_run_v2_job" "ingest" {[m
+   depends_on = [google_project_service.apis][m
+ }[m
+ [m
+[32m+[m[32m# Each instance of the web service loads the indexes only when it starts, so the job starts[m
+[32m+[m[32m# a new revision after publishing new ones. Changing a service means acting as the identity[m
+[32m+[m[32m# it runs as, hence the second grant. Both are limited to this service and its identity.[m
+[32m+[m[32mresource "google_cloud_run_v2_service_iam_member" "ingest_restarts_api" {[m
+[32m+[m[32m  name     = google_cloud_run_v2_service.api.name[m
+[32m+[m[32m  location = var.region[m
+[32m+[m[32m  role     = "roles/run.developer"[m
+[32m+[m[32m  member   = google_service_account.ingest.member[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mresource "google_service_account_iam_member" "ingest_acts_as_runtime" {[m
+[32m+[m[32m  service_account_id = google_service_account.runtime.name[m
+[32m+[m[32m  role               = "roles/iam.serviceAccountUser"[m
+[32m+[m[32m  member             = google_service_account.ingest.member[m
+[32m+[m[32m}[m
+[32m+[m
+ # Runs the ingestion job twice every weekday, after the morning and evening release peaks.[m
+ resource "google_service_account" "scheduler" {[m
+   account_id   = "${local.name}-scheduler"[m
+[1mdiff --git a/pyproject.toml b/pyproject.toml[m
+[1mindex 2b1fa6d..25d53f4 100644[m
+[1m--- a/pyproject.toml[m
+[1m+++ b/pyproject.toml[m
+[36m@@ -16,6 +16,7 @@[m [mdependencies = [[m
+     "langchain-google-genai>=4.5.0",[m
+     "pypdf>=7.0.1",[m
+     "google-cloud-bigquery>=3.47.0",[m
+[32m+[m[32m    "google-cloud-run>=0.16.3",[m
+ ][m
+ [m
+ [dependency-groups][m
+[1mdiff --git a/tests/test_app.py b/tests/test_app.py[m
+[1mindex 6118b5e..5199e3d 100644[m
+[1m--- a/tests/test_app.py[m
+[1m+++ b/tests/test_app.py[m
+[36m@@ -55,6 +55,6 @@[m [mdef test_search_and_health_need_no_model(retriever):[m
+         assert hits[0]["release_id"] == 2[m
+         assert c.get("/search", params={"q": "x", "corpus": "reports"}).status_code == 404[m
+         assert c.get("/health").json()["corpora"] == {[m
+[31m-            "press": {"passages": 3, "newest": "2026-09-10T16:00:00Z"}[m
+[32m+[m[32m            "press": {"passages": 3, "newest": "2026-09-10T16:00:00Z", "version": ""}[m
+         }[m
+         assert "Swedish Disclosure RAG" in c.get("/").text[m
+[1mdiff --git a/uv.lock b/uv.lock[m
+[1mindex 6542271..e581948 100644[m
+[1m--- a/uv.lock[m
+[1m+++ b/uv.lock[m
+[36m@@ -272,6 +272,7 @@[m [mdependencies = [[m
+     { name = "fastapi" },[m
+     { name = "fastembed" },[m
+     { name = "google-cloud-bigquery" },[m
+[32m+[m[32m    { name = "google-cloud-run" },[m
+     { name = "google-cloud-storage" },[m
+     { name = "langchain-core" },[m
+     { name = "langchain-google-genai" },[m
+[36m@@ -297,6 +298,7 @@[m [mrequires-dist = [[m
+     { name = "fastapi", specifier = ">=0.115" },[m
+     { name = "fastembed", specifier = ">=0.5" },[m
+     { name = "google-cloud-bigquery", specifier = ">=3.47.0" },[m
+[32m+[m[32m    { name = "google-cloud-run", specifier = ">=0.16.3" },[m
+     { name = "google-cloud-storage", specifier = ">=3.17.1" },[m
+     { name = "langchain-core", specifier = ">=1.8.0" },[m
+     { name = "langchain-google-genai", specifier = ">=4.5.0" },[m
+[36m@@ -475,6 +477,23 @@[m [mwheels = [[m
+     { url = "https://files.pythonhosted.org/packages/12/ed/1b09640a565e5d34d4e517463f65a67a11f9dcdeb6b6e8220f2d06aaf489/google_cloud_core-2.8.0-py3-none-any.whl", hash = "sha256:e235b0952f7ffe7b9c71a4cf96b506d9cfb557e22557c412f0df9b7068b5d007", size = 31048, upload-time = "2026-09-29T19:25:35.361Z" },[m
+ ][m
+ [m
+[32m+[m[32m[[package]][m
+[32m+[m[32mname = "google-cloud-run"[m
+[32m+[m[32mversion = "0.16.3"[m
+[32m+[m[32msource = { registry = "https://pypi.org/simple" }[m
+[32m+[m[32mdependencies = [[m
+[32m+[m[32m    { name = "google-api-core", extra = ["grpc"] },[m
+[32m+[m[32m    { name = "google-auth" },[m
+[32m+[m[32m    { name = "grpc-google-iam-v1" },[m
+[32m+[m[32m    { name = "grpcio" },[m
+[32m+[m[32m    { name = "proto-plus" },[m
+[32m+[m[32m    { name = "protobuf" },[m
+[32m+[m[32m][m
+[32m+[m[32msdist = { url = "https://files.pythonhosted.org/packages/9f/bb/f974a6d853b8e22a1621fad636c0e309470f4fa6c9990cde18950b0b2dad/google_cloud_run-0.16.3.tar.gz", hash = "sha256:3a87db9012059639b0c3d8f3f05d4a692c1f7b417c667ccca7b80cda47caa622", size = 553537, upload-time = "2026-11-12T14:23:22.273Z" }[m
+[32m+[m[32mwheels = [[m
+[32m+[m[32m    { url = "https://files.pythonhosted.org/packages/52/51/1a2f411f0fdf106d8ccb6a9e0c83aee3171dce0c1af99c73d7ab92f6debf/google_cloud_run-0.16.3-py3-none-any.whl", hash = "sha256:e1d659cd1a58fbcfa6c0d2b7dfa2e316805657303ca219660112734127d30659", size = 500352, upload-time = "2026-11-12T14:22:35.335Z" },[m
+[32m+[m[32m][m
+[32m+[m
+ [[package]][m
+ name = "google-cloud-storage"[m
+ version = "3.17.1"[m
+[36m@@ -560,6 +579,25 @@[m [mwheels = [[m
+     { url = "https://files.pythonhosted.org/packages/05/6d/78dc67a9e779e594b49bf62604034d3a6aa428a55afc729cafda4b7333e1/googleapis_common_protos-1.76.0-py3-none-any.whl", hash = "sha256:59e13344a9f3651aa201a03e2bee815a3bf43a4baf1f9ff8a9b62a840ce25fac", size = 307707, upload-time = "2026-10-22T23:43:10.445Z" },[m
+ ][m
+ [m
+[32m+[m[32m[package.optional-dependencies][m
+[32m+[m[32mgrpc = [[m
+[32m+[m[32m    { name = "grpcio" },[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32m[[package]][m
+[32m+[m[32mname = "grpc-google-iam-v1"[m
+[32m+[m[32mversion = "0.14.6"[m
+[32m+[m[32msource = { registry = "https://pypi.org/simple" }[m
+[32m+[m[32mdependencies = [[m
+[32m+[m[32m    { name = "googleapis-common-protos", extra = ["grpc"] },[m
+[32m+[m[32m    { name = "grpcio" },[m
+[32m+[m[32m    { name = "protobuf" },[m
+[32m+[m[32m][m
+[32m+[m[32msdist = { url = "https://files.pythonhosted.org/packages/97/24/0ef24ccdd91ce07be7d6466d39becdd4fbb33e52426ba2391fe334d24bca/grpc_google_iam_v1-0.14.6.tar.gz", hash = "sha256:fc0a683ace0a149184fcd08d667dd64d51ae65e5698e86f7136aa6002a8b5373", size = 24088, upload-time = "2026-10-22T23:43:37.377Z" }[m
+[32m+[m[32mwheels = [[m
+[32m+[m[32m    { url = "https://files.pythonhosted.org/packages/61/e0/0524fbc82835c22e711ac3e7d7dfb3ee997f99f5eaa22ba6b31cc17b753d/grpc_google_iam_v1-0.14.6-py3-none-any.whl", hash = "sha256:042705a3ce306f289b9c6eafc3453b23f953bab955adcac3c36545758ccd681a", size = 33089, upload-time = "2026-10-22T23:43:12.096Z" },[m
+[32m+[m[32m][m
+[32m+[m
+ [[package]][m
+ name = "grpcio"[m
+ version = "1.85.1"[m
