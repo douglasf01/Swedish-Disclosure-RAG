@@ -1,0 +1,143 @@
+{"at": "08:08:23", "item": "q203", "as_of": "2026-11-12", "command": "schema"}
+{"at": "08:08:24", "item": "q203", "as_of": "2026-11-12", "command": "companies", "name": "Sobi"}
+{"at": "08:08:25", "item": "q203", "as_of": "2026-11-12", "command": "list", "company": "Sobi", "since": "0000", "limit": 60}
+{"at": "08:08:26", "item": "q210", "as_of": "2026-11-12", "command": "companies", "name": "Asmodee"}
+{"at": "08:08:27", "item": "q210", "as_of": "2026-11-12", "command": "list", "company": "Asmodee", "since": "0000", "limit": 60}
+{"at": "08:08:29", "item": "q231", "as_of": "2026-11-12", "command": "companies", "name": "Ratos"}
+{"at": "08:08:30", "item": "q231", "as_of": "2026-11-12", "command": "list", "company": "Ratos", "since": "0000", "limit": 60}
+{"at": "08:08:32", "item": "q239", "as_of": "2026-11-12", "command": "companies", "name": "Wästbygg"}
+{"at": "08:08:33", "item": "q239", "as_of": "2026-11-12", "command": "list", "company": "Wästbygg", "since": "0000", "limit": 60}
+{"at": "08:08:36", "item": "q262", "as_of": "2026-11-12", "command": "companies", "name": "Volati"}
+{"at": "08:08:38", "item": "q262", "as_of": "2026-11-12", "command": "list", "company": "Volati", "since": "0000", "limit": 60}
+{"at": "08:08:40", "item": "q287", "as_of": "2026-11-12", "command": "companies", "name": "MilDef"}
+{"at": "08:08:42", "item": "q287", "as_of": "2026-11-12", "command": "list", "company": "MilDef", "since": "0000", "limit": 60}
+{"at": "08:08:44", "item": "q299", "as_of": "2026-11-12", "command": "companies", "name": "Trelleborg"}
+{"at": "08:08:46", "item": "q299", "as_of": "2026-11-12", "command": "list", "company": "Trelleborg", "since": "0000", "limit": 60}
+{"at": "08:08:48", "item": "q312", "as_of": "2026-11-12", "command": "companies", "name": "Balco"}
+{"at": "08:08:50", "item": "q312", "as_of": "2026-11-12", "command": "list", "company": "Balco", "since": "0000", "limit": 60}
+{"at": "08:08:52", "item": "q314", "as_of": "2026-11-12", "command": "companies", "name": "Volvo Car"}
+{"at": "08:08:54", "item": "q314", "as_of": "2026-11-12", "command": "list", "company": "Volvo Car", "since": "0000", "limit": 60}
+{"at": "08:08:56", "item": "q316", "as_of": "2026-11-12", "command": "companies", "name": "Hennes"}
+{"at": "08:08:58", "item": "q316", "as_of": "2026-11-12", "command": "list", "company": "Hennes", "since": "0000", "limit": 60}
+{"at": "08:09:00", "item": "q360", "as_of": "2026-11-12", "command": "companies", "name": "Lime"}
+{"at": "08:09:02", "item": "q360", "as_of": "2026-11-12", "command": "list", "company": "Lime", "since": "0000", "limit": 60}
+{"at": "08:09:04", "item": "q382", "as_of": "2026-11-12", "command": "companies", "name": "Sinch"}
+{"at": "08:09:06", "item": "q382", "as_of": "2026-11-12", "command": "list", "company": "Sinch", "since": "0000", "limit": 60}
+{"at": "08:09:08", "item": "q386", "as_of": "2026-11-12", "command": "companies", "name": "CellaVision"}
+{"at": "08:09:10", "item": "q386", "as_of": "2026-11-12", "command": "list", "company": "CellaVision", "since": "0000", "limit": 60}
+{"at": "08:09:11", "item": "q456", "as_of": "2026-11-12", "command": "companies", "name": "New Wave"}
+{"at": "08:09:13", "item": "q456", "as_of": "2026-11-12", "command": "list", "company": "New Wave", "since": "0000", "limit": 60}
+{"at": "08:09:26", "item": "q203", "as_of": "2026-11-12", "command": "companies", "name": "Orphan"}
+{"at": "08:09:28", "item": "q203", "as_of": "2026-11-12", "command": "find", "pattern": "blankad|blankning|short sell|short position|short interest", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:34", "item": "q203", "as_of": "2026-11-12", "command": "find", "pattern": "Sobi\\b|Swedish Orphan", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:37", "item": "q203", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,count(*) FROM trades WHERE issuer LIKE '%orphan%' OR issuer LIKE '%sobi%' GROUP BY 1"}
+{"at": "08:09:39", "item": "q210", "as_of": "2026-11-12", "command": "show", "id": 1460080, "grep": "", "context": 200}
+{"at": "08:09:41", "item": "q210", "as_of": "2026-11-12", "command": "show", "id": 1456650, "grep": "löpande verksamhet|operating activities", "context": 150}
+{"at": "08:09:42", "item": "q210", "as_of": "2026-11-12", "command": "sql", "select": "SELECT published,person,position,closely_associated c,nature,instrument_type t,instrument_name n,transaction_date d,volume,price,currency cur,status FROM trades WHERE issuer LIKE '%asmodee%' OR person LIKE '%Gasparini%' ORDER BY transaction_date"}
+{"at": "08:09:44", "item": "q231", "as_of": "2026-11-12", "command": "show", "id": 1471827, "grep": "", "context": 200}
+{"at": "08:09:46", "item": "q231", "as_of": "2026-11-12", "command": "show", "id": 1472112, "grep": "nettoomsättning", "context": 150}
+{"at": "08:09:48", "item": "q239", "as_of": "2026-11-12", "command": "show", "id": 1460386, "grep": "", "context": 200}
+{"at": "08:09:50", "item": "q239", "as_of": "2026-11-12", "command": "show", "id": 1475150, "grep": "orderstock", "context": 150}
+{"at": "08:09:52", "item": "q239", "as_of": "2026-11-12", "command": "show", "id": 1476773, "grep": "orderstock|miljoner|MSEK", "context": 150}
+{"at": "08:09:54", "item": "q329", "as_of": "2026-11-12", "command": "sql", "select": "SELECT published,person,position,closely_associated c,nature,instrument_type t,instrument_name n,transaction_date d,volume,price,currency cur,status FROM trades WHERE issuer LIKE '%stbygg%' OR person LIKE '%Mellgren%' ORDER BY transaction_date"}
+{"at": "08:09:56", "item": "q262", "as_of": "2026-11-12", "command": "show", "id": 1462055, "grep": "", "context": 200}
+{"at": "08:09:58", "item": "q262", "as_of": "2026-11-12", "command": "show", "id": 1472121, "grep": "EBITA", "context": 150}
+{"at": "08:10:00", "item": "q287", "as_of": "2026-11-12", "command": "show", "id": 1463430, "grep": "", "context": 200}
+{"at": "08:10:02", "item": "q287", "as_of": "2026-11-12", "command": "show", "id": 1471760, "grep": "fritt kassaflöde|fria kassaflöde", "context": 150}
+{"at": "08:10:04", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1471525, "grep": "", "context": 200}
+{"at": "08:10:06", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1461635, "grep": "", "context": 200}
+{"at": "08:10:08", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1472124, "grep": "jämförelsestörande", "context": 150}
+{"at": "08:10:10", "item": "q299", "as_of": "2026-11-12", "command": "sql", "select": "SELECT published,person,position,closely_associated c,nature,instrument_type t,instrument_name n,transaction_date d,volume,price,currency cur,status FROM trades WHERE issuer LIKE 'Trelleborg%' OR person LIKE '%Fredrik Nilsson%' ORDER BY transaction_date"}
+{"at": "08:10:11", "item": "q312", "as_of": "2026-11-12", "command": "show", "id": 1462480, "grep": "", "context": 200}
+{"at": "08:10:13", "item": "q312", "as_of": "2026-11-12", "command": "show", "id": 1472556, "grep": "nettoomsättning", "context": 150}
+{"at": "08:10:15", "item": "q312", "as_of": "2026-11-12", "command": "sql", "select": "SELECT published,person,position,closely_associated c,nature,instrument_type t,instrument_name n,transaction_date d,volume,price,currency cur,status FROM trades WHERE issuer LIKE 'Balco%' OR person LIKE '%Wickell%' ORDER BY transaction_date"}
+{"at": "08:10:17", "item": "q314", "as_of": "2026-11-12", "command": "show", "id": 1464260, "grep": "", "context": 200}
+{"at": "08:10:19", "item": "q314", "as_of": "2026-11-12", "command": "show", "id": 1472077, "grep": "grossist|wholesale", "context": 150}
+{"at": "08:10:21", "item": "q314", "as_of": "2026-11-12", "command": "sql", "select": "SELECT published,person,position,closely_associated c,nature,instrument_type t,instrument_name n,transaction_date d,volume,price,currency cur,status FROM trades WHERE issuer LIKE 'Volvo Car%' OR person LIKE '%Yanhang%' ORDER BY transaction_date"}
+{"at": "08:10:22", "item": "q316", "as_of": "2026-11-12", "command": "show", "id": 1465043, "grep": "börskurs|aktiekurs|slutkurs|share price|15 september", "context": 150}
+{"at": "08:10:24", "item": "q316", "as_of": "2026-11-12", "command": "sql", "select": "SELECT published,person,position,closely_associated c,nature,instrument_type t,instrument_name n,transaction_date d,volume,price,currency cur,status FROM trades WHERE issuer LIKE 'H & M%' AND transaction_date BETWEEN '2026-09-10' AND '2026-09-20' ORDER BY transaction_date"}
+{"at": "08:10:25", "item": "q360", "as_of": "2026-11-12", "command": "find", "pattern": "Supercompany", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:28", "item": "q360", "as_of": "2026-11-12", "command": "show", "id": 1471060, "grep": "Supercompany|organisk", "context": 150}
+{"at": "08:10:29", "item": "q382", "as_of": "2026-11-12", "command": "sql", "select": "SELECT published,person,position,closely_associated c,nature,instrument_type t,instrument_name n,transaction_date d,volume,price,currency cur,status FROM trades WHERE issuer LIKE 'Sinch%' AND person LIKE '%Hedberg%' ORDER BY transaction_date"}
+{"at": "08:10:31", "item": "q382", "as_of": "2026-11-12", "command": "find", "pattern": "Hedberg", "company": "Sinch", "where": "all", "limit": 12}
+{"at": "08:10:32", "item": "q386", "as_of": "2026-11-12", "command": "show", "id": 1471804, "grep": "", "context": 200}
+{"at": "08:10:33", "item": "q386", "as_of": "2026-11-12", "command": "show", "id": 1473367, "grep": "per aktie", "context": 150}
+{"at": "08:10:35", "item": "q456", "as_of": "2026-11-12", "command": "show", "id": 1461161, "grep": "", "context": 200}
+{"at": "08:10:37", "item": "q456", "as_of": "2026-11-12", "command": "show", "id": 1466625, "grep": "huvudkontor|baserat|Balingen", "context": 150}
+{"at": "08:10:39", "item": "q456", "as_of": "2026-11-12", "command": "show", "id": 1476380, "grep": "detaljhandel", "context": 150}
+{"at": "08:10:50", "item": "q203", "as_of": "2026-11-12", "command": "find", "pattern": "blank(ade|ning)|kort position|korta positioner|aktielån", "company": "Swedish Orphan", "where": "all", "limit": 12}
+{"at": "08:10:52", "item": "q316", "as_of": "2026-11-12", "command": "find", "pattern": "aktiekurs|börskurs|slutkurs|kursen", "company": "Hennes", "where": "all", "limit": 12}
+{"at": "08:10:53", "item": "q316", "as_of": "2026-11-12", "command": "find", "pattern": "H&M.{0,80}(kurs|kronor per aktie)|Hennes.{0,80}kurs", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:56", "item": "q316", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person,nature,transaction_date d,volume,price,status FROM trades WHERE issuer LIKE 'H & M%' AND transaction_date>='2026-09-01' ORDER BY d LIMIT 12"}
+{"at": "08:10:58", "item": "q329", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) FROM trades WHERE issuer='Wästbygg Gruppen AB (publ)' AND person='Patrik Mellgren' AND nature='Förvärv' AND status='Aktuell' AND transaction_date BETWEEN '2026-08-01' AND '2026-08-31'"}
+{"at": "08:11:01", "item": "q314", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) FROM trades WHERE issuer='Volvo Car AB' AND person='Yanhang Hu' AND nature='Förvärv' AND status='Aktuell' AND transaction_date BETWEEN '2026-10-01' AND '2026-10-31'"}
+{"at": "08:11:02", "item": "q382", "as_of": "2026-11-12", "command": "find", "pattern": "Johan Hedberg", "company": "", "where": "all", "limit": 12}
+{"at": "08:11:05", "item": "q329", "as_of": "2026-11-12", "command": "show", "id": 1476773, "grep": "kvm", "context": 300}
+{"at": "08:11:07", "item": "q360", "as_of": "2026-11-12", "command": "show", "id": 1475457, "grep": "", "context": 200}
+{"at": "08:11:09", "item": "q314", "as_of": "2026-11-12", "command": "show", "id": 1472077, "grep": "Zellmer|141,3", "context": 150}
+{"at": "08:11:11", "item": "q329", "as_of": "2026-11-12", "command": "show", "id": 1475150, "grep": "Skellefteå", "context": 150}
+{"at": "08:11:12", "item": "q456", "as_of": "2026-11-12", "command": "show", "id": 1476380, "grep": "uhlsport", "context": 100}
+{"at": "08:11:49", "item": "q299", "as_of": "2026-11-12", "command": "sql", "select": "SELECT rowid,notifier,closely_associated,correction,venue,volume,price FROM trades WHERE issuer='Trelleborg AB' AND person='Fredrik Nilsson'"}
+{"at": "08:11:50", "item": "q210", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Asmodee Group AB' AND person='Andrea Gasparini' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-09-01' AND '2026-09-30'"}
+{"at": "08:11:52", "item": "q299", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Trelleborg AB' AND person='Fredrik Nilsson' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-11-01' AND '2026-11-30'"}
+{"at": "08:11:53", "item": "q312", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Balco Group AB' AND person='Michael Wickell' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-08-01' AND '2026-08-31'"}
+{"at": "08:11:55", "item": "q314", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Volvo Car AB' AND person='Yanhang Hu' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-10-01' AND '2026-10-31'"}
+{"at": "08:11:56", "item": "q329", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Wästbygg Gruppen AB (publ)' AND person='Patrik Mellgren' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-08-01' AND '2026-08-31'"}
+{"at": "08:11:58", "item": "q382", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer LIKE 'Sinch%' AND person='Johan Hedberg' AND nature='Avyttring' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-08-01' AND '2026-08-31'"}
+{"at": "08:12:00", "item": "q210", "as_of": "2026-11-12", "command": "show", "id": 1460080, "grep": "huvudsaklig\\s+distributionspartner\\s+till\\s+utgivaren\\s+Spin\\s+Master", "context": 5}
+{"at": "08:12:02", "item": "q210", "as_of": "2026-11-12", "command": "show", "id": 1456650, "grep": "Kassaflödet\\s+från\\s+den\\s+löpande\\s+verksamheten\\s+uppgick\\s+till\\s+12,1\\s+miljoner\\s+euro", "context": 5}
+{"at": "08:12:03", "item": "q231", "as_of": "2026-11-12", "command": "show", "id": 1471827, "grep": "Topglobal\\s+SL,\\s+Top\\s+Global,\\s+en\\s+spansk\\s+leverantör", "context": 5}
+{"at": "08:12:05", "item": "q231", "as_of": "2026-11-12", "command": "show", "id": 1472112, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+4\\s+427\\s+MSEK\\s+\\(4\\s+165\\)", "context": 5}
+{"at": "08:12:07", "item": "q239", "as_of": "2026-11-12", "command": "show", "id": 1460386, "grep": "bygga\\s+en\\s+logistikanläggning\\s+på\\s+27\\s+000\\s+kvm\\s+i\\s+Malmö", "context": 5}
+{"at": "08:12:08", "item": "q239", "as_of": "2026-11-12", "command": "show", "id": 1475150, "grep": "Orderstock\\s+30\\s+september\\s+3\\s+596\\s+mkr\\s+\\(3\\s+991\\)", "context": 5}
+{"at": "08:12:10", "item": "q262", "as_of": "2026-11-12", "command": "show", "id": 1462055, "grep": "Christian\\s+Engvall\\s+tillträder\\s+som\\s+ny\\s+vd\\s+för\\s+Corroventa\\s+den\\s+19\\s+oktober\\s+2026", "context": 5}
+{"at": "08:12:12", "item": "q262", "as_of": "2026-11-12", "command": "show", "id": 1472121, "grep": "EBITA\\s+minskade\\s+med\\s+23\\s+procent\\s+till\\s+58\\s+Mkr\\s+\\(76\\)", "context": 5}
+{"at": "08:12:14", "item": "q287", "as_of": "2026-11-12", "command": "show", "id": 1463430, "grep": "Nybyggnationen\\s+omfattar\\s+cirka\\s+7\\s+600\\s+kvadratmeter", "context": 5}
+{"at": "08:12:16", "item": "q287", "as_of": "2026-11-12", "command": "show", "id": 1471760, "grep": "Fritt\\s+kassaflöde\\s+uppgick\\s+till\\s+\\-112\\s+MSEK\\s+\\(\\-53\\)", "context": 5}
+{"at": "08:12:18", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1471525, "grep": "tecknat\\s+avtal\\s+om\\s+att\\s+förvärva\\s+amerikanska\\s+Tri\\-Mack\\s+Plastics\\s+Manufacturing\\s+Corp\\.", "context": 5}
+{"at": "08:12:20", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1461635, "grep": "förvärva\\s+Cascade\\s+Gasket\\s+and\\s+Manufacturing\\s+Company\\s+Inc\\.", "context": 5}
+{"at": "08:12:22", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1472124, "grep": "Jämförelsestörande\\s+poster\\s+i\\s+kvartalet\\s+uppgick\\s+till\\s+\\-67\\s+MSEK\\s+\\(\\-72\\)", "context": 5}
+{"at": "08:12:24", "item": "q312", "as_of": "2026-11-12", "command": "show", "id": 1462480, "grep": "styrelsen\\s+har\\s+utsett\\s+Charlotte\\s+Mattsson\\s+till\\s+ny\\s+koncernchef", "context": 5}
+{"at": "08:12:26", "item": "q312", "as_of": "2026-11-12", "command": "show", "id": 1472556, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+295\\s+MSEK\\s+\\(277\\)", "context": 5}
+{"at": "08:12:28", "item": "q314", "as_of": "2026-11-12", "command": "show", "id": 1464260, "grep": "Klaus\\s+Zellmer\\s+kommer\\s+att\\s+tillträda\\s+tjänsten\\s+senast\\s+den\\s+1\\s+oktober\\s+2027", "context": 5}
+{"at": "08:12:30", "item": "q314", "as_of": "2026-11-12", "command": "show", "id": 1472077, "grep": "wholesalevolymen\\s+minskade\\s+med\\s+19%\\s+till\\s+130,8\\s+\\(161,0\\)\\s+tusen", "context": 5}
+{"at": "08:12:32", "item": "q329", "as_of": "2026-11-12", "command": "show", "id": 1476773, "grep": "Ordervärdet\\s+uppgår\\s+till\\s+150\\s+miljoner\\s+kronor", "context": 5}
+{"at": "08:12:34", "item": "q329", "as_of": "2026-11-12", "command": "show", "id": 1475150, "grep": "Orderstock\\s+30\\s+september\\s+3\\s+596\\s+mkr\\s+\\(3\\s+991\\)", "context": 5}
+{"at": "08:12:36", "item": "q360", "as_of": "2026-11-12", "command": "show", "id": 1475457, "grep": "Lime\\s+Technologies\\s+har\\s+förvärvat\\s+51\\s+procent\\s+av\\s+aktierna\\s+i\\s+norska\\s+Supercompany\\s+AS", "context": 5}
+{"at": "08:12:38", "item": "q360", "as_of": "2026-11-12", "command": "show", "id": 1471060, "grep": "Organisk\\s+nettoomsättningstillväxt\\s+uppgick\\s+till\\s+10\\s+%", "context": 5}
+{"at": "08:12:40", "item": "q386", "as_of": "2026-11-12", "command": "show", "id": 1471804, "grep": "Den\\s+17\\s+februari\\s+2027\\s+arrangerar\\s+CellaVision\\s+en\\s+kapitalmarknadsdag\\s+i\\s+Stockholm", "context": 5}
+{"at": "08:12:42", "item": "q386", "as_of": "2026-11-12", "command": "show", "id": 1473367, "grep": "Resultat\\s+per\\s+aktie\\s+före\\s+och\\s+efter\\s+utspädning\\s+ökade\\s+till\\s+1,68\\s+SEK\\s+\\(1,31\\)", "context": 5}
+{"at": "08:12:44", "item": "q456", "as_of": "2026-11-12", "command": "show", "id": 1461161, "grep": "tyskt\\s+multibrandföretag\\s+med\\s+huvudkontor\\s+i\\s+Balingen,\\s+Baden\\-Württemberg", "context": 5}
+{"at": "08:12:45", "item": "q456", "as_of": "2026-11-12", "command": "show", "id": 1476380, "grep": "uppgick\\s+till\\s+935\\s+MSEK\\s+\\(905\\)", "context": 5}
+{"at": "08:12:51", "item": "q299", "as_of": "2026-11-12", "command": "sql", "select": "SELECT notifier,closely_associated,correction,venue,volume,price FROM trades WHERE issuer='Trelleborg AB' AND person='Fredrik Nilsson'"}
+{"at": "08:12:53", "item": "q210", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Asmodee Group AB' AND person='Andrea Gasparini' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-09-01' AND '2026-09-30'"}
+{"at": "08:12:55", "item": "q299", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Trelleborg AB' AND person='Fredrik Nilsson' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-11-01' AND '2026-11-30'"}
+{"at": "08:12:56", "item": "q312", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Balco Group AB' AND person='Michael Wickell' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-08-01' AND '2026-08-31'"}
+{"at": "08:12:58", "item": "q314", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Volvo Car AB' AND person='Yanhang Hu' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-10-01' AND '2026-10-31'"}
+{"at": "08:13:00", "item": "q329", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer='Wästbygg Gruppen AB (publ)' AND person='Patrik Mellgren' AND nature='Förvärv' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-08-01' AND '2026-08-31'"}
+{"at": "08:13:01", "item": "q382", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, COUNT(*) AS n FROM trades WHERE issuer LIKE 'Sinch%' AND person='Johan Hedberg' AND nature='Avyttring' AND instrument_type='Aktie' AND status='Aktuell' AND transaction_date BETWEEN '2026-08-01' AND '2026-08-31'"}
+{"at": "08:13:03", "item": "q210", "as_of": "2026-11-12", "command": "show", "id": 1460080, "grep": "Det\\s+kommande\\s+samlarkortspelet\\s+inom\\s+skräckgenren\\s+från\\s+Spin\\s+Master", "context": 5}
+{"at": "08:13:04", "item": "q210", "as_of": "2026-11-12", "command": "show", "id": 1456650, "grep": "Kassaflödet\\s+från\\s+den\\s+löpande\\s+verksamheten\\s+uppgick\\s+till\\s+12,1\\s+miljoner\\s+euro", "context": 5}
+{"at": "08:13:06", "item": "q231", "as_of": "2026-11-12", "command": "show", "id": 1471827, "grep": "Topglobal\\s+SL,\\s+Top\\s+Global,\\s+en\\s+spansk\\s+leverantör", "context": 5}
+{"at": "08:13:08", "item": "q231", "as_of": "2026-11-12", "command": "show", "id": 1472112, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+4\\s+427\\s+MSEK\\s+\\(4\\s+165\\)", "context": 5}
+{"at": "08:13:09", "item": "q239", "as_of": "2026-11-12", "command": "show", "id": 1460386, "grep": "bygga\\s+en\\s+logistikanläggning\\s+på\\s+27\\s+000\\s+kvm\\s+i\\s+Malmö", "context": 5}
+{"at": "08:13:10", "item": "q239", "as_of": "2026-11-12", "command": "show", "id": 1475150, "grep": "Orderstock\\s+30\\s+september\\s+3\\s+596\\s+mkr\\s+\\(3\\s+991\\)", "context": 5}
+{"at": "08:13:12", "item": "q262", "as_of": "2026-11-12", "command": "show", "id": 1462055, "grep": "Christian\\s+Engvall\\s+tillträder\\s+som\\s+ny\\s+vd\\s+för\\s+Corroventa\\s+den\\s+19\\s+oktober\\s+2026", "context": 5}
+{"at": "08:13:13", "item": "q262", "as_of": "2026-11-12", "command": "show", "id": 1472121, "grep": "EBITA\\s+minskade\\s+med\\s+23\\s+procent\\s+till\\s+58\\s+Mkr\\s+\\(76\\)", "context": 5}
+{"at": "08:13:14", "item": "q287", "as_of": "2026-11-12", "command": "show", "id": 1463430, "grep": "Nybyggnationen\\s+omfattar\\s+cirka\\s+7\\s+600\\s+kvadratmeter", "context": 5}
+{"at": "08:13:16", "item": "q287", "as_of": "2026-11-12", "command": "show", "id": 1471760, "grep": "Fritt\\s+kassaflöde\\s+uppgick\\s+till\\s+\\-112\\s+MSEK\\s+\\(\\-53\\)", "context": 5}
+{"at": "08:13:17", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1471525, "grep": "tecknat\\s+avtal\\s+om\\s+att\\s+förvärva\\s+amerikanska\\s+Tri\\-Mack\\s+Plastics\\s+Manufacturing\\s+Corp\\.", "context": 5}
+{"at": "08:13:18", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1461635, "grep": "förvärva\\s+Cascade\\s+Gasket\\s+and\\s+Manufacturing\\s+Company\\s+Inc\\.", "context": 5}
+{"at": "08:13:20", "item": "q299", "as_of": "2026-11-12", "command": "show", "id": 1472124, "grep": "Jämförelsestörande\\s+poster\\s+i\\s+kvartalet\\s+uppgick\\s+till\\s+\\-67\\s+MSEK\\s+\\(\\-72\\)", "context": 5}
+{"at": "08:13:21", "item": "q312", "as_of": "2026-11-12", "command": "show", "id": 1462480, "grep": "styrelsen\\s+har\\s+utsett\\s+Charlotte\\s+Mattsson\\s+till\\s+ny\\s+koncernchef", "context": 5}
+{"at": "08:13:22", "item": "q312", "as_of": "2026-11-12", "command": "show", "id": 1472556, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+295\\s+MSEK\\s+\\(277\\)", "context": 5}
+{"at": "08:13:23", "item": "q314", "as_of": "2026-11-12", "command": "show", "id": 1464260, "grep": "Klaus\\s+Zellmer\\s+kommer\\s+att\\s+tillträda\\s+tjänsten\\s+senast\\s+den\\s+1\\s+oktober\\s+2027", "context": 5}
+{"at": "08:13:24", "item": "q314", "as_of": "2026-11-12", "command": "show", "id": 1472077, "grep": "wholesalevolymen\\s+minskade\\s+med\\s+19%\\s+till\\s+130,8\\s+\\(161,0\\)\\s+tusen", "context": 5}
+{"at": "08:13:26", "item": "q329", "as_of": "2026-11-12", "command": "show", "id": 1476773, "grep": "Ordervärdet\\s+uppgår\\s+till\\s+150\\s+miljoner\\s+kronor", "context": 5}
+{"at": "08:13:27", "item": "q329", "as_of": "2026-11-12", "command": "show", "id": 1475150, "grep": "Orderstock\\s+30\\s+september\\s+3\\s+596\\s+mkr\\s+\\(3\\s+991\\)", "context": 5}
+{"at": "08:13:28", "item": "q360", "as_of": "2026-11-12", "command": "show", "id": 1475457, "grep": "Lime\\s+Technologies\\s+har\\s+förvärvat\\s+51\\s+procent\\s+av\\s+aktierna\\s+i\\s+norska\\s+Supercompany\\s+AS", "context": 5}
+{"at": "08:13:29", "item": "q360", "as_of": "2026-11-12", "command": "show", "id": 1471060, "grep": "Organisk\\s+nettoomsättningstillväxt\\s+uppgick\\s+till\\s+10\\s+%", "context": 5}
+{"at": "08:13:30", "item": "q386", "as_of": "2026-11-12", "command": "show", "id": 1471804, "grep": "Den\\s+17\\s+februari\\s+2027\\s+arrangerar\\s+CellaVision\\s+en\\s+kapitalmarknadsdag\\s+i\\s+Stockholm", "context": 5}
+{"at": "08:13:31", "item": "q386", "as_of": "2026-11-12", "command": "show", "id": 1473367, "grep": "Resultat\\s+per\\s+aktie\\s+före\\s+och\\s+efter\\s+utspädning\\s+ökade\\s+till\\s+1,68\\s+SEK\\s+\\(1,31\\)", "context": 5}
+{"at": "08:13:33", "item": "q456", "as_of": "2026-11-12", "command": "show", "id": 1461161, "grep": "tyskt\\s+multibrandföretag\\s+med\\s+huvudkontor\\s+i\\s+Balingen,\\s+Baden\\-Württemberg", "context": 5}
+{"at": "08:13:34", "item": "q456", "as_of": "2026-11-12", "command": "show", "id": 1476380, "grep": "uppgick\\s+till\\s+935\\s+MSEK\\s+\\(905\\)", "context": 5}

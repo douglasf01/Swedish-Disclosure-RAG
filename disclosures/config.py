@@ -28,12 +28,28 @@ class Settings:
     )
     model_cache: str = field(default_factory=lambda: _env("MODEL_CACHE", "models"))
 
-    # Language model.
+    # Search: "bm25", "dense" or "hybrid", with "+rerank" to reorder the best candidates
+    # with the cross-encoder below (slower, see the README for what it buys).
+    search_mode: str = field(default_factory=lambda: _env("SEARCH_MODE", "hybrid"))
+    rerank_model: str = field(
+        default_factory=lambda: _env("RERANK_MODEL", "BAAI/bge-reranker-v2-m3-int8")
+    )
+
+    # Language model: "google" (the Gemini API with a key, otherwise Vertex AI), "azure"
+    # (Azure OpenAI, where LLM_MODEL names the deployment), "anthropic" (the Claude API) or
+    # "anthropic-vertex" (Claude on Vertex AI).
     llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER", "google"))
     llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "gemini-3.5-flash-lite"))
     api_key: str = field(default_factory=lambda: _env("GEMINI_API_KEY", ""))  # empty = Vertex AI
+    azure_endpoint: str = field(default_factory=lambda: _env("AZURE_OPENAI_ENDPOINT", ""))
+    azure_api_key: str = field(default_factory=lambda: _env("AZURE_OPENAI_API_KEY", ""))
+    azure_api_version: str = field(
+        default_factory=lambda: _env("AZURE_OPENAI_API_VERSION", "2024-10-21")
+    )
     project: str = field(default_factory=lambda: _env("GOOGLE_CLOUD_PROJECT", ""))
     location: str = field(default_factory=lambda: _env("VERTEX_LOCATION", "global"))
+    # Region for Claude on Vertex AI (LLM_PROVIDER=anthropic-vertex).
+    anthropic_region: str = field(default_factory=lambda: _env("ANTHROPIC_VERTEX_REGION", "global"))
     # USD per million tokens, used only for the cost estimate in the logs.
     price_in: float = field(default_factory=lambda: float(_env("PRICE_IN_PER_M", "0.30")))
     price_out: float = field(default_factory=lambda: float(_env("PRICE_OUT_PER_M", "2.50")))
@@ -44,6 +60,9 @@ class Settings:
 
     # Which specialists the assistant may consult, comma-separated.
     specialists: str = field(default_factory=lambda: _env("SPECIALISTS", "press,reports,insider"))
+    # How they are put together: "multi" (a supervisor delegates tasks to the specialists and
+    # a judge combines their findings) or "single" (one agent holding every specialist's tools).
+    architecture: str = field(default_factory=lambda: _env("ARCHITECTURE", "multi"))
 
     # The web service, as projects/PROJECT/locations/REGION/services/NAME. The ingestion job
     # restarts it when the indexes have changed. Empty = restart nothing (local runs).

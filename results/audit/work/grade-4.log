@@ -1,0 +1,156 @@
+{"at": "07:57:51", "item": "g002", "as_of": "2026-11-12", "command": "schema"}
+{"at": "07:58:01", "item": "g006", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE issuer LIKE '%Trelleborg%' AND person LIKE '%Nilsson%'"}
+{"at": "07:58:02", "item": "g007", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE person LIKE '%Vaezi%'"}
+{"at": "07:58:04", "item": "g016", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE person LIKE '%Barmentlo%'"}
+{"at": "07:58:07", "item": "g030", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE person LIKE '%Theilbj%'"}
+{"at": "07:58:09", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE person LIKE '%Lundmark%'"}
+{"at": "07:58:12", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE issuer LIKE '%skistar%'"}
+{"at": "07:58:14", "item": "g072", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE person LIKE '%Santarelli%'"}
+{"at": "07:58:17", "item": "g079", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE person LIKE '%Paulson%' OR issuer LIKE '%resund%'"}
+{"at": "07:58:19", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE person LIKE '%Ullenvik%' OR person LIKE '%Clein%'"}
+{"at": "07:58:22", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE issuer LIKE '%Green Landsc%' AND transaction_date>='2026-10-01'"}
+{"at": "07:58:25", "item": "g098", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE issuer LIKE '%Kinnevik%' AND transaction_date>='2026-10-01'"}
+{"at": "07:58:27", "item": "g099", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE issuer LIKE '%Moberg%' AND person LIKE '%Ding%'"}
+{"at": "07:58:30", "item": "g100", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE issuer LIKE '%Midsummer%'"}
+{"at": "07:58:33", "item": "g102", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE person LIKE '%Emil Henriksson%'"}
+{"at": "07:58:35", "item": "g015", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_type t,instrument_name n,transaction_date d,volume v,price p,currency c,status s,published pub FROM trades WHERE issuer LIKE '%Storytel%'"}
+{"at": "07:58:38", "item": "g002", "as_of": "2026-11-12", "command": "list", "company": "Stockholm Exergi", "since": "0000", "limit": 60}
+{"at": "07:58:41", "item": "g006", "as_of": "2026-11-12", "command": "list", "company": "Trelleborg", "since": "0000", "limit": 60}
+{"at": "07:58:44", "item": "g008", "as_of": "2026-11-12", "command": "list", "company": "Ependion", "since": "0000", "limit": 60}
+{"at": "07:58:47", "item": "g013", "as_of": "2026-11-12", "command": "list", "company": "Novedo", "since": "0000", "limit": 60}
+{"at": "07:58:49", "item": "g014", "as_of": "2026-11-12", "command": "list", "company": "Eltel", "since": "0000", "limit": 60}
+{"at": "07:58:52", "item": "g015", "as_of": "2026-11-12", "command": "list", "company": "Storytel", "since": "0000", "limit": 60}
+{"at": "07:58:54", "item": "g016", "as_of": "2026-11-12", "command": "list", "company": "Dynavox", "since": "0000", "limit": 60}
+{"at": "07:58:56", "item": "g018", "as_of": "2026-11-12", "command": "list", "company": "Swedish Orphan", "since": "0000", "limit": 60}
+{"at": "07:58:58", "item": "g024", "as_of": "2026-11-12", "command": "list", "company": "Svedbergs", "since": "0000", "limit": 60}
+{"at": "07:59:01", "item": "g030", "as_of": "2026-11-12", "command": "list", "company": "Pierce", "since": "0000", "limit": 60}
+{"at": "07:59:03", "item": "g031", "as_of": "2026-11-09", "command": "list", "company": "Novotek", "since": "0000", "limit": 60}
+{"at": "07:59:05", "item": "g035", "as_of": "2026-11-12", "command": "list", "company": "Arla", "since": "0000", "limit": 60}
+{"at": "07:59:07", "item": "g045", "as_of": "2026-11-12", "command": "list", "company": "Xvivo", "since": "0000", "limit": 60}
+{"at": "07:59:09", "item": "g048", "as_of": "2026-11-12", "command": "list", "company": "SKF", "since": "0000", "limit": 60}
+{"at": "07:59:11", "item": "g065", "as_of": "2026-11-12", "command": "list", "company": "Beijer Ref", "since": "0000", "limit": 60}
+{"at": "07:59:13", "item": "g078", "as_of": "2026-10-20", "command": "list", "company": "SinterCast", "since": "0000", "limit": 60}
+{"at": "07:59:15", "item": "g079", "as_of": "2026-11-12", "command": "list", "company": "Investment AB Öresund", "since": "0000", "limit": 60}
+{"at": "07:59:18", "item": "g100", "as_of": "2026-11-12", "command": "list", "company": "Midsummer", "since": "0000", "limit": 60}
+{"at": "07:59:34", "item": "g006", "as_of": "2026-11-12", "command": "sql", "select": "SELECT * FROM trades WHERE issuer LIKE 'Trelleborg%' AND person LIKE '%Nilsson%'"}
+{"at": "07:59:36", "item": "g007", "as_of": "2026-11-12", "command": "sql", "select": "SELECT status,nature,sum(volume),sum(volume*price) FROM trades WHERE person LIKE '%Vaezi%' AND transaction_date LIKE '2026-09%' GROUP BY 1,2"}
+{"at": "07:59:39", "item": "g030", "as_of": "2026-11-12", "command": "sql", "select": "SELECT status,nature,sum(volume),count(*) FROM trades WHERE person LIKE '%Theilbj%' AND transaction_date LIKE '2026-08%' GROUP BY 1,2"}
+{"at": "07:59:41", "item": "g072", "as_of": "2026-11-12", "command": "sql", "select": "SELECT status,nature,sum(volume),count(*) FROM trades WHERE person LIKE '%Santarelli%' AND transaction_date LIKE '2026-08%' GROUP BY 1,2"}
+{"at": "07:59:44", "item": "g102", "as_of": "2026-11-12", "command": "sql", "select": "SELECT status,nature,instrument_type,sum(volume),count(*) FROM trades WHERE person LIKE '%Emil Henriksson%' AND transaction_date LIKE '2026-08%' GROUP BY 1,2,3"}
+{"at": "07:59:46", "item": "g100", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date,person,nature,instrument_type,status,sum(volume),count(*) FROM trades WHERE issuer LIKE '%Midsummer%' GROUP BY 1,2,3,4,5"}
+{"at": "07:59:49", "item": "g002", "as_of": "2026-11-12", "command": "show", "id": 1460653, "grep": "ikvida medel", "context": 150}
+{"at": "07:59:52", "item": "g006", "as_of": "2026-11-12", "command": "show", "id": 1461635, "grep": "", "context": 0}
+{"at": "07:59:55", "item": "g006", "as_of": "2026-11-12", "command": "show", "id": 1471525, "grep": "", "context": 200}
+{"at": "07:59:57", "item": "g008", "as_of": "2026-11-12", "command": "show", "id": 1472271, "grep": "före avskrivningar", "context": 150}
+{"at": "08:00:00", "item": "g013", "as_of": "2026-11-12", "command": "show", "id": 1464076, "grep": "ränt", "context": 200}
+{"at": "08:00:03", "item": "g013", "as_of": "2026-11-12", "command": "show", "id": 1462885, "grep": "", "context": 200}
+{"at": "08:00:05", "item": "g013", "as_of": "2026-11-12", "command": "show", "id": 1475102, "grep": "ettoomsättning", "context": 150}
+{"at": "08:00:08", "item": "g014", "as_of": "2026-11-12", "command": "show", "id": 1462244, "grep": "537|miljard|billion", "context": 200}
+{"at": "08:00:11", "item": "g015", "as_of": "2026-11-12", "command": "show", "id": 1464485, "grep": "", "context": 200}
+{"at": "08:00:14", "item": "g016", "as_of": "2026-11-12", "command": "show", "id": 1471357, "grep": "örelseresultat", "context": 150}
+{"at": "08:00:18", "item": "g018", "as_of": "2026-11-12", "command": "show", "id": 1472792, "grep": "Doptelet", "context": 150}
+{"at": "08:00:20", "item": "g024", "as_of": "2026-11-12", "command": "show", "id": 1463259, "grep": "procent|%", "context": 200}
+{"at": "08:00:22", "item": "g030", "as_of": "2026-11-12", "command": "show", "id": 1459510, "grep": "istributionskostnad", "context": 200}
+{"at": "08:00:24", "item": "g031", "as_of": "2026-11-09", "command": "find", "pattern": "anställda|medarbetare", "company": "Novotek", "where": "all", "limit": 12}
+{"at": "08:00:26", "item": "g035", "as_of": "2026-11-12", "command": "find", "pattern": "Arla Foods", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:29", "item": "g035", "as_of": "2026-11-12", "command": "companies", "name": "Arla"}
+{"at": "08:00:31", "item": "g045", "as_of": "2026-11-12", "command": "show", "id": 1456386, "grep": "", "context": 200}
+{"at": "08:00:33", "item": "g045", "as_of": "2026-11-12", "command": "find", "pattern": "PRESERVE CAP|CAP-stud|Continued Access", "company": "Xvivo", "where": "all", "limit": 12}
+{"at": "08:00:35", "item": "g048", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "fem|\\(5\\)", "context": 150}
+{"at": "08:00:38", "item": "g065", "as_of": "2026-11-12", "command": "find", "pattern": "Davidsson", "company": "Beijer Ref", "where": "all", "limit": 12}
+{"at": "08:00:40", "item": "g078", "as_of": "2026-10-20", "command": "show", "id": 1468902, "grep": "", "context": 200}
+{"at": "08:00:42", "item": "g079", "as_of": "2026-11-12", "command": "companies", "name": "resund"}
+{"at": "08:00:45", "item": "g079", "as_of": "2026-11-12", "command": "find", "pattern": "ny ekonomichef|Svedlund", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:50", "item": "g079", "as_of": "2026-11-12", "command": "find", "pattern": "Paulson", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:54", "item": "g100", "as_of": "2026-11-12", "command": "show", "id": 1472210, "grep": "ettoomsättning", "context": 150}
+{"at": "08:00:56", "item": "g093", "as_of": "2026-10-31", "command": "find", "pattern": "Ullenvik", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:59", "item": "g064", "as_of": "2026-10-31", "command": "find", "pattern": "Henrik Lundmark", "company": "", "where": "all", "limit": 12}
+{"at": "08:01:28", "item": "g002", "as_of": "2026-11-12", "command": "show", "id": 1460653, "grep": "4 439|cash equivalents", "context": 80}
+{"at": "08:01:30", "item": "g035", "as_of": "2026-11-12", "command": "show", "id": 1458290, "grep": "692,2|788,5", "context": 80}
+{"at": "08:01:31", "item": "g031", "as_of": "2026-11-09", "command": "show", "id": 1458106, "grep": "ntal anst|edelantal|personal", "context": 100}
+{"at": "08:01:32", "item": "g065", "as_of": "2026-11-12", "command": "show", "id": 1471762, "grep": "ersättning|lön[^s]", "context": 80}
+{"at": "08:01:33", "item": "g065", "as_of": "2026-11-12", "command": "show", "id": 1458108, "grep": "lön|ersätt", "context": 80}
+{"at": "08:01:35", "item": "g065", "as_of": "2026-11-12", "command": "show", "id": 1470781, "grep": "lön |ersättning", "context": 80}
+{"at": "08:01:36", "item": "g065", "as_of": "2026-11-12", "command": "find", "pattern": "(lön|ersättning|remuneration|salary).{0,80}(Davidsson|tillförordnad)", "company": "Beijer Ref", "where": "all", "limit": 12}
+{"at": "08:01:38", "item": "g048", "as_of": "2026-11-12", "command": "show", "id": 1462143, "grep": "[Ff]em", "context": 120}
+{"at": "08:01:39", "item": "g048", "as_of": "2026-11-12", "command": "show", "id": 1466494, "grep": "[Ff]em", "context": 120}
+{"at": "08:01:41", "item": "g006", "as_of": "2026-11-12", "command": "find", "pattern": "Cascade", "company": "Trelleborg", "where": "all", "limit": 12}
+{"at": "08:01:42", "item": "g014", "as_of": "2026-11-12", "command": "find", "pattern": "Telenor", "company": "Eltel", "where": "all", "limit": 12}
+{"at": "08:01:44", "item": "g098", "as_of": "2026-11-12", "command": "sql", "select": "SELECT DISTINCT person,position FROM trades WHERE issuer LIKE '%Kinnevik%' AND transaction_date LIKE '2026-10%' AND nature='Förvärv' AND status='Aktuell'"}
+{"at": "08:01:45", "item": "g099", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date,volume,price,volume*price val,position,venue FROM trades WHERE issuer LIKE '%Moberg%' AND person='Richard Ding' AND nature='Avyttring' AND transaction_date LIKE '2026-08%'"}
+{"at": "08:01:47", "item": "g102", "as_of": "2026-11-12", "command": "sql", "select": "SELECT nature,sum(volume) FROM trades WHERE person='Emil Henriksson' AND transaction_date LIKE '2026-08%' AND status='Aktuell' GROUP BY nature"}
+{"at": "08:01:49", "item": "g072", "as_of": "2026-11-12", "command": "sql", "select": "SELECT sum(volume) FROM trades WHERE person='Stefano Santarelli' AND transaction_date LIKE '2026-08%' AND nature='Förvärv' AND status='Aktuell'"}
+{"at": "08:02:33", "item": "g014", "as_of": "2026-11-12", "command": "show", "id": 1473423, "grep": "förväntas generera", "context": 200}
+{"at": "08:02:34", "item": "g031", "as_of": "2026-11-09", "command": "show", "id": 1458106, "grep": "uppgick antalet", "context": 80}
+{"at": "08:02:36", "item": "g013", "as_of": "2026-11-12", "command": "show", "id": 1475102, "grep": "311 267", "context": 200}
+{"at": "08:02:37", "item": "g006", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, volume, price, volume*price AS value, status FROM trades WHERE issuer='Trelleborg AB' AND person='Fredrik Nilsson' AND nature='Förvärv' AND transaction_date LIKE '2026-11%' AND status='Aktuell'"}
+{"at": "08:02:38", "item": "g007", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, SUM(volume*price) AS value FROM trades WHERE issuer='Alcadon Group AB' AND person='mikael vaezi' AND nature='Förvärv' AND transaction_date LIKE '2026-09%' AND status='Aktuell'"}
+{"at": "08:02:40", "item": "g016", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, volume, price FROM trades WHERE issuer='Dynavox Group AB' AND person='Maarten Barmentlo' AND nature='Förvärv' AND status='Aktuell'"}
+{"at": "08:02:41", "item": "g016", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, volume, price FROM trades WHERE issuer='Dynavox Group AB' AND person='Maarten Barmentlo' AND nature='Förvärv' AND status='Aktuell'"}
+{"at": "08:02:43", "item": "g030", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, SUM(volume) AS shares FROM trades WHERE issuer='Pierce Group AB (publ)' AND person='Henrik Theilbjørn' AND nature='Förvärv' AND transaction_date LIKE '2026-08%' AND status='Aktuell' GROUP BY transaction_date"}
+{"at": "08:02:44", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'SkiStar%' AND nature='Förvärv' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:02:45", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Henrik Lundmark%'"}
+{"at": "08:02:46", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'SkiStar%' AND nature='Förvärv' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:02:47", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Henrik Lundmark%'"}
+{"at": "08:02:48", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'SkiStar%' AND nature='Förvärv' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:02:50", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Henrik Lundmark%'"}
+{"at": "08:02:50", "item": "g006", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, volume, price, volume*price AS value, status FROM trades WHERE issuer='Trelleborg AB' AND person='Fredrik Nilsson' AND nature='Förvärv' AND transaction_date LIKE '2026-11%' AND status='Aktuell'"}
+{"at": "08:02:51", "item": "g072", "as_of": "2026-11-12", "command": "sql", "select": "SELECT instrument_name, transaction_date, volume FROM trades WHERE person='Stefano Santarelli' AND nature='Förvärv' AND transaction_date LIKE '2026-08%' AND status='Aktuell'"}
+{"at": "08:02:51", "item": "g007", "as_of": "2026-11-12", "command": "sql", "select": "SELECT SUM(volume) AS shares, SUM(volume*price) AS value FROM trades WHERE issuer='Alcadon Group AB' AND person='mikael vaezi' AND nature='Förvärv' AND transaction_date LIKE '2026-09%' AND status='Aktuell'"}
+{"at": "08:02:52", "item": "g079", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person, transaction_date, volume, price FROM trades WHERE issuer='Investment AB Öresund' AND person LIKE '%Paulson%' AND transaction_date LIKE '2026-08%' AND status='Aktuell'"}
+{"at": "08:02:52", "item": "g016", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, volume, price FROM trades WHERE issuer='Dynavox Group AB' AND person='Maarten Barmentlo' AND nature='Förvärv' AND status='Aktuell'"}
+{"at": "08:02:53", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'Green Landscaping%' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:02:53", "item": "g016", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, volume, price FROM trades WHERE issuer='Dynavox Group AB' AND person='Maarten Barmentlo' AND nature='Förvärv' AND status='Aktuell'"}
+{"at": "08:02:54", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Ullenvik%' OR person LIKE '%Clein%'"}
+{"at": "08:02:54", "item": "g030", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, SUM(volume) AS shares FROM trades WHERE issuer='Pierce Group AB (publ)' AND person='Henrik Theilbjørn' AND nature='Förvärv' AND transaction_date LIKE '2026-08%' AND status='Aktuell' GROUP BY transaction_date"}
+{"at": "08:02:56", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'Green Landscaping%' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:02:56", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'SkiStar%' AND nature='Förvärv' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:02:57", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Henrik Lundmark%'"}
+{"at": "08:02:57", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Ullenvik%' OR person LIKE '%Clein%'"}
+{"at": "08:02:58", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'Green Landscaping%' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:02:58", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'SkiStar%' AND nature='Förvärv' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:02:59", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Henrik Lundmark%'"}
+{"at": "08:02:59", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Ullenvik%' OR person LIKE '%Clein%'"}
+{"at": "08:03:00", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'SkiStar%' AND nature='Förvärv' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:03:00", "item": "g098", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person, transaction_date, volume, price FROM trades WHERE issuer='KINNEVIK AB' COLLATE NOCASE AND nature='Förvärv' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:03:02", "item": "g064", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Henrik Lundmark%'"}
+{"at": "08:03:02", "item": "g099", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, volume, price, volume*price AS value FROM trades WHERE issuer='Moberg Pharma AB (publ)' AND person='Richard Ding' AND nature='Avyttring' AND transaction_date LIKE '2026-08%' AND status='Aktuell'"}
+{"at": "08:03:03", "item": "g072", "as_of": "2026-11-12", "command": "sql", "select": "SELECT instrument_name, transaction_date, volume FROM trades WHERE person='Stefano Santarelli' AND nature='Förvärv' AND transaction_date LIKE '2026-08%' AND status='Aktuell'"}
+{"at": "08:03:03", "item": "g100", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer='Midsummer AB' AND nature='Förvärv' AND transaction_date='2026-10-23' AND status='Aktuell'"}
+{"at": "08:03:04", "item": "g079", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person, transaction_date, volume, price FROM trades WHERE issuer='Investment AB Öresund' AND person LIKE '%Paulson%' AND transaction_date LIKE '2026-08%' AND status='Aktuell'"}
+{"at": "08:03:04", "item": "g102", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, nature, volume FROM trades WHERE issuer='Sweden BuyersClub AB' COLLATE NOCASE AND person='Emil Henriksson' AND transaction_date LIKE '2026-08%' AND status='Aktuell'"}
+{"at": "08:03:05", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'Green Landscaping%' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:03:05", "item": "g002", "as_of": "2026-11-12", "command": "show", "id": 1460653, "grep": "Likvida\\s+medel\\s+uppgick\\s+till\\s+3\\s+928\\s+MSEK\\s+vid\\s+periodens\\s+utgång", "context": 10}
+{"at": "08:03:06", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Ullenvik%' OR person LIKE '%Clein%'"}
+{"at": "08:03:06", "item": "g006", "as_of": "2026-11-12", "command": "show", "id": 1471525, "grep": "förvärva\\s+amerikanska\\s+Tri\\-Mack\\s+Plastics\\s+Manufacturing\\s+Corp\\.", "context": 10}
+{"at": "08:03:07", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'Green Landscaping%' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:03:07", "item": "g006", "as_of": "2026-11-12", "command": "show", "id": 1461635, "grep": "förvärva\\s+Cascade\\s+Gasket\\s+and\\s+Manufacturing\\s+Company\\s+Inc\\.", "context": 10}
+{"at": "08:03:08", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Ullenvik%' OR person LIKE '%Clein%'"}
+{"at": "08:03:09", "item": "g008", "as_of": "2026-11-12", "command": "show", "id": 1472271, "grep": "Koncernens\\s+rörelseresultat\\s+före\\s+avskrivningar\\s+ökade\\s+till\\s+146,1\\s+mkr\\s+\\(110,8\\)", "context": 10}
+{"at": "08:03:10", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer LIKE 'Green Landscaping%' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:03:10", "item": "g008", "as_of": "2026-11-12", "command": "show", "id": 1472271, "grep": "Rörelseresultatet\\s+före\\s+avskrivningar\\s+ökade\\s+till\\s+52,9\\s+mkr", "context": 10}
+{"at": "08:03:11", "item": "g093", "as_of": "2026-10-31", "command": "sql", "select": "SELECT COUNT(*) AS n FROM trades WHERE person LIKE '%Ullenvik%' OR person LIKE '%Clein%'"}
+{"at": "08:03:11", "item": "g013", "as_of": "2026-11-12", "command": "show", "id": 1462885, "grep": "Räntebetalningsdag:\\s+18\\s+september\\s+2026", "context": 10}
+{"at": "08:03:12", "item": "g098", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person, transaction_date, volume, price FROM trades WHERE issuer='KINNEVIK AB' COLLATE NOCASE AND nature='Förvärv' AND transaction_date LIKE '2026-10%' AND status='Aktuell'"}
+{"at": "08:03:12", "item": "g013", "as_of": "2026-11-12", "command": "show", "id": 1475102, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+778\\s+MSEK\\s+\\(702\\)", "context": 10}
+{"at": "08:03:14", "item": "g099", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, volume, price, volume*price AS value FROM trades WHERE issuer='Moberg Pharma AB (publ)' AND person='Richard Ding' AND nature='Avyttring' AND transaction_date LIKE '2026-08%' AND status='Aktuell'"}
+{"at": "08:03:14", "item": "g014", "as_of": "2026-11-12", "command": "show", "id": 1462244, "grep": "intäkter\\s+om\\s+drygt\\s+475\\s+miljoner\\s+euro\\s+\\(drygt\\s+5\\s+miljarder\\s+norska\\s+kronor\\)", "context": 10}
+{"at": "08:03:15", "item": "g100", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person, transaction_date, volume FROM trades WHERE issuer='Midsummer AB' AND nature='Förvärv' AND transaction_date='2026-10-23' AND status='Aktuell'"}
+{"at": "08:03:15", "item": "g015", "as_of": "2026-11-12", "command": "show", "id": 1464485, "grep": "återköpt\\s+sammanlagt\\s+158\\s+081\\s+egna\\s+B\\-aktier", "context": 10}
+{"at": "08:03:16", "item": "g102", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date, nature, volume FROM trades WHERE issuer='Sweden BuyersClub AB' COLLATE NOCASE AND person='Emil Henriksson' AND transaction_date LIKE '2026-08%' AND status='Aktuell'"}
+{"at": "08:03:17", "item": "g016", "as_of": "2026-11-12", "command": "show", "id": 1471357, "grep": "Rapporterat\\s+rörelseresultat\\s+ökade\\s+med\\s+87%\\s+till\\s+119\\s+MSEK\\s+\\(64\\)", "context": 10}
+{"at": "08:03:18", "item": "g016", "as_of": "2026-11-12", "command": "show", "id": 1471357, "grep": "Rapporterat\\s+rörelseresultat\\s+ökade\\s+med\\s+87%\\s+till\\s+282\\s+MSEK\\s+\\(151\\)", "context": 10}
+{"at": "08:03:19", "item": "g018", "as_of": "2026-11-12", "command": "show", "id": 1472792, "grep": "Försäljningen\\s+av\\s+Doptelet\\s+uppgick\\s+till\\s+1\\s+829\\s+MSEK\\s+\\(1\\s+408\\)\\s+för\\s+kvartalet", "context": 10}
+{"at": "08:03:20", "item": "g024", "as_of": "2026-11-12", "command": "show", "id": 1463259, "grep": "Totalt\\s+representerar\\s+valberedningen\\s+70\\s+procent\\s+av\\s+rösterna\\s+för\\s+samtliga\\s+aktier\\s+i\\s+bolaget", "context": 10}
+{"at": "08:03:21", "item": "g030", "as_of": "2026-11-12", "command": "show", "id": 1459510, "grep": "distributionskostnader\\s+\\-148\\s+\\-148\\s+\\-273\\s+\\-280", "context": 10}
+{"at": "08:03:23", "item": "g031", "as_of": "2026-11-09", "command": "show", "id": 1458106, "grep": "Antalet\\s+anställda\\s+vid\\s+periodens\\s+slut\\s+196\\s+195\\s+202", "context": 10}
+{"at": "08:03:24", "item": "g035", "as_of": "2026-11-12", "command": "show", "id": 1458290, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+692,2\\s+MSEK\\s+\\(788,5\\)", "context": 10}
+{"at": "08:03:25", "item": "g045", "as_of": "2026-11-12", "command": "show", "id": 1456386, "grep": "godkännande\\s+för\\s+ytterligare\\s+inkludering\\s+av\\s+60\\s+patienter", "context": 10}
+{"at": "08:03:27", "item": "g048", "as_of": "2026-11-12", "command": "show", "id": 1462143, "grep": "fem\\s+\\(5\\)\\s+aktier\\s+av\\s+serie\\s+A\\s+i\\s+SKF\\s+ska\\s+berättiga\\s+till\\s+en\\s+\\(1\\)\\s+aktie\\s+av\\s+serie\\s+A\\s+i\\s+SKF\\s+Vertevo", "context": 10}
+{"at": "08:03:28", "item": "g048", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "Fem\\s+aktier\\s+av\\s+serie\\s+A\\s+i\\s+SKF\\s+berättigar\\s+till\\s+en\\s+aktie\\s+av\\s+serie\\s+A\\s+i\\s+SKF\\s+Vertevo", "context": 10}
+{"at": "08:03:29", "item": "g048", "as_of": "2026-11-12", "command": "show", "id": 1466494, "grep": "fem\\s+\\(5\\)\\s+aktier\\s+av\\s+serie\\s+A\\s+i\\s+SKF\\s+berättigar\\s+till\\s+en\\s+\\(1\\)\\s+aktie\\s+av\\s+serie\\s+A\\s+i\\s+SKF\\s+Vertevo", "context": 10}
+{"at": "08:03:31", "item": "g048", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "fem\\s+aktier\\s+av\\s+serie\\s+B\\s+i\\s+SKF\\s+berättigar\\s+till\\s+en\\s+aktie\\s+av\\s+serie\\s+B\\s+i\\s+SKF\\s+Vertevo", "context": 10}
+{"at": "08:03:32", "item": "g065", "as_of": "2026-11-12", "command": "show", "id": 1458108, "grep": "styrelsen\\s+har\\s+utsett\\s+Joel\\s+Davidsson,\\s+idag\\s+CFO\\s+för\\s+Beijer\\s+Ref,\\s+till\\s+tillförordnad\\s+verkställande\\s+direktör", "context": 10}
+{"at": "08:03:33", "item": "g078", "as_of": "2026-10-20", "command": "show", "id": 1468902, "grep": "Serieproduktionen\\s+under\\s+tredje\\s+kvartalet\\s+ökade\\s+med\\s+19\\s+%\\s+mot\\s+jämförelsekvartalet", "context": 10}
+{"at": "08:03:34", "item": "g079", "as_of": "2026-11-12", "command": "show", "id": 1464934, "grep": "Helena\\s+Svedlund\\s+har\\s+utsetts\\s+till\\s+ny\\s+ekonomichef\\s+för\\s+Investment\\s+AB\\s+Öresund", "context": 10}
+{"at": "08:03:35", "item": "g100", "as_of": "2026-11-12", "command": "show", "id": 1472210, "grep": "nettoomsättning\\s+under\\s+det\\s+tredje\\s+kvartalet\\s+var\\s+104\\s+550\\s+TSEK\\s+\\(44\\s+710\\s+TSEK\\)", "context": 10}

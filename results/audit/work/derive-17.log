@@ -1,0 +1,149 @@
+{"at": "08:08:22", "item": "q226", "as_of": "2026-11-12", "command": "schema"}
+{"at": "08:08:32", "item": "q226", "as_of": "2026-11-12", "command": "list", "company": "Esmaeilzadeh", "since": "0000", "limit": 60}
+{"at": "08:08:34", "item": "q226", "as_of": "2026-11-12", "command": "find", "pattern": "31 august", "company": "Esmaeilzadeh", "where": "all", "limit": 12}
+{"at": "08:08:36", "item": "q260", "as_of": "2026-10-25", "command": "list", "company": "Hacksaw", "since": "0000", "limit": 60}
+{"at": "08:08:38", "item": "q271", "as_of": "2026-11-12", "command": "find", "pattern": "WT Microelectronics", "company": "Sivers", "where": "all", "limit": 12}
+{"at": "08:08:40", "item": "q272", "as_of": "2026-11-12", "command": "list", "company": "Creades", "since": "0000", "limit": 60}
+{"at": "08:08:43", "item": "q272", "as_of": "2026-11-12", "command": "find", "pattern": "31 oktober", "company": "Creades", "where": "all", "limit": 12}
+{"at": "08:08:45", "item": "q285", "as_of": "2026-11-12", "command": "list", "company": "Stillfront", "since": "0000", "limit": 60}
+{"at": "08:08:47", "item": "q285", "as_of": "2026-11-12", "command": "find", "pattern": "third quarter|Q3|interim report", "company": "Stillfront", "where": "all", "limit": 12}
+{"at": "08:08:49", "item": "q291", "as_of": "2026-11-12", "command": "find", "pattern": "Dalum", "company": "Nelly", "where": "all", "limit": 12}
+{"at": "08:08:51", "item": "q300", "as_of": "2026-11-12", "command": "find", "pattern": "Vertevo", "company": "SKF", "where": "all", "limit": 12}
+{"at": "08:08:53", "item": "q319", "as_of": "2026-11-12", "command": "list", "company": "Fasadgruppen", "since": "0000", "limit": 60}
+{"at": "08:08:55", "item": "q319", "as_of": "2026-11-12", "command": "find", "pattern": "bond|obligation", "company": "Fasadgruppen", "where": "press", "limit": 12}
+{"at": "08:08:57", "item": "q330", "as_of": "2026-11-12", "command": "list", "company": "Nobia", "since": "2026-10-15", "limit": 60}
+{"at": "08:08:59", "item": "q330", "as_of": "2026-11-12", "command": "find", "pattern": "saving|besparing", "company": "Nobia", "where": "press", "limit": 12}
+{"at": "08:09:01", "item": "q347", "as_of": "2026-11-12", "command": "find", "pattern": "HNSA-5487", "company": "Hansa", "where": "press", "limit": 12}
+{"at": "08:09:03", "item": "q351", "as_of": "2026-10-15", "command": "find", "pattern": "ProSafe|Securimed", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:06", "item": "q362", "as_of": "2026-11-12", "command": "list", "company": "Cibus", "since": "2026-10-20", "limit": 60}
+{"at": "08:09:08", "item": "q362", "as_of": "2026-11-12", "command": "find", "pattern": "Finland|finsk", "company": "Cibus", "where": "press", "limit": 12}
+{"at": "08:09:10", "item": "q369", "as_of": "2026-11-12", "command": "list", "company": "ASSA ABLOY", "since": "0000", "limit": 60}
+{"at": "08:09:12", "item": "q391", "as_of": "2026-11-12", "command": "find", "pattern": "REMA", "company": "ITAB", "where": "all", "limit": 12}
+{"at": "08:09:13", "item": "q405", "as_of": "2026-11-12", "command": "find", "pattern": "CFO", "company": "BioInvent", "where": "press", "limit": 12}
+{"at": "08:09:15", "item": "q410", "as_of": "2026-11-12", "command": "find", "pattern": "Kuststaden", "company": "Episurf", "where": "press", "limit": 12}
+{"at": "08:09:16", "item": "q410", "as_of": "2026-11-12", "command": "list", "company": "Episurf", "since": "0000", "limit": 60}
+{"at": "08:09:18", "item": "q412", "as_of": "2026-10-20", "command": "list", "company": "Karnell", "since": "0000", "limit": 60}
+{"at": "08:09:20", "item": "q420", "as_of": "2026-11-12", "command": "find", "pattern": "Arnhult", "company": "Corem", "where": "all", "limit": 12}
+{"at": "08:09:21", "item": "q442", "as_of": "2026-11-12", "command": "find", "pattern": "Sköndal", "company": "Heba", "where": "all", "limit": 12}
+{"at": "08:09:22", "item": "q446", "as_of": "2026-11-12", "command": "find", "pattern": "Polymore", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:25", "item": "q449", "as_of": "2026-11-12", "command": "list", "company": "Fastator", "since": "0000", "limit": 60}
+{"at": "08:09:26", "item": "q449", "as_of": "2026-11-12", "command": "find", "pattern": "revisor", "company": "Fastator", "where": "press", "limit": 12}
+{"at": "08:09:27", "item": "q451", "as_of": "2026-10-20", "command": "list", "company": "SinterCast", "since": "0000", "limit": 60}
+{"at": "08:09:29", "item": "q451", "as_of": "2026-10-20", "command": "find", "pattern": "series production", "company": "SinterCast", "where": "press", "limit": 12}
+{"at": "08:09:31", "item": "q455", "as_of": "2026-10-25", "command": "list", "company": "Truecaller", "since": "0000", "limit": 60}
+{"at": "08:09:39", "item": "q226", "as_of": "2026-11-12", "command": "show", "id": 1463406, "grep": "", "context": 200}
+{"at": "08:09:41", "item": "q260", "as_of": "2026-10-25", "command": "show", "id": 1469438, "grep": "", "context": 200}
+{"at": "08:09:43", "item": "q271", "as_of": "2026-11-12", "command": "show", "id": 1476375, "grep": "", "context": 200}
+{"at": "08:09:45", "item": "q272", "as_of": "2026-11-12", "command": "show", "id": 1474816, "grep": "", "context": 200}
+{"at": "08:09:46", "item": "q285", "as_of": "2026-11-12", "command": "show", "id": 1469315, "grep": "", "context": 200}
+{"at": "08:09:48", "item": "q291", "as_of": "2026-11-12", "command": "show", "id": 1465288, "grep": "", "context": 200}
+{"at": "08:09:51", "item": "q300", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "", "context": 200}
+{"at": "08:09:53", "item": "q319", "as_of": "2026-11-12", "command": "show", "id": 1470394, "grep": "", "context": 200}
+{"at": "08:09:54", "item": "q330", "as_of": "2026-11-12", "command": "show", "id": 1474697, "grep": "", "context": 200}
+{"at": "08:09:56", "item": "q347", "as_of": "2026-11-12", "command": "show", "id": 1471282, "grep": "", "context": 200}
+{"at": "08:09:58", "item": "q351", "as_of": "2026-10-15", "command": "show", "id": 1468271, "grep": "", "context": 200}
+{"at": "08:10:00", "item": "q362", "as_of": "2026-11-12", "command": "show", "id": 1474747, "grep": "", "context": 200}
+{"at": "08:10:02", "item": "q369", "as_of": "2026-11-12", "command": "show", "id": 1456353, "grep": "", "context": 200}
+{"at": "08:10:04", "item": "q391", "as_of": "2026-11-12", "command": "show", "id": 1460567, "grep": "", "context": 200}
+{"at": "08:10:07", "item": "q410", "as_of": "2026-11-12", "command": "show", "id": 1476655, "grep": "", "context": 200}
+{"at": "08:10:08", "item": "q412", "as_of": "2026-10-20", "command": "show", "id": 1469590, "grep": "", "context": 200}
+{"at": "08:10:10", "item": "q442", "as_of": "2026-11-12", "command": "show", "id": 1461393, "grep": "", "context": 200}
+{"at": "08:10:12", "item": "q449", "as_of": "2026-11-12", "command": "show", "id": 1470116, "grep": "", "context": 200}
+{"at": "08:10:14", "item": "q449", "as_of": "2026-11-12", "command": "show", "id": 1469435, "grep": "", "context": 200}
+{"at": "08:10:16", "item": "q451", "as_of": "2026-10-20", "command": "show", "id": 1468902, "grep": "", "context": 200}
+{"at": "08:10:18", "item": "q455", "as_of": "2026-10-25", "command": "show", "id": 1470749, "grep": "", "context": 200}
+{"at": "08:10:20", "item": "q420", "as_of": "2026-11-12", "command": "sql", "select": "SELECT published,issuer,person,notifier,position,nature,instrument_name,transaction_date,volume,price,currency,venue,status FROM trades WHERE issuer LIKE '%Corem%' AND person LIKE '%Arnhult%' AND transaction_date>='2026-10-01' ORDER BY transaction_date"}
+{"at": "08:10:21", "item": "q420", "as_of": "2026-11-12", "command": "find", "pattern": "Arnhult", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:24", "item": "q391", "as_of": "2026-11-12", "command": "show", "id": 1474410, "grep": "REMA 1000", "context": 500}
+{"at": "08:10:25", "item": "q369", "as_of": "2026-11-12", "command": "show", "id": 1472784, "grep": "august|Gunnebo", "context": 200}
+{"at": "08:10:26", "item": "q369", "as_of": "2026-11-12", "command": "show", "id": 1476714, "grep": "august|Gunnebo", "context": 200}
+{"at": "08:10:28", "item": "q369", "as_of": "2026-11-12", "command": "show", "id": 1463620, "grep": "august|Gunnebo", "context": 200}
+{"at": "08:10:38", "item": "q442", "as_of": "2026-11-12", "command": "show", "id": 1471487, "grep": "Sköndal|Big Valley", "context": 500}
+{"at": "08:10:40", "item": "q442", "as_of": "2026-11-12", "command": "find", "pattern": "Big Valley", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:42", "item": "q420", "as_of": "2026-11-12", "command": "sql", "select": "SELECT issuer,person,notifier,nature,instrument_name,transaction_date,volume,price,status,share_program FROM trades WHERE issuer LIKE '%Corem%' AND transaction_date BETWEEN '2026-10-01' AND '2026-10-31'"}
+{"at": "08:10:44", "item": "q420", "as_of": "2026-11-12", "command": "list", "company": "Corem", "since": "0000", "limit": 60}
+{"at": "08:10:46", "item": "q420", "as_of": "2026-11-12", "command": "find", "pattern": "M2 (Asset|Holding|Capital)|insynsköp|aktieköp", "company": "Corem", "where": "all", "limit": 12}
+{"at": "08:10:47", "item": "q420", "as_of": "2026-11-12", "command": "list", "company": "M2 Asset", "since": "0000", "limit": 60}
+{"at": "08:10:49", "item": "q410", "as_of": "2026-11-12", "command": "show", "id": 1476894, "grep": "", "context": 200}
+{"at": "08:10:51", "item": "q410", "as_of": "2026-11-12", "command": "find", "pattern": "0,075|0\\.075|0,10 kronor", "company": "Episurf", "where": "all", "limit": 12}
+{"at": "08:10:53", "item": "q330", "as_of": "2026-11-12", "command": "show", "id": 1474827, "grep": "150 MSEK|150 Mkr|årliga besparingar|besparing", "context": 200}
+{"at": "08:10:55", "item": "q362", "as_of": "2026-11-12", "command": "show", "id": 1474758, "grep": "Finland", "context": 150}
+{"at": "08:10:57", "item": "q446", "as_of": "2026-11-12", "command": "show", "id": 1472125, "grep": "Polymore", "context": 400}
+{"at": "08:10:59", "item": "q405", "as_of": "2026-11-12", "command": "show", "id": 1469526, "grep": "", "context": 200}
+{"at": "08:11:01", "item": "q291", "as_of": "2026-11-12", "command": "show", "id": 1471790, "grep": "uppsägningstid", "context": 200}
+{"at": "08:11:03", "item": "q451", "as_of": "2026-10-20", "command": "find", "pattern": "serieproduktion", "company": "SinterCast", "where": "press", "limit": 12}
+{"at": "08:11:05", "item": "q319", "as_of": "2026-11-12", "command": "show", "id": 1476677, "grep": "obligation", "context": 300}
+{"at": "08:11:07", "item": "q300", "as_of": "2026-11-12", "command": "show", "id": 1466494, "grep": "berättigar", "context": 200}
+{"at": "08:11:39", "item": "q226", "as_of": "2026-11-12", "command": "show", "id": 1463406, "grep": "", "context": 200}
+{"at": "08:11:39", "item": "q226", "as_of": "2026-11-12", "command": "show", "id": 1470257, "grep": "", "context": 200}
+{"at": "08:11:40", "item": "q260", "as_of": "2026-10-25", "command": "show", "id": 1469438, "grep": "", "context": 200}
+{"at": "08:11:41", "item": "q260", "as_of": "2026-10-25", "command": "show", "id": 1469438, "grep": "", "context": 200}
+{"at": "08:11:43", "item": "q271", "as_of": "2026-11-12", "command": "show", "id": 1476375, "grep": "", "context": 200}
+{"at": "08:11:44", "item": "q272", "as_of": "2026-11-12", "command": "show", "id": 1474816, "grep": "", "context": 200}
+{"at": "08:11:45", "item": "q285", "as_of": "2026-11-12", "command": "show", "id": 1469315, "grep": "", "context": 200}
+{"at": "08:11:46", "item": "q285", "as_of": "2026-11-12", "command": "show", "id": 1472078, "grep": "", "context": 200}
+{"at": "08:11:47", "item": "q291", "as_of": "2026-11-12", "command": "show", "id": 1465288, "grep": "", "context": 200}
+{"at": "08:11:49", "item": "q300", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "", "context": 200}
+{"at": "08:11:50", "item": "q300", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "", "context": 200}
+{"at": "08:11:52", "item": "q319", "as_of": "2026-11-12", "command": "show", "id": 1465596, "grep": "", "context": 200}
+{"at": "08:11:53", "item": "q319", "as_of": "2026-11-12", "command": "show", "id": 1470394, "grep": "", "context": 200}
+{"at": "08:11:55", "item": "q319", "as_of": "2026-11-12", "command": "show", "id": 1476677, "grep": "", "context": 200}
+{"at": "08:11:57", "item": "q330", "as_of": "2026-11-12", "command": "show", "id": 1474697, "grep": "", "context": 200}
+{"at": "08:11:58", "item": "q347", "as_of": "2026-11-12", "command": "show", "id": 1471282, "grep": "", "context": 200}
+{"at": "08:12:00", "item": "q351", "as_of": "2026-10-15", "command": "show", "id": 1468271, "grep": "", "context": 200}
+{"at": "08:12:02", "item": "q362", "as_of": "2026-11-12", "command": "show", "id": 1474747, "grep": "", "context": 200}
+{"at": "08:12:03", "item": "q362", "as_of": "2026-11-12", "command": "show", "id": 1474747, "grep": "", "context": 200}
+{"at": "08:12:05", "item": "q369", "as_of": "2026-11-12", "command": "show", "id": 1456353, "grep": "", "context": 200}
+{"at": "08:12:07", "item": "q391", "as_of": "2026-11-12", "command": "show", "id": 1460567, "grep": "", "context": 200}
+{"at": "08:12:08", "item": "q391", "as_of": "2026-11-12", "command": "show", "id": 1460567, "grep": "", "context": 200}
+{"at": "08:12:10", "item": "q405", "as_of": "2026-11-12", "command": "show", "id": 1469526, "grep": "", "context": 200}
+{"at": "08:12:12", "item": "q410", "as_of": "2026-11-12", "command": "show", "id": 1476655, "grep": "", "context": 200}
+{"at": "08:12:15", "item": "q412", "as_of": "2026-10-20", "command": "show", "id": 1469590, "grep": "", "context": 200}
+{"at": "08:12:17", "item": "q412", "as_of": "2026-10-20", "command": "show", "id": 1469590, "grep": "", "context": 200}
+{"at": "08:12:19", "item": "q420", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person, notifier, nature, instrument_name, transaction_date, volume, price, volume*price AS value FROM trades WHERE issuer='Corem Property Group AB' AND person='Rutger Arnhult' AND status='Aktuell' AND transaction_date BETWEEN '2026-10-01' AND '2026-10-31'"}
+{"at": "08:12:20", "item": "q420", "as_of": "2026-11-12", "command": "show", "id": 1471394, "grep": "", "context": 200}
+{"at": "08:12:23", "item": "q442", "as_of": "2026-11-12", "command": "show", "id": 1461393, "grep": "", "context": 200}
+{"at": "08:12:24", "item": "q446", "as_of": "2026-11-12", "command": "show", "id": 1471162, "grep": "", "context": 200}
+{"at": "08:12:26", "item": "q449", "as_of": "2026-11-12", "command": "show", "id": 1470116, "grep": "", "context": 200}
+{"at": "08:12:28", "item": "q449", "as_of": "2026-11-12", "command": "show", "id": 1470116, "grep": "", "context": 200}
+{"at": "08:12:30", "item": "q449", "as_of": "2026-11-12", "command": "show", "id": 1469435, "grep": "", "context": 200}
+{"at": "08:12:33", "item": "q451", "as_of": "2026-10-20", "command": "show", "id": 1468902, "grep": "", "context": 200}
+{"at": "08:12:34", "item": "q455", "as_of": "2026-10-25", "command": "show", "id": 1470749, "grep": "", "context": 200}
+{"at": "08:12:36", "item": "q442", "as_of": "2026-11-12", "command": "show", "id": 1471487, "grep": "600 bost", "context": 60}
+{"at": "08:12:42", "item": "q420", "as_of": "2026-11-12", "command": "show", "id": 1471394, "grep": "Stockholm, 21 oktober 2026", "context": 60}
+{"at": "08:12:44", "item": "q226", "as_of": "2026-11-12", "command": "show", "id": 1463406, "grep": "", "context": 200}
+{"at": "08:12:46", "item": "q226", "as_of": "2026-11-12", "command": "show", "id": 1470257, "grep": "", "context": 200}
+{"at": "08:12:47", "item": "q260", "as_of": "2026-10-25", "command": "show", "id": 1469438, "grep": "", "context": 200}
+{"at": "08:12:49", "item": "q260", "as_of": "2026-10-25", "command": "show", "id": 1469438, "grep": "", "context": 200}
+{"at": "08:12:51", "item": "q271", "as_of": "2026-11-12", "command": "show", "id": 1476375, "grep": "", "context": 200}
+{"at": "08:12:53", "item": "q272", "as_of": "2026-11-12", "command": "show", "id": 1474816, "grep": "", "context": 200}
+{"at": "08:12:54", "item": "q285", "as_of": "2026-11-12", "command": "show", "id": 1469315, "grep": "", "context": 200}
+{"at": "08:12:56", "item": "q285", "as_of": "2026-11-12", "command": "show", "id": 1472078, "grep": "", "context": 200}
+{"at": "08:12:58", "item": "q291", "as_of": "2026-11-12", "command": "show", "id": 1465288, "grep": "", "context": 200}
+{"at": "08:13:00", "item": "q300", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "", "context": 200}
+{"at": "08:13:01", "item": "q300", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "", "context": 200}
+{"at": "08:13:03", "item": "q319", "as_of": "2026-11-12", "command": "show", "id": 1465596, "grep": "", "context": 200}
+{"at": "08:13:04", "item": "q319", "as_of": "2026-11-12", "command": "show", "id": 1470394, "grep": "", "context": 200}
+{"at": "08:13:06", "item": "q319", "as_of": "2026-11-12", "command": "show", "id": 1476677, "grep": "", "context": 200}
+{"at": "08:13:07", "item": "q330", "as_of": "2026-11-12", "command": "show", "id": 1474697, "grep": "", "context": 200}
+{"at": "08:13:09", "item": "q347", "as_of": "2026-11-12", "command": "show", "id": 1471282, "grep": "", "context": 200}
+{"at": "08:13:10", "item": "q351", "as_of": "2026-10-15", "command": "show", "id": 1468271, "grep": "", "context": 200}
+{"at": "08:13:12", "item": "q362", "as_of": "2026-11-12", "command": "show", "id": 1474747, "grep": "", "context": 200}
+{"at": "08:13:13", "item": "q362", "as_of": "2026-11-12", "command": "show", "id": 1474747, "grep": "", "context": 200}
+{"at": "08:13:14", "item": "q369", "as_of": "2026-11-12", "command": "show", "id": 1456353, "grep": "", "context": 200}
+{"at": "08:13:16", "item": "q391", "as_of": "2026-11-12", "command": "show", "id": 1460567, "grep": "", "context": 200}
+{"at": "08:13:17", "item": "q391", "as_of": "2026-11-12", "command": "show", "id": 1460567, "grep": "", "context": 200}
+{"at": "08:13:18", "item": "q405", "as_of": "2026-11-12", "command": "show", "id": 1469526, "grep": "", "context": 200}
+{"at": "08:13:19", "item": "q410", "as_of": "2026-11-12", "command": "show", "id": 1476655, "grep": "", "context": 200}
+{"at": "08:13:21", "item": "q412", "as_of": "2026-10-20", "command": "show", "id": 1469590, "grep": "", "context": 200}
+{"at": "08:13:22", "item": "q412", "as_of": "2026-10-20", "command": "show", "id": 1469590, "grep": "", "context": 200}
+{"at": "08:13:23", "item": "q420", "as_of": "2026-11-12", "command": "sql", "select": "SELECT person, notifier, nature, instrument_name, transaction_date, volume, price, volume*price AS value FROM trades WHERE issuer='Corem Property Group AB' AND person='Rutger Arnhult' AND status='Aktuell' AND transaction_date BETWEEN '2026-10-01' AND '2026-10-31'"}
+{"at": "08:13:25", "item": "q420", "as_of": "2026-11-12", "command": "show", "id": 1471394, "grep": "", "context": 200}
+{"at": "08:13:26", "item": "q420", "as_of": "2026-11-12", "command": "show", "id": 1471394, "grep": "Stockholm,\\ 21\\ oktober\\ 2026", "context": 200}
+{"at": "08:13:27", "item": "q442", "as_of": "2026-11-12", "command": "show", "id": 1461393, "grep": "", "context": 200}
+{"at": "08:13:28", "item": "q446", "as_of": "2026-11-12", "command": "show", "id": 1471162, "grep": "", "context": 200}
+{"at": "08:13:29", "item": "q449", "as_of": "2026-11-12", "command": "show", "id": 1470116, "grep": "", "context": 200}
+{"at": "08:13:30", "item": "q449", "as_of": "2026-11-12", "command": "show", "id": 1470116, "grep": "", "context": 200}
+{"at": "08:13:32", "item": "q449", "as_of": "2026-11-12", "command": "show", "id": 1469435, "grep": "", "context": 200}
+{"at": "08:13:33", "item": "q451", "as_of": "2026-10-20", "command": "show", "id": 1468902, "grep": "", "context": 200}
+{"at": "08:13:34", "item": "q455", "as_of": "2026-10-25", "command": "show", "id": 1470749, "grep": "", "context": 200}

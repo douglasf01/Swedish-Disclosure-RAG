@@ -6,16 +6,25 @@ same thing.
 
 from __future__ import annotations
 
-from .agents import Assistant, InsiderSpecialist, PressSpecialist, ReportsSpecialist, Specialist
+from .agents import (
+    Direct,
+    InsiderSpecialist,
+    MultiAgent,
+    PressSpecialist,
+    ReportsSpecialist,
+    SingleAgent,
+    Specialist,
+)
 from .cloud.llm import chat_model
 from .cloud.storage import blob_store
 from .cloud.warehouse import warehouse
 from .config import Settings
-from .index import CORPORA, FastEmbedder, Index, index_files
+from .index import CORPORA, FastEmbedder, FastReranker, Index, index_files
 from .retrieve import Retriever
 from .telemetry import log
 
 DOCUMENT_SPECIALISTS = {"press": PressSpecialist, "reports": ReportsSpecialist}
+ARCHITECTURES = ("multi", "single")
 
 
 def load_retrievers(cfg: Settings) -> dict[str, Retriever]:
@@ -23,22 +32,28 @@ def load_retrievers(cfg: Settings) -> dict[str, Retriever]:
     if store := blob_store(cfg):
         store.download(index_files(CORPORA), cfg.data_dir)
     embedder = FastEmbedder(cfg.embed_model, cfg.model_cache)
+    reranker = None
+    if cfg.search_mode.endswith("+rerank"):
+        reranker = FastReranker(cfg.rerank_model, cfg.model_cache)
     retrievers = {}
     for corpus in CORPORA:
         if (cfg.index_dir(corpus) / "chunks.jsonl").exists():
-            retrievers[corpus] = Retriever(Index.load(cfg.index_dir(corpus)), embedder)
+            index = Index.load(cfg.index_dir(corpus))
+            retrievers[corpus] = Retriever(index, embedder, cfg.search_mode, reranker)
             log("index_loaded", corpus=corpus, passages=len(retrievers[corpus].index.chunks))
         else:
             log("index_missing", severity="WARNING", corpus=corpus)
     return retrievers
 
 
-def build_assistant(cfg: Settings, retrievers: dict[str, Retriever]) -> Assistant:
-    """The assistant with the specialists named in the settings.
+def build_assistant(cfg: Settings, retrievers: dict[str, Retriever]) -> MultiAgent | Direct:
+    """The assistant with the specialists named in the settings, in the chosen architecture.
 
     A document specialist whose index is missing is left out, so the service still starts
     when a corpus has not been built yet.
     """
+    if cfg.architecture not in ARCHITECTURES:
+        raise ValueError(f"unknown ARCHITECTURE {cfg.architecture!r}. Choose from {ARCHITECTURES}")
     model = chat_model(cfg)
     specialists: list[Specialist] = []
     for name in (n.strip() for n in cfg.specialists.split(",")):
@@ -51,4 +66,6 @@ def build_assistant(cfg: Settings, retrievers: dict[str, Retriever]) -> Assistan
             raise ValueError(f"unknown specialist {name!r} in SPECIALISTS")
     if not specialists:
         raise RuntimeError("no specialist could be built. Check SPECIALISTS and the indexes")
-    return Assistant(specialists, model)
+    if cfg.architecture == "single":
+        return Direct(SingleAgent(specialists, model), [s.name for s in specialists])
+    return MultiAgent(specialists, model)

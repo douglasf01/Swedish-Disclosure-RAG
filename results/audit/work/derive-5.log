@@ -1,0 +1,78 @@
+{"at": "07:57:49", "item": "q005", "as_of": "2026-11-12", "command": "schema"}
+{"at": "07:57:58", "item": "q005", "as_of": "2026-11-12", "command": "list", "company": "BioArctic", "since": "0000", "limit": 60}
+{"at": "07:57:59", "item": "q028", "as_of": "2026-11-12", "command": "list", "company": "NCAB", "since": "0000", "limit": 60}
+{"at": "07:57:59", "item": "q005", "as_of": "2026-11-12", "command": "find", "pattern": "Leqembi.{0,150}(tredje kvartalet|third quarter)", "company": "BioArctic", "where": "all", "limit": 12}
+{"at": "07:58:00", "item": "q029", "as_of": "2026-11-12", "command": "list", "company": "Infrea", "since": "0000", "limit": 60}
+{"at": "07:58:01", "item": "q021", "as_of": "2026-11-12", "command": "find", "pattern": "Wheels and Castors|A\\.U\\.T\\.", "company": "", "where": "all", "limit": 12}
+{"at": "07:59:17", "item": "q022", "as_of": "2026-11-12", "command": "list", "company": "Cantargia", "since": "0000", "limit": 60}
+{"at": "07:59:19", "item": "q032", "as_of": "2026-11-12", "command": "list", "company": "C-RAD", "since": "0000", "limit": 60}
+{"at": "07:59:22", "item": "q042", "as_of": "2026-11-12", "command": "list", "company": "Public Property", "since": "0000", "limit": 60}
+{"at": "07:59:24", "item": "q051", "as_of": "2026-11-12", "command": "find", "pattern": "Vallvik", "company": "Rejlers", "where": "all", "limit": 12}
+{"at": "07:59:27", "item": "q064", "as_of": "2026-11-12", "command": "list", "company": "AAK", "since": "0000", "limit": 60}
+{"at": "07:59:29", "item": "q067", "as_of": "2026-11-12", "command": "list", "company": "Nordnet", "since": "0000", "limit": 60}
+{"at": "07:59:32", "item": "q074", "as_of": "2026-08-31", "command": "list", "company": "Clas Ohlson", "since": "0000", "limit": 60}
+{"at": "07:59:34", "item": "q086", "as_of": "2026-11-12", "command": "list", "company": "Havsfrun", "since": "0000", "limit": 60}
+{"at": "07:59:37", "item": "q090", "as_of": "2026-11-12", "command": "find", "pattern": "Flowa", "company": "", "where": "all", "limit": 12}
+{"at": "07:59:41", "item": "q093", "as_of": "2026-11-12", "command": "find", "pattern": "Redeye Theme", "company": "IRLAB", "where": "all", "limit": 12}
+{"at": "07:59:44", "item": "q114", "as_of": "2026-11-12", "command": "list", "company": "HANZA", "since": "0000", "limit": 60}
+{"at": "07:59:46", "item": "q116", "as_of": "2026-10-29", "command": "list", "company": "Transtema", "since": "0000", "limit": 60}
+{"at": "07:59:48", "item": "q117", "as_of": "2026-11-12", "command": "list", "company": "MTG", "since": "0000", "limit": 60}
+{"at": "07:59:51", "item": "q123", "as_of": "2026-08-13", "command": "find", "pattern": "Van Nuys", "company": "", "where": "all", "limit": 12}
+{"at": "07:59:54", "item": "q125", "as_of": "2026-10-29", "command": "list", "company": "Viaplay", "since": "0000", "limit": 60}
+{"at": "07:59:57", "item": "q144", "as_of": "2026-11-12", "command": "find", "pattern": "Vida Årstaberg", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:01", "item": "q157", "as_of": "2026-11-12", "command": "find", "pattern": "Wolves of Mordor", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:05", "item": "q162", "as_of": "2026-11-12", "command": "find", "pattern": "PRESERVE CAP|CAP-studie", "company": "XVIVO", "where": "all", "limit": 12}
+{"at": "08:00:08", "item": "q165", "as_of": "2026-11-12", "command": "list", "company": "Industrivärden", "since": "0000", "limit": 60}
+{"at": "08:00:11", "item": "q176", "as_of": "2026-11-12", "command": "list", "company": "Bonesupport", "since": "0000", "limit": 60}
+{"at": "08:00:15", "item": "q187", "as_of": "2026-11-12", "command": "find", "pattern": "NRG Pizza", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:19", "item": "q191", "as_of": "2026-11-12", "command": "list", "company": "Arctic Paper", "since": "0000", "limit": 60}
+{"at": "08:00:21", "item": "q198", "as_of": "2026-11-12", "command": "list", "company": "Embracer", "since": "0000", "limit": 60}
+{"at": "08:00:25", "item": "q005", "as_of": "2026-11-12", "command": "show", "id": 1473161, "grep": "", "context": 200}
+{"at": "08:00:27", "item": "q021", "as_of": "2026-11-12", "command": "show", "id": 1457124, "grep": "", "context": 200}
+{"at": "08:00:29", "item": "q022", "as_of": "2026-11-12", "command": "show", "id": 1475154, "grep": "", "context": 200}
+{"at": "08:00:31", "item": "q032", "as_of": "2026-11-12", "command": "show", "id": 1475800, "grep": "", "context": 200}
+{"at": "08:00:33", "item": "q042", "as_of": "2026-11-12", "command": "show", "id": 1463409, "grep": "", "context": 200}
+{"at": "08:00:35", "item": "q051", "as_of": "2026-11-12", "command": "show", "id": 1460705, "grep": "", "context": 200}
+{"at": "08:00:37", "item": "q064", "as_of": "2026-11-12", "command": "show", "id": 1456502, "grep": "", "context": 200}
+{"at": "08:00:39", "item": "q067", "as_of": "2026-11-12", "command": "show", "id": 1474690, "grep": "", "context": 200}
+{"at": "08:00:42", "item": "q074", "as_of": "2026-08-31", "command": "show", "id": 1457234, "grep": "", "context": 200}
+{"at": "08:00:46", "item": "q086", "as_of": "2026-11-12", "command": "show", "id": 1458150, "grep": "", "context": 200}
+{"at": "08:00:49", "item": "q093", "as_of": "2026-11-12", "command": "show", "id": 1469246, "grep": "", "context": 200}
+{"at": "08:00:51", "item": "q114", "as_of": "2026-11-12", "command": "show", "id": 1456389, "grep": "", "context": 200}
+{"at": "08:00:53", "item": "q116", "as_of": "2026-10-29", "command": "show", "id": 1458113, "grep": "nedskriv", "context": 250}
+{"at": "08:00:56", "item": "q117", "as_of": "2026-11-12", "command": "show", "id": 1456791, "grep": "", "context": 200}
+{"at": "08:00:58", "item": "q123", "as_of": "2026-08-13", "command": "list", "company": "Skanska", "since": "2026-08-01", "limit": 60}
+{"at": "08:01:00", "item": "q123", "as_of": "2026-08-13", "command": "find", "pattern": "spårväg|light rail|Los Angeles", "company": "Skanska", "where": "all", "limit": 12}
+{"at": "08:01:01", "item": "q125", "as_of": "2026-10-29", "command": "find", "pattern": "nederländsk|Nederländerna|holländsk", "company": "Viaplay", "where": "all", "limit": 12}
+{"at": "08:01:03", "item": "q144", "as_of": "2026-11-12", "command": "show", "id": 1465227, "grep": "", "context": 200}
+{"at": "08:01:04", "item": "q162", "as_of": "2026-11-12", "command": "show", "id": 1456386, "grep": "", "context": 200}
+{"at": "08:01:16", "item": "q116", "as_of": "2026-10-29", "command": "find", "pattern": "nedskriv|goodwill|impairment|nedlagd verksamhet|avveckl|Norge|norsk", "company": "Transtema", "where": "all", "limit": 12}
+{"at": "08:01:17", "item": "q116", "as_of": "2026-10-29", "command": "show", "id": 1472806, "grep": "", "context": 200}
+{"at": "08:01:19", "item": "q116", "as_of": "2026-10-29", "command": "show", "id": 1458113, "grep": "Norge|norsk", "context": 200}
+{"at": "08:01:20", "item": "q116", "as_of": "2026-10-29", "command": "find", "pattern": "Transtema.{0,200}(nedskriv|norsk)|(nedskriv|norsk).{0,200}Transtema", "company": "", "where": "all", "limit": 12}
+{"at": "08:01:23", "item": "q125", "as_of": "2026-10-29", "command": "show", "id": 1471705, "grep": "nederländsk|Nederländerna|köpeskilling", "context": 350}
+{"at": "08:01:24", "item": "q125", "as_of": "2026-10-29", "command": "find", "pattern": "Viaplay.{0,200}(Dutch|Netherlands|nederländsk)", "company": "", "where": "all", "limit": 12}
+{"at": "08:01:26", "item": "q123", "as_of": "2026-08-13", "command": "find", "pattern": "Skanska.{0,300}(Kalifornien|California|Van Nuys|spårv|tramway|tunnelbana)", "company": "", "where": "all", "limit": 12}
+{"at": "08:01:27", "item": "q123", "as_of": "2026-08-13", "command": "find", "pattern": "Van Nuys|Kalifornien", "company": "Skanska", "where": "all", "limit": 12}
+{"at": "08:01:28", "item": "q123", "as_of": "2026-08-13", "command": "find", "pattern": "East San Fernando|San Fernando|LA Metro|USD [0-9]+M", "company": "Skanska", "where": "all", "limit": 12}
+{"at": "08:01:30", "item": "q165", "as_of": "2026-11-12", "command": "show", "id": 1461341, "grep": "", "context": 200}
+{"at": "08:01:31", "item": "q165", "as_of": "2026-11-12", "command": "find", "pattern": "31 augusti 2026", "company": "Industrivärden", "where": "all", "limit": 12}
+{"at": "08:01:33", "item": "q176", "as_of": "2026-11-12", "command": "show", "id": 1462152, "grep": "", "context": 200}
+{"at": "08:01:34", "item": "q191", "as_of": "2026-11-12", "command": "show", "id": 1457755, "grep": "", "context": 200}
+{"at": "08:01:35", "item": "q198", "as_of": "2026-11-12", "command": "show", "id": 1456659, "grep": "", "context": 200}
+{"at": "08:01:37", "item": "q187", "as_of": "2026-11-12", "command": "show", "id": 1462530, "grep": "", "context": 200}
+{"at": "08:01:38", "item": "q157", "as_of": "2026-11-12", "command": "show", "id": 1473410, "grep": "", "context": 200}
+{"at": "08:01:39", "item": "q090", "as_of": "2026-11-12", "command": "show", "id": 1461436, "grep": "", "context": 200}
+{"at": "08:01:41", "item": "q117", "as_of": "2026-11-12", "command": "show", "id": 1456791, "grep": "72 000|Total", "context": 200}
+{"at": "08:01:43", "item": "q086", "as_of": "2026-11-12", "command": "show", "id": 1462778, "grep": "", "context": 200}
+{"at": "08:01:44", "item": "q022", "as_of": "2026-11-12", "command": "find", "pattern": "25 november|delårsrapport.{0,60}(november|tredje)", "company": "Cantargia", "where": "all", "limit": 12}
+{"at": "08:01:45", "item": "q093", "as_of": "2026-11-12", "command": "find", "pattern": "Redeye", "company": "IRLAB", "where": "all", "limit": 12}
+{"at": "08:01:47", "item": "q074", "as_of": "2026-08-31", "command": "find", "pattern": "nettoomsättningen i juli|1 164", "company": "Clas Ohlson", "where": "all", "limit": 12}
+{"at": "08:01:50", "item": "q021", "as_of": "2026-11-12", "command": "show", "id": 1472097, "grep": "AUT |A\\.U\\.T", "context": 250}
+{"at": "08:01:56", "item": "q125", "as_of": "2026-10-29", "command": "show", "id": 1471705, "grep": "EUR|euro\\b|avyttring|innehas för försäljning|säljer|försäljningspris", "context": 150}
+{"at": "08:01:58", "item": "q125", "as_of": "2026-10-29", "command": "show", "id": 1472042, "grep": "", "context": 200}
+{"at": "08:01:59", "item": "q116", "as_of": "2026-10-29", "command": "find", "pattern": "nedskrivning", "company": "Transtema", "where": "all", "limit": 12}
+{"at": "08:02:01", "item": "q116", "as_of": "2026-10-29", "command": "find", "pattern": "avser att.{0,60}nedskriv|nedskrivning.{0,80}norsk", "company": "", "where": "all", "limit": 12}
+{"at": "08:02:04", "item": "q191", "as_of": "2026-11-12", "command": "find", "pattern": "Q2 2026", "company": "Arctic Paper", "where": "all", "limit": 12}
+{"at": "08:02:06", "item": "q123", "as_of": "2026-08-13", "command": "find", "pattern": "spårväg|light rail", "company": "", "where": "all", "limit": 12}
+{"at": "08:02:32", "item": "q191", "as_of": "2026-11-12", "command": "show", "id": 1457755, "grep": "papperssegmentet", "context": 250}

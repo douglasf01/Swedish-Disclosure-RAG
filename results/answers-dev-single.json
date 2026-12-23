@@ -1,0 +1,70 @@
+{
+  "split": "dev",
+  "model": "gemini-3.5-flash-lite",
+  "judge": "manual",
+  "run": "single",
+  "minutes": 0.0,
+  "questions": 340,
+  "answered": 0.969,
+  "refused": 0.938,
+  "routed": 0.0,
+  "cited_gold": 0.941,
+  "citation_precision": 0.937,
+  "contains": null,
+  "leaks": 0,
+  "routed_right": 0.98,
+  "mean_latency_ms": 4678,
+  "median_latency_ms": 3464,
+  "mean_tool_calls": 3.78,
+  "total_cost_usd": 1.3186,
+  "graded": 340,
+  "right": 0.935,
+  "right_interval": [
+    0.904,
+    0.957
+  ],
+  "partial": 0.006,
+  "faithful": null,
+  "right_by_kind": {
+    "all-three": [
+      12,
+      12
+    ],
+    "insider": [
+      50,
+      56
+    ],
+    "insider+press": [
+      31,
+      32
+    ],
+    "insider+reports": [
+      24,
+      28
+    ],
+    "leak": [
+      16,
+      16
+    ],
+    "no-answer": [
+      32,
+      32
+    ],
+    "press": [
+      62,
+      64
+    ],
+    "press+reports": [
+      19,
+      20
+    ],
+    "reports": [
+      60,
+      64
+    ],
+    "routing-trap": [
+      12,
+      16
+    ]
+  }
+}

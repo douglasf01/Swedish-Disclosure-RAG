@@ -13,9 +13,10 @@ from dataclasses import dataclass
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from .index import Chunk, Embedder, Index, tokenize
+from .index import Chunk, Embedder, Index, Reranker, tokenize
 
 RRF_K = 60
+RERANK_POOL = 30  # candidates of the first ranking that the reranker reads
 
 
 @dataclass(frozen=True)
@@ -41,9 +42,17 @@ def _iso(value: str, end_of_day: bool = False) -> str:
 
 
 class Retriever:
-    def __init__(self, index: Index, embedder: Embedder) -> None:
+    def __init__(
+        self,
+        index: Index,
+        embedder: Embedder,
+        mode: str = "hybrid",
+        reranker: Reranker | None = None,
+    ) -> None:
         self.index = index
         self.embedder = embedder
+        self.mode = mode  # used when a search names none
+        self.reranker = reranker
         self.bm25 = BM25Okapi([tokenize(c.embed_text) for c in index.chunks] or [["empty"]])
         self.published = np.array([c.published for c in index.chunks])
         self.company = np.array([c.company.lower() for c in index.chunks])
@@ -76,10 +85,18 @@ class Retriever:
         query: str,
         k: int = 8,
         filters: Filters | None = None,
-        mode: str = "hybrid",
+        mode: str | None = None,
         per_release: int = 2,
     ) -> list[Hit]:
-        """Top `k` passages, at most `per_release` from the same release."""
+        """Top `k` passages, at most `per_release` from the same release.
+
+        `mode` is "bm25", "dense" or "hybrid". With "+rerank" appended, the best
+        RERANK_POOL passages of that ranking are reordered by the cross-encoder, which reads
+        the query and each passage together.
+        """
+        mode, _, rerank = (mode or self.mode).partition("+")
+        if rerank and (rerank != "rerank" or self.reranker is None):
+            raise ValueError(f"mode {mode}+{rerank} needs a reranker")
         keep = self.mask(filters or Filters())
         if not keep.any():
             return []
@@ -105,9 +122,17 @@ class Retriever:
                 fused[order[valid]] += 1.0 / (RRF_K + ranks[valid])
             fused = np.where(fused > 0, fused, -np.inf)
 
+        order = np.argsort(-fused)
+        if rerank:
+            pool = [i for i in order[:RERANK_POOL] if np.isfinite(fused[i])]
+            texts = [self.index.chunks[i].embed_text for i in pool]
+            fused = np.full(len(keep), -np.inf, dtype=np.float32)
+            fused[pool] = self.reranker.score(query, texts)
+            order = np.argsort(-fused)
+
         hits: list[Hit] = []
         taken: dict[int, int] = {}
-        for i in np.argsort(-fused):
+        for i in order:
             if not np.isfinite(fused[i]) or len(hits) == k:
                 break
             chunk = self.index.chunks[i]

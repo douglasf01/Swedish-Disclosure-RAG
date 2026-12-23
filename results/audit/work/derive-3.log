@@ -1,0 +1,43 @@
+{"at": "07:57:52", "item": "q016", "as_of": "2026-11-12", "command": "list", "company": "Sandvik", "since": "0000", "limit": 60}
+{"at": "07:57:53", "item": "q023", "as_of": "2026-11-12", "command": "list", "company": "KABE", "since": "0000", "limit": 60}
+{"at": "07:57:54", "item": "q027", "as_of": "2026-11-12", "command": "list", "company": "Investor", "since": "0000", "limit": 60}
+{"at": "07:57:55", "item": "q031", "as_of": "2026-11-12", "command": "list", "company": "Karnov", "since": "0000", "limit": 60}
+{"at": "07:57:56", "item": "q033", "as_of": "2026-11-12", "command": "list", "company": "Fastpartner", "since": "0000", "limit": 60}
+{"at": "07:57:57", "item": "q033", "as_of": "2026-11-12", "command": "find", "pattern": "Compactor", "company": "", "where": "all", "limit": 12}
+{"at": "07:57:59", "item": "q061", "as_of": "2026-11-12", "command": "list", "company": "Systemair", "since": "0000", "limit": 60}
+{"at": "07:58:01", "item": "q066", "as_of": "2026-11-12", "command": "list", "company": "MacGregor", "since": "0000", "limit": 60}
+{"at": "07:58:03", "item": "q076", "as_of": "2026-11-12", "command": "list", "company": "Ependion", "since": "0000", "limit": 60}
+{"at": "07:58:05", "item": "q078", "as_of": "2026-11-12", "command": "list", "company": "Novotek", "since": "0000", "limit": 60}
+{"at": "07:58:07", "item": "q092", "as_of": "2026-11-12", "command": "list", "company": "SmartCraft", "since": "0000", "limit": 60}
+{"at": "07:58:10", "item": "q102", "as_of": "2026-11-12", "command": "list", "company": "Aonic", "since": "0000", "limit": 60}
+{"at": "07:58:12", "item": "q108", "as_of": "2026-11-12", "command": "list", "company": "Wall to Wall", "since": "0000", "limit": 60}
+{"at": "07:58:15", "item": "q066", "as_of": "2026-11-12", "command": "find", "pattern": "MacGregor", "company": "", "where": "all", "limit": 12}
+{"at": "07:58:19", "item": "q113", "as_of": "2026-11-12", "command": "list", "company": "Starbreeze", "since": "0000", "limit": 60}
+{"at": "07:58:22", "item": "q122", "as_of": "2026-11-12", "command": "list", "company": "IKEA", "since": "0000", "limit": 60}
+{"at": "07:58:24", "item": "q122", "as_of": "2026-11-12", "command": "find", "pattern": "IKEA", "company": "", "where": "all", "limit": 12}
+{"at": "07:58:29", "item": "q135", "as_of": "2026-11-12", "command": "list", "company": "SCA", "since": "0000", "limit": 60}
+{"at": "07:58:32", "item": "q147", "as_of": "2026-11-12", "command": "list", "company": "K-Fast", "since": "0000", "limit": 60}
+{"at": "07:58:34", "item": "q148", "as_of": "2026-11-12", "command": "list", "company": "Bufab", "since": "0000", "limit": 60}
+{"at": "07:58:37", "item": "q149", "as_of": "2026-11-12", "command": "list", "company": "SkiStar", "since": "0000", "limit": 60}
+{"at": "07:58:40", "item": "q152", "as_of": "2026-11-12", "command": "list", "company": "Rikshem", "since": "0000", "limit": 60}
+{"at": "07:58:43", "item": "q172", "as_of": "2026-11-12", "command": "list", "company": "Resurs", "since": "0000", "limit": 60}
+{"at": "07:58:56", "item": "q016", "as_of": "2026-11-12", "command": "show", "id": 1471785, "grep": "(?i)första kvartalet 2027|2027|prognos|guidance|outlook", "context": 200}
+{"at": "07:58:57", "item": "q141", "as_of": "2026-10-28", "command": "find", "pattern": "Tången", "company": "", "where": "all", "limit": 12}
+{"at": "07:58:58", "item": "q016", "as_of": "2026-11-12", "command": "find", "pattern": "(?i)orderingång.{0,80}2027", "company": "Sandvik", "where": "all", "limit": 12}
+{"at": "07:59:00", "item": "q160", "as_of": "2026-11-12", "command": "show", "id": 1472140, "grep": "soliditet", "context": 180}
+{"at": "07:59:00", "item": "q023", "as_of": "2026-11-12", "command": "show", "id": 1459329, "grep": "(?i)nettooms", "context": 200}
+{"at": "07:59:02", "item": "q168", "as_of": "2026-11-12", "command": "show", "id": 1472051, "grep": "förvaltningsresultat", "context": 180}
+{"at": "07:59:02", "item": "q023", "as_of": "2026-11-12", "command": "show", "id": 1474449, "grep": "(?i)nettooms", "context": 200}
+{"at": "07:59:04", "item": "q177", "as_of": "2026-10-20", "command": "find", "pattern": "Salix", "company": "", "where": "all", "limit": 12}
+{"at": "07:59:04", "item": "q027", "as_of": "2026-11-12", "command": "find", "pattern": "P/E", "company": "Investor", "where": "all", "limit": 12}
+{"at": "07:59:06", "item": "q027", "as_of": "2026-11-12", "command": "show", "id": 1470514, "grep": "(?i)P/E|resultat per aktie|aktiekurs|B-aktie", "context": 200}
+{"at": "07:59:07", "item": "q177", "as_of": "2026-10-20", "command": "list", "company": "Salix", "since": "2026-10-01", "limit": 60}
+{"at": "07:59:08", "item": "q031", "as_of": "2026-11-12", "command": "show", "id": 1459216, "grep": "(?i)EBIT\\b|rörelseresultat|operating profit", "context": 200}
+{"at": "07:59:09", "item": "q183", "as_of": "2026-11-12", "command": "show", "id": 1470590, "grep": "egna aktier|antal(et)? aktier|totalt antal", "context": 180}
+{"at": "07:59:11", "item": "q031", "as_of": "2026-11-12", "command": "show", "id": 1476691, "grep": "(?i)EBIT\\b|andra kvartalet|Q2", "context": 200}
+{"at": "07:59:11", "item": "q183", "as_of": "2026-11-12", "command": "show", "id": 1470604, "grep": "egna aktier|antal(et)? aktier", "context": 200}
+{"at": "07:59:13", "item": "q033", "as_of": "2026-11-12", "command": "show", "id": 1460819, "grep": "(?i)utdelning", "context": 200}
+{"at": "07:59:13", "item": "q183", "as_of": "2026-11-12", "command": "show", "id": 1457620, "grep": "egna aktier|antal(et)? aktier", "context": 180}
+{"at": "07:59:15", "item": "q061", "as_of": "2026-11-12", "command": "show", "id": 1457041, "grep": "(?i)rörelseresultat", "context": 200}
+{"at": "07:59:15", "item": "q186", "as_of": "2026-10-21", "command": "find", "pattern": "Pricer", "company": "", "where": "all", "limit": 12}
+{"at": "07:59:18", "item": "q061", "as_of": "2026-11-12", "command": "show", "id": 1460527, "grep": "(?i)rörelseresultat", "context": 200}

@@ -5,36 +5,69 @@
   "rows": [
     {
       "mode": "bm25",
-      "questions": 17,
-      "hit@1": 0.588,
-      "hit@3": 0.647,
-      "hit@8": 0.824,
-      "mrr": 0.637,
+      "questions": 144,
+      "hit@1": 0.646,
+      "hit@3": 0.736,
+      "hit@8": 0.792,
+      "mrr": 0.697,
       "leaks": 0,
       "trap_hits": 0,
-      "ms_per_query": 42.6
+      "ms_per_query": 77.9
     },
     {
       "mode": "dense",
-      "questions": 17,
-      "hit@1": 0.765,
-      "hit@3": 0.882,
-      "hit@8": 1.0,
-      "mrr": 0.828,
+      "questions": 144,
+      "hit@1": 0.764,
+      "hit@3": 0.903,
+      "hit@8": 0.979,
+      "mrr": 0.841,
       "leaks": 0,
       "trap_hits": 0,
-      "ms_per_query": 21.2
+      "ms_per_query": 34.3
     },
     {
       "mode": "hybrid",
-      "questions": 17,
-      "hit@1": 0.647,
-      "hit@3": 0.824,
-      "hit@8": 0.824,
-      "mrr": 0.716,
+      "questions": 144,
+      "hit@1": 0.722,
+      "hit@3": 0.917,
+      "hit@8": 0.986,
+      "mrr": 0.821,
       "leaks": 0,
       "trap_hits": 0,
-      "ms_per_query": 84.8
+      "ms_per_query": 111.5
+    },
+    {
+      "mode": "bm25+rerank",
+      "questions": 144,
+      "hit@1": 0.806,
+      "hit@3": 0.854,
+      "hit@8": 0.854,
+      "mrr": 0.828,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 9445.4
+    },
+    {
+      "mode": "dense+rerank",
+      "questions": 144,
+      "hit@1": 0.917,
+      "hit@3": 0.979,
+      "hit@8": 0.986,
+      "mrr": 0.946,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 7844.9
+    },
+    {
+      "mode": "hybrid+rerank",
+      "questions": 144,
+      "hit@1": 0.91,
+      "hit@3": 0.986,
+      "hit@8": 0.993,
+      "mrr": 0.945,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 9135.1
     }
   ]
 }

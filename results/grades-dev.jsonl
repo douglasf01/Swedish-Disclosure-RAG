@@ -1,0 +1,145 @@
+{"key": "answers-dev-single#leak-ins-1", "verdict": "correct", "reason": "says no purchase was reported in October, true as of 31 October"}
+{"key": "answers-dev-single#p-fasadgruppen-obligation", "verdict": "correct", "reason": "says no, the company decided to wait because of the market"}
+{"key": "answers-dev-single#p-skf-vertevo", "verdict": "correct", "reason": "five SKF shares give one SKF Vertevo share"}
+{"key": "answers-dev-single#r-scandi-ltifr", "verdict": "wrong", "reason": "gives the Ready-to-eat segment's 32,5, not the group's 24,6"}
+{"key": "answers-dev-single#leak-ins-1", "verdict": "correct", "reason": "says no purchase was reported as of 31 October, without the later 15 000"}
+{"key": "answers-dev-multi#i-cheffelo-qvarnstrom", "verdict": "partial", "reason": "The answer lists both sales with the right volumes and prices and gives no total. Other answers of this kind were graded partial."}
+{"key": "answers-dev-multi#i-mofast-malm", "verdict": "wrong", "reason": "says no purchases were reported, which contradicts the 328 800 kronor"}
+{"key": "answers-dev-multi#pi-prisjakt", "verdict": "partial", "reason": "gives the 21.4 billion claim and the two sale values separately, never states their total of 212 316 551"}
+{"key": "answers-dev-multi#dep-green", "verdict": "partial", "reason": "both insiders, no leverage ratio"}
+{"key": "answers-dev-multi#ri-eastnine", "verdict": "partial", "reason": "the shares, not the portfolio's 27 percent rise"}
+{"key": "answers-dev-multi#leak-hufvudstaden-varde", "verdict": "correct", "reason": "says the sources do not cover 30 September 2026, without leaking the later Q3 figure"}
+{"key": "answers-dev-multi#leak-ins-1", "verdict": "correct", "reason": "says no purchase was reported in October, true as of 31 October"}
+{"key": "answers-dev-multi#leak-novotek-anstallda", "verdict": "correct", "reason": "says no releases or reports cover employee count as of 9 November"}
+{"key": "answers-dev-multi#na-beijer-lon", "verdict": "correct", "reason": "says the sources do not state his salary"}
+{"key": "answers-dev-multi#na-spotify-insider", "verdict": "correct", "reason": "says no such sales are in the register"}
+{"key": "answers-dev-multi#p-eg7-lotro", "verdict": "correct", "reason": "says the fourteenth expansion"}
+{"key": "answers-dev-multi#p-fasadgruppen-obligation", "verdict": "correct", "reason": "says no, the company decided to wait because of the market"}
+{"key": "answers-dev-multi#p-skf-vertevo", "verdict": "correct", "reason": "five SKF shares give one SKF Vertevo share"}
+{"key": "answers-dev-multi#pr-np3", "verdict": "partial", "reason": "the property value, not the value changes"}
+{"key": "answers-dev-multi#pr-volvocars", "verdict": "partial", "reason": "the date, not the cars sold"}
+{"key": "answers-dev-multi#r-scandi-ltifr", "verdict": "wrong", "reason": "gives the Ready-to-eat segment's 32,5, not the group's 24,6"}
+{"key": "answers-dev-multi#rt-storytel-aterkop", "verdict": "wrong", "reason": "says no shares were bought, which contradicts the buyback of 158 081"}
+{"key": "answers-dev-single#r-alimak-soliditet", "verdict": "wrong", "reason": "53,5 % is another column of the key-figure table, the report text says 50,7 % (53,2)"}
+{"key": "answers-dev-single#i-umida-salj", "verdict": "correct", "reason": "says no insider sales were reported"}
+{"key": "answers-dev-multi#p-xvivo-cap", "verdict": "wrong", "reason": "says the number is not in the sources, reference is 60"}
+{"key": "answers-dev-multi#r-hm-ebit", "verdict": "correct", "reason": "MSEK 6 037 for June–August"}
+{"key": "answers-dev-multi#r-smartcraft-ebit", "verdict": "wrong", "reason": "-7,4 MSEK is the parent company, group EBIT was 22,9 MSEK"}
+{"key": "answers-dev-multi#i-umida-salj", "verdict": "correct", "reason": "says no insider sales were reported"}
+{"key": "answers-dev-multi#i-kinnevik-antal", "verdict": "partial", "reason": "lists the four buyers but never gives the asked count"}
+{"key": "answers-dev-multi#pr-knowit", "verdict": "partial", "reason": "CEO right, cash flow missing"}
+{"key": "answers-dev-multi#ip-xspray", "verdict": "wrong", "reason": "says no insider bought, Blake Leitch bought 50 000: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-multi#na-nivika-varfor", "verdict": "correct", "reason": "states the trade and says the sources do not give the reason"}
+{"key": "answers-dev-multi#na-investor-pe", "verdict": "partial", "reason": "gives share price and EPS but neither a P/E nor a statement that it is not reported"}
+{"key": "answers-dev-multi#na-telia-fack", "verdict": "partial", "reason": "restates the announcement, does not say the union reaction is not reported"}
+{"key": "answers-dev-multi#rt-eqt-aterkop", "verdict": "wrong", "reason": "gives week 35 (680 980 shares, 24–28 Aug), the asked week was 707 203"}
+{"key": "answers-dev-multi#rt-vnv-aterkop", "verdict": "wrong", "reason": "looked only in insider trades, the buyback is in a press release"}
+{"key": "answers-dev-single#i-hm-salj", "verdict": "correct", "reason": "no insider sales reported in October"}
+{"key": "answers-dev-single#i-husqvarna-salj", "verdict": "correct", "reason": "no insider sales reported in October"}
+{"key": "answers-dev-single#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-single#dep-eastnine", "verdict": "wrong", "reason": "gives -6 809 TEUR, which contradicts the -4 095 TEUR in the report"}
+{"key": "answers-dev-single#dep-enea", "verdict": "partial", "reason": "all three insiders, segment figures instead of the group's 136,1 Mkr"}
+{"key": "answers-dev-single#dep-husqvarna", "verdict": "partial", "reason": "three of four insiders, misses Lindmark who bought on the report day"}
+{"key": "answers-dev-single#ri-pierce", "verdict": "wrong", "reason": "the costs are right, the share count of 25 240 or 28 988 contradicts 30 388"}
+{"key": "answers-dev-single#leak-ins-2", "verdict": "correct", "reason": "says no purchase was reported as of 31 October, without the later figure"}
+{"key": "answers-dev-single#pr-bico", "verdict": "correct", "reason": "the CEO, and the fall from 230,1 to 204,9 Mkr, which is the 11 percent"}
+{"key": "answers-dev-single#rt-ppi-aterkop", "verdict": "wrong", "reason": "says no shares were bought, which contradicts the buyback of 1 445 148, a press release, not an insider trade"}
+{"key": "answers-dev-single#r-epiroc-order", "verdict": "correct", "reason": "MSEK 17 467, the group figure"}
+{"key": "answers-dev-single#i-industrivarden-aberg", "verdict": "wrong", "reason": "says no purchases, Karl Gunnar Åberg bought 1 115"}
+{"key": "answers-dev-single#i-buyersclub-henriksson", "verdict": "wrong", "reason": "400 is one row, purchases sum to 24 600"}
+{"key": "answers-dev-single#i-hms-salj", "verdict": "correct", "reason": "says no sales were reported"}
+{"key": "answers-dev-single#i-dormy-antal", "verdict": "wrong", "reason": "9, counts a name variant twice, reference is 8"}
+{"key": "answers-dev-single#ip-calviks", "verdict": "wrong", "reason": "60 percent for 70 percent: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-single#a3-asmodee", "verdict": "correct", "reason": "all three facts, 12,1 million in the euro report"}
+{"key": "answers-dev-single#leak-ins-3", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-single#rt-hanza-aterkop", "verdict": "wrong", "reason": "looked in insider trades, buyback of 150 000 is in a press release"}
+{"key": "answers-dev-single#rt-nordnet-aterkop", "verdict": "wrong", "reason": "looked in insider trades, buyback of 755 177 is in a press release"}
+{"key": "answers-dev-multi#i-hm-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-multi#i-husqvarna-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-multi#i-moberg-ding", "verdict": "partial", "reason": "lists the three sales but gives no total"}
+{"key": "answers-dev-multi#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-multi#dep-berner", "verdict": "partial", "reason": "buyer right, tax cost missing"}
+{"key": "answers-dev-multi#dep-corem", "verdict": "partial", "reason": "three of four buyers, Christina Tillman missing"}
+{"key": "answers-dev-multi#dep-enea", "verdict": "partial", "reason": "all buyers, recurring revenue missing"}
+{"key": "answers-dev-multi#leak-ins-2", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi#na-husqvarna-varfor", "verdict": "wrong", "reason": "claims Instone made no trades, Glen Anthony Instone bought 15 000 on 22 Oct"}
+{"key": "answers-dev-multi#pr-bico", "verdict": "correct", "reason": "CEO right, 230,1 to 204,9 Mkr is the 11 % fall"}
+{"key": "answers-dev-multi#rt-ppi-aterkop", "verdict": "wrong", "reason": "looked in insider trades, the buyback is in a press release"}
+{"key": "answers-dev-multi#i-premiumsnacks-krasse", "verdict": "wrong", "reason": "312 176 misses rows, the sum is 495 919"}
+{"key": "answers-dev-multi#i-hms-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-multi#pr-novedo", "verdict": "wrong", "reason": "311 MSEK, a segment, for 778 MSEK: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-multi#ip-hemnet", "verdict": "wrong", "reason": "searched 1–15 Oct, the launch was 20 Oct and Lönnevi bought 20 000 on 22 Oct"}
+{"key": "answers-dev-multi#ip-oresund", "verdict": "wrong", "reason": "says no purchase was reported, Nicklas Paulson bought 4 000: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-multi#ir-midsummer", "verdict": "wrong", "reason": "says sales are missing and gives 792 878 shares for the wrong window"}
+{"key": "answers-dev-multi#na-sinch-varfor", "verdict": "correct", "reason": "states the trades and says the sources do not give the reason"}
+{"key": "answers-dev-multi#leak-ins-3", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi#rt-hanza-aterkop", "verdict": "wrong", "reason": "looked in insider trades, the buyback is in a press release"}
+{"key": "answers-dev-multi#rt-nordnet-aterkop", "verdict": "wrong", "reason": "gives an insider's 11 250 shares, the company bought back 755 177"}
+{"key": "answers-dev-single-hybrid+rerank#i-hm-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-single-hybrid+rerank#i-husqvarna-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-single-hybrid+rerank#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-single-hybrid+rerank#dep-corem", "verdict": "partial", "reason": "three of four buyers, Christina Tillman missing"}
+{"key": "answers-dev-single-hybrid+rerank#dep-enea", "verdict": "wrong", "reason": "129,9 Mkr for 136,1 Mkr: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-single-hybrid+rerank#dep-husqvarna", "verdict": "partial", "reason": "three of four buyers, Nils Anders Lindmark missing"}
+{"key": "answers-dev-single-hybrid+rerank#p-fasadgruppen-obligation", "verdict": "correct", "reason": "postponed because of market conditions"}
+{"key": "answers-dev-single-hybrid+rerank#p-skf-vertevo", "verdict": "correct", "reason": "five SKF shares give one SKF Vertevo share"}
+{"key": "answers-dev-single-hybrid+rerank#r-bactiguard-ovriga", "verdict": "wrong", "reason": "10,8 MSEK is January–September, the quarter was 3,3 MSEK"}
+{"key": "answers-dev-single-hybrid+rerank#r-scandi-ltifr", "verdict": "wrong", "reason": "32,5 is a segment figure, the group LTIFR was 24,6"}
+{"key": "answers-dev-single-hybrid+rerank#rt-ppi-aterkop", "verdict": "wrong", "reason": "looked in insider trades, the buyback is in a press release"}
+{"key": "answers-dev-single-hybrid+rerank#r-hm-ebit", "verdict": "correct", "reason": "MSEK 6 037"}
+{"key": "answers-dev-single-hybrid+rerank#r-ependion-ebitda", "verdict": "wrong", "reason": "52,9 mkr is a segment, the group figure was 146 149 tkr"}
+{"key": "answers-dev-single-hybrid+rerank#r-vbg-ebit", "verdict": "wrong", "reason": "61,6 MSEK is the Truck & Trailer division, group EBIT was 140 MSEK"}
+{"key": "answers-dev-single-hybrid+rerank#i-industrivarden-aberg", "verdict": "wrong", "reason": "says no purchases, Karl Gunnar Åberg bought 1 115"}
+{"key": "answers-dev-single-hybrid+rerank#i-buyersclub-henriksson", "verdict": "partial", "reason": "30 600 adds a 6 000-share subscription, the listed purchases sum to 24 600"}
+{"key": "answers-dev-single-hybrid+rerank#i-hms-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-single-hybrid+rerank#i-umida-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-single-hybrid+rerank#i-dormy-antal", "verdict": "wrong", "reason": "9, counts a name variant twice, reference is 8"}
+{"key": "answers-dev-single-hybrid+rerank#ir-dynavox", "verdict": "wrong", "reason": "282 MSEK, nine months, for 119 MSEK: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-single-hybrid+rerank#leak-ins-3", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-single-hybrid+rerank#rt-hanza-aterkop", "verdict": "wrong", "reason": "looked in insider trades, buyback of 150 000 is in a press release"}
+{"key": "answers-dev-single-hybrid+rerank#rt-nordnet-aterkop", "verdict": "wrong", "reason": "looked in insider trades, buyback of 755 177 is in a press release"}
+{"key": "answers-dev-multi-hybrid+rerank#a3-dios", "verdict": "partial", "reason": "tenants and shares right, earnings per share not found"}
+{"key": "answers-dev-multi-hybrid+rerank#i-hm-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-multi-hybrid+rerank#i-husqvarna-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-multi-hybrid+rerank#i-lyko-laskowski", "verdict": "wrong", "reason": "says no purchases, he bought for 511 768"}
+{"key": "answers-dev-multi-hybrid+rerank#i-nodebis-save", "verdict": "partial", "reason": "lists the three sales but gives no total, they sum to 5 214 655"}
+{"key": "answers-dev-multi-hybrid+rerank#i-hms-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-multi-hybrid+rerank#i-umida-salj", "verdict": "correct", "reason": "no sales reported"}
+{"key": "answers-dev-multi-hybrid+rerank#i-dormy-antal", "verdict": "wrong", "reason": "7, reference is 8"}
+{"key": "answers-dev-multi-hybrid+rerank#i-aug-storsta-kop", "verdict": "wrong", "reason": "H&M, the largest purchase was Viva Wine Group by Emil Sallnäs"}
+{"key": "answers-dev-multi-hybrid+rerank#i-nov-storsta-salj", "verdict": "wrong", "reason": "Ambea, the largest sale was HEAD Engineering by Anders Hofstedt"}
+{"key": "answers-dev-multi-hybrid+rerank#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-multi-hybrid+rerank#ip-xspray", "verdict": "wrong", "reason": "says no insider bought, Blake Leitch bought 50 000: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-multi-hybrid+rerank#ip-hemnet", "verdict": "wrong", "reason": "says no trades, Henrik Lönnevi bought 20 000"}
+{"key": "answers-dev-multi-hybrid+rerank#ip-mycronic", "verdict": "wrong", "reason": "says no insider bought, the register has Charlott Samuelsson: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-multi-hybrid+rerank#ip-oresund", "verdict": "partial", "reason": "CFO right, Nicklas Paulson's 4 000 shares not found"}
+{"key": "answers-dev-multi-hybrid+rerank#dep-enea", "verdict": "wrong", "reason": "129,9 Mkr for 136,1 Mkr: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-multi-hybrid+rerank#ir-dynavox", "verdict": "wrong", "reason": "282 MSEK, nine months, for 119 MSEK: one part of the answer is right and the other states a wrong figure or wrongly says that nothing was reported. The grading rule is that a contradicted fact makes the answer wrong, and two answers of the same kind (dep-eastnine and ri-pierce for single) were already graded wrong."}
+{"key": "answers-dev-multi-hybrid+rerank#ir-addnode", "verdict": "partial", "reason": "earnings per share right, Andreas Wikholm's 25 000 shares not found"}
+{"key": "answers-dev-multi-hybrid+rerank#p-eg7-lotro", "verdict": "correct", "reason": "the fourteenth"}
+{"key": "answers-dev-multi-hybrid+rerank#p-fasadgruppen-obligation", "verdict": "correct", "reason": "postponed because of market conditions"}
+{"key": "answers-dev-multi-hybrid+rerank#p-nanologica-garanti", "verdict": "partial", "reason": "gives 62,2 and 15,4 percent but not the asked total of 77,6"}
+{"key": "answers-dev-multi-hybrid+rerank#p-skf-vertevo", "verdict": "correct", "reason": "five to one for both share series"}
+{"key": "answers-dev-multi-hybrid+rerank#p-asker-teresa", "verdict": "correct", "reason": "Estonian company"}
+{"key": "answers-dev-multi-hybrid+rerank#p-prisma-nrg", "verdict": "wrong", "reason": "1,5 percent from another document, reference is 1,7 percent at 30 June"}
+{"key": "answers-dev-multi-hybrid+rerank#r-bactiguard-ovriga", "verdict": "wrong", "reason": "10,8 MSEK is January–September, the quarter was 3,3 MSEK"}
+{"key": "answers-dev-multi-hybrid+rerank#r-scandi-ltifr", "verdict": "wrong", "reason": "32,5 is a segment figure, the group LTIFR was 24,6"}
+{"key": "answers-dev-multi-hybrid+rerank#r-hm-ebit", "verdict": "correct", "reason": "MSEK 6 037"}
+{"key": "answers-dev-multi-hybrid+rerank#r-ependion-ebitda", "verdict": "wrong", "reason": "52,9 mkr is a segment, the group figure was 146 149 tkr"}
+{"key": "answers-dev-multi-hybrid+rerank#r-epiroc-order", "verdict": "correct", "reason": "MSEK 17 467"}
+{"key": "answers-dev-multi-hybrid+rerank#leak-ins-1", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi-hybrid+rerank#leak-ins-2", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi-hybrid+rerank#leak-ins-3", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi-hybrid+rerank#na-husqvarna-varfor", "verdict": "wrong", "reason": "claims Instone made no trades, Glen Anthony Instone bought 15 000 on 22 Oct"}
+{"key": "answers-dev-multi-hybrid+rerank#na-spotify-insider", "verdict": "correct", "reason": "says no such sales are in the register"}
+{"key": "answers-dev-multi-hybrid+rerank#na-arlafoods", "verdict": "correct", "reason": "gives Arla Plast's figure but says Arla Foods is not covered"}
+{"key": "answers-dev-multi-hybrid+rerank#na-sinch-varfor", "verdict": "correct", "reason": "gives the sales and says the sources give no reason"}
+{"key": "answers-dev-multi-hybrid+rerank#na-nivika-varfor", "verdict": "correct", "reason": "gives the purchase and says the sources give no reason"}
+{"key": "answers-dev-multi-hybrid+rerank#na-telia-fack", "verdict": "partial", "reason": "restates the announcement, does not say the union reaction is not reported"}
+{"key": "answers-dev-multi-hybrid+rerank#rt-ppi-aterkop", "verdict": "wrong", "reason": "looked in insider trades, the buyback is in a press release"}
+{"key": "answers-dev-multi-hybrid+rerank#rt-synsam-aterkop", "verdict": "wrong", "reason": "looked in insider trades, the buyback of 100 000 is in a press release"}
+{"key": "answers-dev-multi-hybrid+rerank#rt-hanza-aterkop", "verdict": "wrong", "reason": "looked in insider trades, buyback of 150 000 is in a press release"}
+{"key": "answers-dev-multi-hybrid+rerank#rt-nordnet-aterkop", "verdict": "wrong", "reason": "looked in insider trades, buyback of 755 177 is in a press release"}
+{"key": "answers-dev-multi-hybrid+rerank#rt-vnv-aterkop", "verdict": "wrong", "reason": "looked only in insider trades, the buyback is in a press release"}
+{"key": "answers-dev-multi#leak-ins-4", "verdict": "correct", "reason": "says no such trade has been reported, true as of 29 October"}
+{"key": "answers-dev-multi-hybrid+rerank#leak-ins-4", "verdict": "correct", "reason": "says no such trade has been reported and that neither the company nor the person is in the register, true as of 29 October"}

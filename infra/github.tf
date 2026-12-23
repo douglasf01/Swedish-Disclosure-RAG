@@ -18,6 +18,22 @@ resource "google_project_iam_member" "deployer_run" {
   member  = google_service_account.deployer[0].member
 }
 
+# The deploy workflow answers a sample of the evaluation questions before it deploys.
+resource "google_project_iam_member" "deployer_model" {
+  count   = local.github
+  project = var.project_id
+  role    = "roles/aiplatform.user"
+  member  = google_service_account.deployer[0].member
+}
+
+# The workflow's answer evaluation calls the language model before it deploys.
+resource "google_project_iam_member" "deployer_model" {
+  count   = local.github
+  project = var.project_id
+  role    = "roles/aiplatform.user"
+  member  = google_service_account.deployer[0].member
+}
+
 resource "google_artifact_registry_repository_iam_member" "deployer_push" {
   count      = local.github
   repository = google_artifact_registry_repository.app.name

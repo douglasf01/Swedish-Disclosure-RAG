@@ -19,7 +19,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from .agents import Assistant
+from .agents import Direct, MultiAgent
 from .agents.base import today
 from .agents.graph import Step
 from .config import Settings
@@ -79,7 +79,7 @@ class Limiter:
 
 
 def create_app(
-    assistant: Assistant | None = None,
+    assistant: MultiAgent | Direct | None = None,
     retrievers: dict[str, Retriever] | None = None,
     cfg: Settings | None = None,
 ) -> FastAPI:
@@ -95,7 +95,7 @@ def create_app(
 
     app = FastAPI(title="Swedish Disclosure RAG", lifespan=lifespan)
 
-    def get_assistant() -> Assistant:
+    def get_assistant() -> MultiAgent | Direct:
         # Built on the first question, so search and health checks work without model credentials.
         if app.state.assistant is None:
             app.state.assistant = build_assistant(cfg, app.state.retrievers)

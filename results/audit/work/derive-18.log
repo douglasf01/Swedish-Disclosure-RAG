@@ -1,0 +1,132 @@
+{"at": "08:08:32", "item": "q206", "as_of": "2026-11-12", "command": "find", "pattern": "Beräkningskonsulter", "company": "", "where": "press", "limit": 12}
+{"at": "08:08:34", "item": "q213", "as_of": "2026-11-12", "command": "find", "pattern": "Kuststaden", "company": "Episurf", "where": "press", "limit": 12}
+{"at": "08:08:36", "item": "q215", "as_of": "2026-11-12", "command": "find", "pattern": "CFO|finanschef|ekonomichef|chief financial", "company": "GARO", "where": "all", "limit": 12}
+{"at": "08:08:38", "item": "q222", "as_of": "2026-11-12", "command": "find", "pattern": "Netel.{0,80}Infrea|Infrea.{0,80}Netel", "company": "", "where": "press", "limit": 12}
+{"at": "08:08:41", "item": "q225", "as_of": "2026-11-12", "command": "find", "pattern": "Vertevo.{0,200}(Nasdaq|noter|list)", "company": "", "where": "all", "limit": 12}
+{"at": "08:08:44", "item": "q228", "as_of": "2026-11-12", "command": "find", "pattern": "Security & Defence|Security &amp; Defence", "company": "NOTE", "where": "press", "limit": 12}
+{"at": "08:08:46", "item": "q245", "as_of": "2026-11-12", "command": "find", "pattern": "(Finland|finsk|Finnish).{0,200}(skatt|tax)|(skatt|tax).{0,200}(Finland|finsk|Finnish)", "company": "SBB", "where": "all", "limit": 12}
+{"at": "08:08:48", "item": "q253", "as_of": "2026-11-12", "command": "find", "pattern": "Sebastian Inger", "company": "", "where": "all", "limit": 12}
+{"at": "08:08:51", "item": "q289", "as_of": "2026-11-12", "command": "find", "pattern": "Holmström Fastigheter", "company": "", "where": "press", "limit": 12}
+{"at": "08:08:53", "item": "q297", "as_of": "2026-11-12", "command": "find", "pattern": "Teresa", "company": "Asker", "where": "all", "limit": 12}
+{"at": "08:08:56", "item": "q302", "as_of": "2026-11-12", "command": "find", "pattern": "EMCITATE.{0,200}FDA|FDA.{0,200}EMCITATE", "company": "Egetis", "where": "press", "limit": 12}
+{"at": "08:08:58", "item": "q327", "as_of": "2026-11-12", "command": "find", "pattern": "valberedning", "company": "Svedbergs", "where": "press", "limit": 12}
+{"at": "08:09:00", "item": "q331", "as_of": "2026-11-12", "command": "find", "pattern": "Helsingfors|Helsinki", "company": "Skanska", "where": "press", "limit": 12}
+{"at": "08:09:01", "item": "q342", "as_of": "2026-11-12", "command": "find", "pattern": "strategic project|strategiskt projekt", "company": "Viscaria", "where": "all", "limit": 12}
+{"at": "08:09:03", "item": "q367", "as_of": "2026-11-12", "command": "find", "pattern": "MoonSurge", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:06", "item": "q376", "as_of": "2026-11-12", "command": "find", "pattern": "revolverande|revolving", "company": "Voi", "where": "all", "limit": 12}
+{"at": "08:09:08", "item": "q387", "as_of": "2026-11-12", "command": "find", "pattern": "preliminär|preliminary", "company": "Transtema", "where": "press", "limit": 12}
+{"at": "08:09:10", "item": "q402", "as_of": "2026-11-12", "command": "find", "pattern": "Toppledare", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:12", "item": "q432", "as_of": "2026-11-12", "command": "find", "pattern": "Hines", "company": "", "where": "press", "limit": 12}
+{"at": "08:09:14", "item": "q434", "as_of": "2026-11-12", "command": "find", "pattern": "Scandic Alvik", "company": "", "where": "press", "limit": 12}
+{"at": "08:09:16", "item": "q441", "as_of": "2026-11-12", "command": "find", "pattern": "grön.{0,30}obligation|green bond", "company": "Klövern", "where": "all", "limit": 12}
+{"at": "08:09:18", "item": "q448", "as_of": "2026-11-12", "command": "find", "pattern": "stängningskurs|closing price|slutkurs|sista betalkurs|share price", "company": "Saab", "where": "all", "limit": 12}
+{"at": "08:09:20", "item": "q448", "as_of": "2026-11-12", "command": "list", "company": "Saab", "since": "2026-10-28", "limit": 60}
+{"at": "08:09:21", "item": "q448", "as_of": "2026-11-12", "command": "sql", "select": "SELECT * FROM trades WHERE issuer ILIKE '%saab%' AND transaction_date BETWEEN '2026-10-29' AND '2026-11-02'"}
+{"at": "08:09:22", "item": "q294", "as_of": "2026-11-12", "command": "find", "pattern": "steg mest|kursutveckling.{0,60}oktober|oktober.{0,60}kursutveckling|best.performing (share|stock)", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:27", "item": "q294", "as_of": "2026-11-12", "command": "schema"}
+{"at": "08:09:40", "item": "q213", "as_of": "2026-11-12", "command": "show", "id": 1476655, "grep": "property value|fastighetsvärde|agreed|underlying", "context": 200}
+{"at": "08:09:41", "item": "q213", "as_of": "2026-11-12", "command": "find", "pattern": "Kuststaden.{0,400}(fastighetsvärde|property value)|(fastighetsvärde|property value).{0,400}Kuststaden", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:47", "item": "q213", "as_of": "2026-11-12", "command": "list", "company": "Episurf", "since": "0000", "limit": 60}
+{"at": "08:09:49", "item": "q245", "as_of": "2026-11-12", "command": "companies", "name": "Samhällsbyggnad"}
+{"at": "08:09:51", "item": "q245", "as_of": "2026-11-12", "command": "find", "pattern": "(Finland|finsk|Finnish|finländsk).{0,250}(skatt|tax)|(skatt|tax).{0,250}(Finland|finsk|Finnish|finländsk)", "company": "Samhällsbyggnadsbolaget", "where": "all", "limit": 12}
+{"at": "08:09:53", "item": "q327", "as_of": "2026-11-12", "command": "show", "id": 1463259, "grep": "", "context": 200}
+{"at": "08:09:55", "item": "q253", "as_of": "2026-11-12", "command": "show", "id": 1461125, "grep": "Koeppen", "context": 200}
+{"at": "08:09:57", "item": "q289", "as_of": "2026-11-12", "command": "show", "id": 1473233, "grep": "", "context": 200}
+{"at": "08:09:59", "item": "q289", "as_of": "2026-11-12", "command": "show", "id": 1474169, "grep": "fastighetsvärde|miljoner|MSEK|Mkr", "context": 200}
+{"at": "08:10:01", "item": "q387", "as_of": "2026-11-12", "command": "show", "id": 1475176, "grep": "Nettoomsättning", "context": 200}
+{"at": "08:10:03", "item": "q222", "as_of": "2026-11-12", "command": "show", "id": 1474852, "grep": "Netelinfra", "context": 80}
+{"at": "08:10:05", "item": "q215", "as_of": "2026-11-12", "command": "find", "pattern": "Claesson|ny CFO|tillförordnad", "company": "GARO", "where": "all", "limit": 12}
+{"at": "08:10:07", "item": "q228", "as_of": "2026-11-12", "command": "show", "id": 1461697, "grep": "ordervärde|MSEK", "context": 200}
+{"at": "08:10:08", "item": "q376", "as_of": "2026-11-12", "command": "show", "id": 1465825, "grep": "utök|option|accordion|150 miljoner", "context": 100}
+{"at": "08:10:10", "item": "q441", "as_of": "2026-11-12", "command": "show", "id": 1465731, "grep": "MSEK", "context": 100}
+{"at": "08:10:12", "item": "q297", "as_of": "2026-11-12", "command": "show", "id": 1474442, "grep": "Estland", "context": 100}
+{"at": "08:10:14", "item": "q434", "as_of": "2026-11-12", "command": "show", "id": 1476538, "grep": "rum", "context": 80}
+{"at": "08:10:16", "item": "q432", "as_of": "2026-11-12", "command": "find", "pattern": "Veddesta", "company": "Magnolia", "where": "all", "limit": 12}
+{"at": "08:10:18", "item": "q342", "as_of": "2026-11-12", "command": "show", "id": 1469321, "grep": "Critical|förordning", "context": 150}
+{"at": "08:10:20", "item": "q206", "as_of": "2026-11-12", "command": "show", "id": 1474858, "grep": "800", "context": 100}
+{"at": "08:10:22", "item": "q225", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "1 december", "context": 100}
+{"at": "08:10:23", "item": "q448", "as_of": "2026-11-12", "command": "sql", "select": "SELECT transaction_date,person,nature,venue,volume,price,currency,instrument_name FROM trades WHERE lower(issuer) LIKE '%saab%' AND status='Aktuell' AND transaction_date BETWEEN '2026-10-15' AND '2026-11-10' ORDER BY 1"}
+{"at": "08:10:24", "item": "q448", "as_of": "2026-11-12", "command": "find", "pattern": "Saab.{0,100}(aktie|share|kurs).{0,100}(30 oktober|30 October|oktober 2026)", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:27", "item": "q448", "as_of": "2026-11-12", "command": "find", "pattern": "Saab.{0,60}(aktiekurs|börskurs|stängning|closing|share price)", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:29", "item": "q294", "as_of": "2026-11-12", "command": "find", "pattern": "(Stockholmsbörsen|Nasdaq Stockholm|OMXS).{0,150}(steg|ökade|gick upp).{0,60}(under|i) oktober", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:34", "item": "q294", "as_of": "2026-11-12", "command": "find", "pattern": "aktiekurs.{0,60}(steg|ökade|stigit).{0,80}oktober", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:37", "item": "q294", "as_of": "2026-11-12", "command": "find", "pattern": "(vinnare|winner|största uppgång|kursraket).{0,80}(aktie|börs|share|stock)", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:49", "item": "q213", "as_of": "2026-11-12", "command": "find", "pattern": "Kuststaden|647", "company": "Episurf", "where": "reports", "limit": 12}
+{"at": "08:10:51", "item": "q245", "as_of": "2026-11-12", "command": "show", "id": 1475603, "grep": "", "context": 200}
+{"at": "08:10:53", "item": "q245", "as_of": "2026-11-12", "command": "find", "pattern": "skatteåterbetalning|tax refund|återbetalning.{0,80}skatt", "company": "Samhällsbyggnadsbolaget", "where": "all", "limit": 12}
+{"at": "08:10:55", "item": "q228", "as_of": "2026-11-12", "command": "find", "pattern": "160 ?(MSEK|Mkr|miljoner)", "company": "NOTE", "where": "all", "limit": 12}
+{"at": "08:10:56", "item": "q294", "as_of": "2026-11-12", "command": "find", "pattern": "oktober.{0,200}(aktier|bolag).{0,80}(steg|stigit|uppgång)", "company": "Avanza", "where": "press", "limit": 12}
+{"at": "08:10:58", "item": "q294", "as_of": "2026-11-12", "command": "find", "pattern": "(aktien|share price|the share).{0,60}(steg|stigit|ökade|rose|increased).{0,80}(oktober|October)", "company": "", "where": "all", "limit": 12}
+{"at": "08:11:05", "item": "q448", "as_of": "2026-11-12", "command": "list", "company": "Saab", "since": "2026-10-15", "limit": 60}
+{"at": "08:11:07", "item": "q448", "as_of": "2026-11-12", "command": "find", "pattern": "återköp|repurchase|buyback", "company": "Saab", "where": "all", "limit": 12}
+{"at": "08:11:08", "item": "q448", "as_of": "2026-11-12", "command": "companies", "name": "Saab"}
+{"at": "08:11:10", "item": "q342", "as_of": "2026-11-12", "command": "find", "pattern": "2024/1252|Critical Raw Materials", "company": "Viscaria", "where": "reports", "limit": 12}
+{"at": "08:11:12", "item": "q222", "as_of": "2026-11-12", "command": "show", "id": 1474845, "grep": "Netelinfra|firma|företagsnamn", "context": 100}
+{"at": "08:11:13", "item": "q327", "as_of": "2026-11-12", "command": "find", "pattern": "valberedning.{0,300}(2027|procent)", "company": "Svedbergs", "where": "reports", "limit": 12}
+{"at": "08:11:42", "item": "q206", "as_of": "2026-11-12", "command": "show", "id": 1474858, "grep": "med\\s+45\\s+år\\s+i\\s+branschen\\s+och\\s+omkring\\s+800\\s+uppdrag\\s+om\\s+året", "context": 40}
+{"at": "08:11:43", "item": "q213", "as_of": "2026-11-12", "command": "show", "id": 1476655, "grep": "The\\s+agreed\\s+property\\s+value\\s+of\\s+SEK\\s+647\\s+mn\\s+is\\s+unchanged\\.", "context": 40}
+{"at": "08:11:44", "item": "q213", "as_of": "2026-11-12", "command": "show", "id": 1459725, "grep": "till\\s+ett\\s+överenskommet\\s+fastighetsvärde\\s+om\\s+SEK\\s+647\\s+miljoner", "context": 40}
+{"at": "08:11:45", "item": "q215", "as_of": "2026-11-12", "command": "show", "id": 1475508, "grep": "Helena\\s+Claesson,\\s+CFO", "context": 40}
+{"at": "08:11:47", "item": "q215", "as_of": "2026-11-12", "command": "show", "id": 1475508, "grep": "finansdirektör\\s+Helena\\s+Claesson", "context": 40}
+{"at": "08:11:48", "item": "q222", "as_of": "2026-11-12", "command": "show", "id": 1474852, "grep": "den\\s+nya\\s+koncernen\\s+får\\s+namnet\\s+Netelinfra", "context": 40}
+{"at": "08:11:50", "item": "q222", "as_of": "2026-11-12", "command": "show", "id": 1474852, "grep": "Netelinfra\\s+bildades\\s+den\\s+4\\s+november\\s+2026\\s+genom\\s+fusionen", "context": 40}
+{"at": "08:11:51", "item": "q225", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "1\\s+december\\s+2026:\\s+Första\\s+dag\\s+för\\s+handel\\s+i\\s+SKF\\s+Vertevos\\s+aktier\\s+på\\s+Nasdaq\\s+Stockholm", "context": 40}
+{"at": "08:11:53", "item": "q225", "as_of": "2026-11-12", "command": "show", "id": 1466494, "grep": "inför\\s+planerad\\s+notering\\s+av\\s+SKF\\s+Vertevo\\s+AB\\s+på\\s+Nasdaq\\s+Stockholm\\s+den\\s+1\\s+december\\s+2026", "context": 40}
+{"at": "08:11:54", "item": "q228", "as_of": "2026-11-12", "command": "show", "id": 1461697, "grep": "med\\s+ett\\s+uppskattat\\s+ordervärde\\s+om\\s+cirka\\s+160\\s+MSEK\\s+över\\s+en\\s+treårsperiod", "context": 40}
+{"at": "08:11:56", "item": "q245", "as_of": "2026-11-12", "command": "show", "id": 1475603, "grep": "får\\s+tillbaka\\s+16\\s+meur,\\s+motsvarande\\s+cirka\\s+177\\s+mkr", "context": 40}
+{"at": "08:11:58", "item": "q245", "as_of": "2026-11-12", "command": "show", "id": 1475603, "grep": "Beloppet\\s+är\\s+exklusive\\s+ränta,\\s+varför\\s+det\\s+totala\\s+kassainflödet\\s+förväntas\\s+bli\\s+något\\s+högre", "context": 40}
+{"at": "08:11:59", "item": "q253", "as_of": "2026-11-12", "command": "show", "id": 1461125, "grep": "has\\s+been\\s+appointed\\s+Chairman\\s+of\\s+the\\s+Board\\s+of\\s+Directors\\s+with\\s+immediate\\s+effect", "context": 40}
+{"at": "08:12:01", "item": "q253", "as_of": "2026-11-12", "command": "show", "id": 1461124, "grep": "was\\s+succeeded\\s+by\\s+Alexander\\s+Koeppen,\\s+previously\\s+a\\s+member\\s+of\\s+the\\s+Board", "context": 40}
+{"at": "08:12:03", "item": "q289", "as_of": "2026-11-12", "command": "show", "id": 1473233, "grep": "Det\\s+överenskomna\\s+fastighetsvärdet\\s+uppgår\\s+till\\s+296,75\\s+miljoner\\s+kronor", "context": 40}
+{"at": "08:12:04", "item": "q289", "as_of": "2026-11-12", "command": "show", "id": 1473233, "grep": "om\\s+försäljning\\s+av\\s+totalt\\s+4\\s+fastigheter\\s+i\\s+Stockholmsregionen", "context": 40}
+{"at": "08:12:06", "item": "q297", "as_of": "2026-11-12", "command": "show", "id": 1474442, "grep": "en\\s+leverantör\\s+specialiserad\\s+på\\s+rörelsehjälpmedel\\s+och\\s+personlig\\s+hjälpmedelsutrustning\\s+i\\s+Estland", "context": 40}
+{"at": "08:12:08", "item": "q297", "as_of": "2026-11-12", "command": "show", "id": 1474442, "grep": "via\\s+11\\s+servicecenter\\s+över\\s+hela\\s+Estland\\s+och\\s+online", "context": 40}
+{"at": "08:12:10", "item": "q302", "as_of": "2026-11-12", "command": "show", "id": 1465784, "grep": "för\\s+behandling\\s+av\\s+perifer\\s+tyreotoxikos\\s+hos\\s+vuxna\\s+och\\s+pediatriska\\s+patienter\\s+med", "context": 40}
+{"at": "08:12:12", "item": "q302", "as_of": "2026-11-12", "command": "show", "id": 1475084, "grep": "FDA\\s+godkände\\s+EMCITATE\\s+för\\s+behandling\\s+av\\s+perifer\\s+tyreotoxikos\\s+hos\\s+patienter\\s+med\\s+MCT8\\-brist\\s+i\\s+USA", "context": 40}
+{"at": "08:12:14", "item": "q327", "as_of": "2026-11-12", "command": "show", "id": 1463259, "grep": "Totalt\\s+representerar\\s+valberedningen\\s+70\\s+procent\\s+av\\s+rösterna\\s+för\\s+samtliga\\s+aktier\\s+i\\s+bolaget", "context": 40}
+{"at": "08:12:16", "item": "q331", "as_of": "2026-11-12", "command": "show", "id": 1475786, "grep": "Skanska\\s+investerar\\s+i\\s+ett\\s+bostadsprojekt\\s+med\\s+50\\s+lägenheter\\s+i\\s+Helsingfors,\\s+Finland", "context": 40}
+{"at": "08:12:18", "item": "q342", "as_of": "2026-11-12", "command": "show", "id": 1469321, "grep": "till\\s+ett\\s+strategiskt\\s+projekt\\s+enligt\\s+Critical\\s+Raw\\s+Materials\\s+Act\\s+\\(CRMA\\)", "context": 40}
+{"at": "08:12:20", "item": "q342", "as_of": "2026-11-12", "command": "show", "id": 1473375, "grep": "strategiskt\\s+projekt\\s+enligt\\s+EU:s\\s+förordning\\s+om\\s+kritiska\\s+råmaterial\\s+\\(CRMA\\)", "context": 40}
+{"at": "08:12:22", "item": "q367", "as_of": "2026-11-12", "command": "show", "id": 1474427, "grep": "en\\s+ledande\\s+portugisisk\\s+distributör\\s+av\\s+högkvalitativa\\s+medicintekniska\\s+produkter\\s+inom\\s+avancerad\\s+kirurgi", "context": 40}
+{"at": "08:12:24", "item": "q376", "as_of": "2026-11-12", "command": "show", "id": 1465825, "grep": "ny\\s+revolverande\\s+kreditfacilitet\\s+om\\s+150\\s+miljoner\\s+EUR", "context": 40}
+{"at": "08:12:26", "item": "q376", "as_of": "2026-11-12", "command": "show", "id": 1471816, "grep": "ny\\s+revolverande\\s+kreditfacilitet\\s+om\\s+150\\s+miljoner\\s+EUR\\s+med\\s+Danske\\s+Bank,\\s+Swedbank\\s+och\\s+DNB", "context": 40}
+{"at": "08:12:28", "item": "q387", "as_of": "2026-11-12", "command": "show", "id": 1473756, "grep": "Nettoomsättning:\\s+539,9\\s+Mkr\\s+\\(617,8\\),\\s+en\\s+förändring\\s+med\\s+\\-12,6\\s+%", "context": 40}
+{"at": "08:12:30", "item": "q387", "as_of": "2026-11-12", "command": "show", "id": 1475176, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+539,9\\s+Mkr\\s+\\(617,8\\)", "context": 40}
+{"at": "08:12:32", "item": "q402", "as_of": "2026-11-12", "command": "show", "id": 1458568, "grep": "Axel\\s+Berntsson,\\s+VD\\s+och\\s+Koncernchef\\s+i\\s+Bulten\\s+AB\\s+har\\s+utsetts\\s+till\\s+Framtidens\\s+Toppledare\\s+2026", "context": 40}
+{"at": "08:12:34", "item": "q432", "as_of": "2026-11-12", "command": "show", "id": 1466447, "grep": "Projektet\\s+omfattar\\s+197\\s+hyreslägenheter\\s+om\\s+totalt\\s+cirka\\s+9\\s+200\\s+kvm\\s+BOA", "context": 40}
+{"at": "08:12:36", "item": "q434", "as_of": "2026-11-12", "command": "show", "id": 1476538, "grep": "Scandic\\s+Alvik\\s+i\\s+Stockholm,\\s+med\\s+330\\s+rum", "context": 40}
+{"at": "08:12:38", "item": "q441", "as_of": "2026-11-12", "command": "show", "id": 1465731, "grep": "seniora\\s+icke\\-säkerställda\\s+gröna\\s+obligationer\\s+om\\s+200\\s+MSEK", "context": 40}
+{"at": "08:12:43", "item": "q402", "as_of": "2026-11-12", "command": "show", "id": 1458568, "grep": "Berntsson", "context": 150}
+{"at": "08:12:45", "item": "q206", "as_of": "2026-11-12", "command": "show", "id": 1474858, "grep": "med\\s+45\\s+år\\s+i\\s+branschen\\s+och\\s+omkring\\s+800\\s+uppdrag\\s+om\\s+året", "context": 40}
+{"at": "08:12:47", "item": "q213", "as_of": "2026-11-12", "command": "show", "id": 1476655, "grep": "The\\s+agreed\\s+property\\s+value\\s+of\\s+SEK\\s+647\\s+mn\\s+is\\s+unchanged\\.", "context": 40}
+{"at": "08:12:48", "item": "q213", "as_of": "2026-11-12", "command": "show", "id": 1459725, "grep": "till\\s+ett\\s+överenskommet\\s+fastighetsvärde\\s+om\\s+SEK\\s+647\\s+miljoner", "context": 40}
+{"at": "08:12:50", "item": "q215", "as_of": "2026-11-12", "command": "show", "id": 1475508, "grep": "Helena\\s+Claesson,\\s+CFO", "context": 40}
+{"at": "08:12:52", "item": "q215", "as_of": "2026-11-12", "command": "show", "id": 1475508, "grep": "finansdirektör\\s+Helena\\s+Claesson", "context": 40}
+{"at": "08:12:53", "item": "q222", "as_of": "2026-11-12", "command": "show", "id": 1474852, "grep": "den\\s+nya\\s+koncernen\\s+får\\s+namnet\\s+Netelinfra", "context": 40}
+{"at": "08:12:55", "item": "q222", "as_of": "2026-11-12", "command": "show", "id": 1474852, "grep": "Netelinfra\\s+bildades\\s+den\\s+4\\s+november\\s+2026\\s+genom\\s+fusionen", "context": 40}
+{"at": "08:12:57", "item": "q225", "as_of": "2026-11-12", "command": "show", "id": 1476248, "grep": "1\\s+december\\s+2026:\\s+Första\\s+dag\\s+för\\s+handel\\s+i\\s+SKF\\s+Vertevos\\s+aktier\\s+på\\s+Nasdaq\\s+Stockholm", "context": 40}
+{"at": "08:12:58", "item": "q225", "as_of": "2026-11-12", "command": "show", "id": 1466494, "grep": "inför\\s+planerad\\s+notering\\s+av\\s+SKF\\s+Vertevo\\s+AB\\s+på\\s+Nasdaq\\s+Stockholm\\s+den\\s+1\\s+december\\s+2026", "context": 40}
+{"at": "08:13:00", "item": "q228", "as_of": "2026-11-12", "command": "show", "id": 1461697, "grep": "med\\s+ett\\s+uppskattat\\s+ordervärde\\s+om\\s+cirka\\s+160\\s+MSEK\\s+över\\s+en\\s+treårsperiod", "context": 40}
+{"at": "08:13:01", "item": "q245", "as_of": "2026-11-12", "command": "show", "id": 1475603, "grep": "får\\s+tillbaka\\s+16\\s+meur,\\s+motsvarande\\s+cirka\\s+177\\s+mkr", "context": 40}
+{"at": "08:13:03", "item": "q245", "as_of": "2026-11-12", "command": "show", "id": 1475603, "grep": "Beloppet\\s+är\\s+exklusive\\s+ränta,\\s+varför\\s+det\\s+totala\\s+kassainflödet\\s+förväntas\\s+bli\\s+något\\s+högre", "context": 40}
+{"at": "08:13:05", "item": "q253", "as_of": "2026-11-12", "command": "show", "id": 1461125, "grep": "has\\s+been\\s+appointed\\s+Chairman\\s+of\\s+the\\s+Board\\s+of\\s+Directors\\s+with\\s+immediate\\s+effect", "context": 40}
+{"at": "08:13:06", "item": "q253", "as_of": "2026-11-12", "command": "show", "id": 1461124, "grep": "was\\s+succeeded\\s+by\\s+Alexander\\s+Koeppen,\\s+previously\\s+a\\s+member\\s+of\\s+the\\s+Board", "context": 40}
+{"at": "08:13:08", "item": "q289", "as_of": "2026-11-12", "command": "show", "id": 1473233, "grep": "Det\\s+överenskomna\\s+fastighetsvärdet\\s+uppgår\\s+till\\s+296,75\\s+miljoner\\s+kronor", "context": 40}
+{"at": "08:13:09", "item": "q289", "as_of": "2026-11-12", "command": "show", "id": 1473233, "grep": "om\\s+försäljning\\s+av\\s+totalt\\s+4\\s+fastigheter\\s+i\\s+Stockholmsregionen", "context": 40}
+{"at": "08:13:11", "item": "q297", "as_of": "2026-11-12", "command": "show", "id": 1474442, "grep": "en\\s+leverantör\\s+specialiserad\\s+på\\s+rörelsehjälpmedel\\s+och\\s+personlig\\s+hjälpmedelsutrustning\\s+i\\s+Estland", "context": 40}
+{"at": "08:13:12", "item": "q297", "as_of": "2026-11-12", "command": "show", "id": 1474442, "grep": "via\\s+11\\s+servicecenter\\s+över\\s+hela\\s+Estland\\s+och\\s+online", "context": 40}
+{"at": "08:13:14", "item": "q302", "as_of": "2026-11-12", "command": "show", "id": 1465784, "grep": "för\\s+behandling\\s+av\\s+perifer\\s+tyreotoxikos\\s+hos\\s+vuxna\\s+och\\s+pediatriska\\s+patienter\\s+med", "context": 40}
+{"at": "08:13:15", "item": "q302", "as_of": "2026-11-12", "command": "show", "id": 1475084, "grep": "FDA\\s+godkände\\s+EMCITATE\\s+för\\s+behandling\\s+av\\s+perifer\\s+tyreotoxikos\\s+hos\\s+patienter\\s+med\\s+MCT8\\-brist\\s+i\\s+USA", "context": 40}
+{"at": "08:13:16", "item": "q327", "as_of": "2026-11-12", "command": "show", "id": 1463259, "grep": "Totalt\\s+representerar\\s+valberedningen\\s+70\\s+procent\\s+av\\s+rösterna\\s+för\\s+samtliga\\s+aktier\\s+i\\s+bolaget", "context": 40}
+{"at": "08:13:18", "item": "q331", "as_of": "2026-11-12", "command": "show", "id": 1475786, "grep": "Skanska\\s+investerar\\s+i\\s+ett\\s+bostadsprojekt\\s+med\\s+50\\s+lägenheter\\s+i\\s+Helsingfors,\\s+Finland", "context": 40}
+{"at": "08:13:19", "item": "q342", "as_of": "2026-11-12", "command": "show", "id": 1469321, "grep": "till\\s+ett\\s+strategiskt\\s+projekt\\s+enligt\\s+Critical\\s+Raw\\s+Materials\\s+Act\\s+\\(CRMA\\)", "context": 40}
+{"at": "08:13:20", "item": "q342", "as_of": "2026-11-12", "command": "show", "id": 1473375, "grep": "strategiskt\\s+projekt\\s+enligt\\s+EU:s\\s+förordning\\s+om\\s+kritiska\\s+råmaterial\\s+\\(CRMA\\)", "context": 40}
+{"at": "08:13:21", "item": "q367", "as_of": "2026-11-12", "command": "show", "id": 1474427, "grep": "en\\s+ledande\\s+portugisisk\\s+distributör\\s+av\\s+högkvalitativa\\s+medicintekniska\\s+produkter\\s+inom\\s+avancerad\\s+kirurgi", "context": 40}
+{"at": "08:13:22", "item": "q376", "as_of": "2026-11-12", "command": "show", "id": 1465825, "grep": "ny\\s+revolverande\\s+kreditfacilitet\\s+om\\s+150\\s+miljoner\\s+EUR", "context": 40}
+{"at": "08:13:24", "item": "q376", "as_of": "2026-11-12", "command": "show", "id": 1471816, "grep": "ny\\s+revolverande\\s+kreditfacilitet\\s+om\\s+150\\s+miljoner\\s+EUR\\s+med\\s+Danske\\s+Bank,\\s+Swedbank\\s+och\\s+DNB", "context": 40}
+{"at": "08:13:25", "item": "q387", "as_of": "2026-11-12", "command": "show", "id": 1473756, "grep": "Nettoomsättning:\\s+539,9\\s+Mkr\\s+\\(617,8\\),\\s+en\\s+förändring\\s+med\\s+\\-12,6\\s+%", "context": 40}
+{"at": "08:13:26", "item": "q387", "as_of": "2026-11-12", "command": "show", "id": 1475176, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+539,9\\s+Mkr\\s+\\(617,8\\)", "context": 40}
+{"at": "08:13:27", "item": "q402", "as_of": "2026-11-12", "command": "show", "id": 1458568, "grep": "offentliggjort\\s+listan\\s+Framtidens\\s+Toppledare,\\s+där\\s+Axel\\s+Berntsson", "context": 40}
+{"at": "08:13:28", "item": "q432", "as_of": "2026-11-12", "command": "show", "id": 1466447, "grep": "Projektet\\s+omfattar\\s+197\\s+hyreslägenheter\\s+om\\s+totalt\\s+cirka\\s+9\\s+200\\s+kvm\\s+BOA", "context": 40}
+{"at": "08:13:30", "item": "q434", "as_of": "2026-11-12", "command": "show", "id": 1476538, "grep": "Scandic\\s+Alvik\\s+i\\s+Stockholm,\\s+med\\s+330\\s+rum", "context": 40}
+{"at": "08:13:31", "item": "q441", "as_of": "2026-11-12", "command": "show", "id": 1465731, "grep": "seniora\\s+icke\\-säkerställda\\s+gröna\\s+obligationer\\s+om\\s+200\\s+MSEK", "context": 40}

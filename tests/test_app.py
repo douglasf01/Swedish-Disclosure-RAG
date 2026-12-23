@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from disclosures.agents import Assistant, PressSpecialist
+from disclosures.agents import MultiAgent, PressSpecialist
 from disclosures.app import create_app
 from disclosures.config import Settings
 
@@ -8,7 +8,7 @@ from .conftest import ScriptedModel, final, search
 
 
 def client(retriever, replies, **env):
-    assistant = Assistant([PressSpecialist(retriever, ScriptedModel(*replies))], ScriptedModel())
+    assistant = MultiAgent([PressSpecialist(retriever, ScriptedModel(*replies))], ScriptedModel())
     return TestClient(create_app(assistant, {"press": retriever}, Settings(**env)))
 
 

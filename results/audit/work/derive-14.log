@@ -1,0 +1,107 @@
+{"at": "08:08:22", "item": "q216", "as_of": "2026-11-12", "command": "schema"}
+{"at": "08:08:28", "item": "q216", "as_of": "2026-11-12", "command": "list", "company": "Epiroc", "since": "0000", "limit": 60}
+{"at": "08:08:30", "item": "q220", "as_of": "2026-11-12", "command": "list", "company": "RevolutionRace", "since": "0000", "limit": 60}
+{"at": "08:08:32", "item": "q220", "as_of": "2026-11-12", "command": "list", "company": "RVRC", "since": "0000", "limit": 60}
+{"at": "08:08:34", "item": "q238", "as_of": "2026-11-12", "command": "list", "company": "Arla Plast", "since": "0000", "limit": 60}
+{"at": "08:08:36", "item": "q247", "as_of": "2026-11-12", "command": "list", "company": "Dometic", "since": "0000", "limit": 60}
+{"at": "08:08:38", "item": "q255", "as_of": "2026-10-22", "command": "list", "company": "K-Fast", "since": "0000", "limit": 60}
+{"at": "08:08:40", "item": "q257", "as_of": "2026-11-12", "command": "list", "company": "Hufvudstaden", "since": "0000", "limit": 60}
+{"at": "08:08:42", "item": "q267", "as_of": "2026-11-12", "command": "list", "company": "SynAct", "since": "0000", "limit": 60}
+{"at": "08:08:43", "item": "q268", "as_of": "2026-11-12", "command": "list", "company": "Castellum", "since": "0000", "limit": 60}
+{"at": "08:08:46", "item": "q283", "as_of": "2026-11-12", "command": "list", "company": "Stockholm Exergi", "since": "0000", "limit": 60}
+{"at": "08:08:48", "item": "q286", "as_of": "2026-11-12", "command": "list", "company": "Kinnevik", "since": "0000", "limit": 60}
+{"at": "08:08:50", "item": "q293", "as_of": "2026-11-12", "command": "list", "company": "Stockwik", "since": "0000", "limit": 60}
+{"at": "08:08:52", "item": "q307", "as_of": "2026-11-12", "command": "list", "company": "Sobi", "since": "0000", "limit": 60}
+{"at": "08:08:54", "item": "q307", "as_of": "2026-11-12", "command": "list", "company": "Swedish Orphan", "since": "0000", "limit": 60}
+{"at": "08:08:56", "item": "q321", "as_of": "2026-11-12", "command": "list", "company": "Cinclus", "since": "0000", "limit": 60}
+{"at": "08:08:58", "item": "q325", "as_of": "2026-11-12", "command": "list", "company": "Åhléns", "since": "0000", "limit": 60}
+{"at": "08:09:00", "item": "q326", "as_of": "2026-11-12", "command": "list", "company": "Elon", "since": "0000", "limit": 60}
+{"at": "08:09:02", "item": "q344", "as_of": "2026-10-21", "command": "list", "company": "Gränges", "since": "0000", "limit": 60}
+{"at": "08:09:04", "item": "q357", "as_of": "2026-11-12", "command": "list", "company": "Actic", "since": "0000", "limit": 60}
+{"at": "08:09:06", "item": "q361", "as_of": "2026-11-12", "command": "list", "company": "Calviks", "since": "0000", "limit": 60}
+{"at": "08:09:08", "item": "q380", "as_of": "2026-11-04", "command": "list", "company": "Catella", "since": "0000", "limit": 60}
+{"at": "08:09:10", "item": "q395", "as_of": "2026-11-12", "command": "list", "company": "Net Insight", "since": "0000", "limit": 60}
+{"at": "08:09:11", "item": "q400", "as_of": "2026-11-11", "command": "list", "company": "Viacon", "since": "0000", "limit": 60}
+{"at": "08:09:13", "item": "q438", "as_of": "2026-11-12", "command": "list", "company": "Spotify", "since": "0000", "limit": 60}
+{"at": "08:09:15", "item": "q438", "as_of": "2026-11-12", "command": "find", "pattern": "Spotify", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:18", "item": "q444", "as_of": "2026-11-12", "command": "list", "company": "Duroc", "since": "0000", "limit": 60}
+{"at": "08:09:28", "item": "q216", "as_of": "2026-11-12", "command": "show", "id": 1473167, "grep": "Orderingång", "context": 200}
+{"at": "08:09:29", "item": "q220", "as_of": "2026-11-12", "command": "show", "id": 1457620, "grep": "Nettoomsättning", "context": 200}
+{"at": "08:09:31", "item": "q220", "as_of": "2026-11-12", "command": "show", "id": 1465851, "grep": "2025/26", "context": 200}
+{"at": "08:09:32", "item": "q238", "as_of": "2026-11-12", "command": "show", "id": 1475483, "grep": "Likvida medel|kassa", "context": 200}
+{"at": "08:09:34", "item": "q247", "as_of": "2026-11-12", "command": "show", "id": 1471738, "grep": "goodwill", "context": 200}
+{"at": "08:09:36", "item": "q247", "as_of": "2026-11-12", "command": "show", "id": 1471726, "grep": "goodwill", "context": 200}
+{"at": "08:09:38", "item": "q255", "as_of": "2026-10-22", "command": "find", "pattern": "skuldsättningsgrad", "company": "K-Fast", "where": "all", "limit": 12}
+{"at": "08:09:39", "item": "q257", "as_of": "2026-11-12", "command": "show", "id": 1475265, "grep": "verkligt värde|marknadsvärde", "context": 200}
+{"at": "08:09:41", "item": "q267", "as_of": "2026-11-12", "command": "show", "id": 1474425, "grep": "anställda|medarbetare", "context": 200}
+{"at": "08:09:43", "item": "q268", "as_of": "2026-11-12", "command": "show", "id": 1471807, "grep": "Rättelse|korriger|Förvaltningsresultat", "context": 200}
+{"at": "08:09:45", "item": "q268", "as_of": "2026-11-12", "command": "show", "id": 1471771, "grep": "Förvaltningsresultat", "context": 200}
+{"at": "08:09:46", "item": "q283", "as_of": "2026-11-12", "command": "show", "id": 1460653, "grep": "Likvida medel", "context": 200}
+{"at": "08:09:48", "item": "q286", "as_of": "2026-11-12", "command": "show", "id": 1470259, "grep": "Administrationskostnader|förvaltningskostnader", "context": 200}
+{"at": "08:09:50", "item": "q293", "as_of": "2026-11-12", "command": "show", "id": 1475064, "grep": "Uppskj", "context": 200}
+{"at": "08:09:52", "item": "q307", "as_of": "2026-11-12", "command": "show", "id": 1472792, "grep": "Doptelet", "context": 200}
+{"at": "08:09:54", "item": "q321", "as_of": "2026-11-12", "command": "show", "id": 1458984, "grep": "Moderbolag|totala intäkter", "context": 200}
+{"at": "08:09:56", "item": "q325", "as_of": "2026-11-12", "command": "find", "pattern": "Åhl[ée]ns", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:59", "item": "q325", "as_of": "2026-11-12", "command": "companies", "name": "Åhl"}
+{"at": "08:10:01", "item": "q326", "as_of": "2026-11-12", "command": "show", "id": 1460474, "grep": "resultat per aktie", "context": 200}
+{"at": "08:10:03", "item": "q344", "as_of": "2026-10-21", "command": "find", "pattern": "januari.september 2026|rörelseresultat", "company": "Gränges", "where": "all", "limit": 12}
+{"at": "08:10:05", "item": "q357", "as_of": "2026-11-12", "command": "show", "id": 1459971, "grep": "Likvida medel", "context": 200}
+{"at": "08:10:07", "item": "q361", "as_of": "2026-11-12", "command": "show", "id": 1476669, "grep": "Nettoomsättning", "context": 200}
+{"at": "08:10:09", "item": "q380", "as_of": "2026-11-04", "command": "find", "pattern": "tredje kvartalet|nettoomsättning", "company": "Catella", "where": "all", "limit": 12}
+{"at": "08:10:11", "item": "q395", "as_of": "2026-11-12", "command": "show", "id": 1473377, "grep": "Administrationskostnader", "context": 200}
+{"at": "08:10:13", "item": "q400", "as_of": "2026-11-11", "command": "find", "pattern": "obligation", "company": "Viacon", "where": "all", "limit": 12}
+{"at": "08:10:15", "item": "q438", "as_of": "2026-11-12", "command": "companies", "name": "Spotify"}
+{"at": "08:10:17", "item": "q438", "as_of": "2026-11-12", "command": "find", "pattern": "Spotify", "company": "", "where": "reports", "limit": 12}
+{"at": "08:10:20", "item": "q444", "as_of": "2026-11-12", "command": "show", "id": 1459543, "grep": "Nettoomsättning", "context": 200}
+{"at": "08:10:21", "item": "q444", "as_of": "2026-11-12", "command": "show", "id": 1466551, "grep": "Nettoomsättning", "context": 200}
+{"at": "08:10:35", "item": "q238", "as_of": "2026-11-12", "command": "show", "id": 1475483, "grep": "Likvida medel|Kassa och bank|kortfristiga placeringar", "context": 200}
+{"at": "08:10:37", "item": "q325", "as_of": "2026-11-12", "command": "show", "id": 1458490, "grep": "nettoomsättning", "context": 200}
+{"at": "08:10:38", "item": "q325", "as_of": "2026-11-12", "command": "show", "id": 1465238, "grep": "2025/2026|nettoomsättning", "context": 200}
+{"at": "08:10:40", "item": "q325", "as_of": "2026-11-12", "command": "show", "id": 1470139, "grep": "omsättning", "context": 200}
+{"at": "08:10:42", "item": "q220", "as_of": "2026-11-12", "command": "show", "id": 1470590, "grep": "nettoomsättning.{0,40}2 0|2 018", "context": 200}
+{"at": "08:10:43", "item": "q220", "as_of": "2026-11-12", "command": "show", "id": 1465851, "grep": "nettoomsättning", "context": 200}
+{"at": "08:10:45", "item": "q268", "as_of": "2026-11-12", "command": "show", "id": 1471807, "grep": "rättelse|felaktig|tidigare publicerad|ersätter", "context": 200}
+{"at": "08:10:47", "item": "q255", "as_of": "2026-10-22", "command": "show", "id": 1470314, "grep": "", "context": 200}
+{"at": "08:10:48", "item": "q255", "as_of": "2026-10-22", "command": "companies", "name": "K-Fast"}
+{"at": "08:10:50", "item": "q400", "as_of": "2026-11-11", "command": "show", "id": 1474872, "grep": "", "context": 200}
+{"at": "08:10:52", "item": "q400", "as_of": "2026-11-11", "command": "show", "id": 1460510, "grep": "Företagsobligation|redovisat värde|obligationslån", "context": 200}
+{"at": "08:10:54", "item": "q400", "as_of": "2026-11-11", "command": "list", "company": "Viacon", "since": "2026-10-01", "limit": 60}
+{"at": "08:10:56", "item": "q344", "as_of": "2026-10-21", "command": "find", "pattern": "delårsrapport", "company": "Gränges", "where": "all", "limit": 12}
+{"at": "08:10:58", "item": "q380", "as_of": "2026-11-04", "command": "find", "pattern": "Q3|delårsrapport|november", "company": "Catella", "where": "all", "limit": 12}
+{"at": "08:11:00", "item": "q321", "as_of": "2026-11-12", "command": "show", "id": 1458984, "grep": "Summa intäkter|Summa rörelsens intäkter|1 831", "context": 200}
+{"at": "08:11:01", "item": "q321", "as_of": "2026-11-12", "command": "show", "id": 1476417, "grep": "Moderbolagets totala", "context": 200}
+{"at": "08:11:03", "item": "q283", "as_of": "2026-11-12", "command": "show", "id": 1460653, "grep": "3 928|3,928", "context": 200}
+{"at": "08:11:05", "item": "q438", "as_of": "2026-11-12", "command": "find", "pattern": "streaming.{0,60}Spotify|SPOT", "company": "", "where": "all", "limit": 12}
+{"at": "08:11:44", "item": "q220", "as_of": "2026-11-12", "command": "show", "id": 1465851, "grep": "Intäkter|omsättning|2 018|försäljning", "context": 200}
+{"at": "08:11:46", "item": "q216", "as_of": "2026-11-12", "command": "show", "id": 1473167, "grep": "Orderingången\\s+ökade\\s+15%\\s+till\\s+MSEK\\s+17\\s+467\\s+\\(15\\s+142\\),\\s+med\\s+en\\s+organisk\\s+tillväxt\\s+om\\s+12%\\.", "context": 200}
+{"at": "08:11:47", "item": "q220", "as_of": "2026-11-12", "command": "show", "id": 1457620, "grep": "Periodens\\s+nettoomsättning\\s+uppgick\\s+till\\s+2\\s+018\\s+\\(1\\s+925\\)\\s+MSEK\\.", "context": 200}
+{"at": "08:11:48", "item": "q220", "as_of": "2026-11-12", "command": "show", "id": 1470590, "grep": "Nettoomsättning\\s+2\\s+018\\s+1\\s+925\\s+1\\s+840\\s+1\\s+560\\s+1\\s+331", "context": 200}
+{"at": "08:11:50", "item": "q238", "as_of": "2026-11-12", "command": "show", "id": 1475483, "grep": "Likvida\\s+medel\\s+5\\s+103,0\\s+184,1\\s+183,5", "context": 200}
+{"at": "08:11:51", "item": "q238", "as_of": "2026-11-12", "command": "show", "id": 1475483, "grep": "Likvida\\s+medel\\s+vid\\s+periodens\\s+slut\\s+103,0\\s+184,1\\s+103,0\\s+184,1\\s+103,0\\s+183,5", "context": 200}
+{"at": "08:11:53", "item": "q247", "as_of": "2026-11-12", "command": "show", "id": 1471738, "grep": "Nedskrivningarna\\s+omfattar\\s+1\\s+835\\s+Mkr\\s+relaterat\\s+till\\s+Land\\s+Vehicles,\\s+2\\s+139\\s+Mkr\\s+relaterat\\s+till\\s+Mobile\\s+Cooling\\s+Solutions\\s+och\\s+255\\s+Mkr", "context": 200}
+{"at": "08:11:54", "item": "q247", "as_of": "2026-11-12", "command": "show", "id": 1471726, "grep": "nedskrivning\\s+av\\s+goodwill\\s+på\\s+−4\\s+229\\s+Mkr", "context": 200}
+{"at": "08:11:56", "item": "q255", "as_of": "2026-10-22", "command": "show", "id": 1470314, "grep": "publicerar\\s+sin\\s+delårsrapport\\s+för\\s+perioden\\s+januari–september\\s+2026\\s+fredagen\\s+den\\s+23\\s+oktober\\s+2026", "context": 200}
+{"at": "08:11:57", "item": "q257", "as_of": "2026-11-12", "command": "show", "id": 1475265, "grep": "uppgick\\s+till\\s+48\\s+964\\s+mnkr\\s+\\(48\\s+099\\s+vid\\s+årsskiftet\\)", "context": 200}
+{"at": "08:11:59", "item": "q257", "as_of": "2026-11-12", "command": "show", "id": 1475265, "grep": "Fastighetsbeståndet\\s+marknadsvärderades\\s+till\\s+49,0\\s+mdkr\\s+\\(48,1\\s+vid\\s+årsskiftet\\)\\.", "context": 200}
+{"at": "08:12:01", "item": "q267", "as_of": "2026-11-12", "command": "show", "id": 1474425, "grep": "Antalet\\s+anställda\\s+uppgick\\s+till\\s+8\\s+\\(8\\)\\s+varav\\s+7\\s+\\(6\\)\\s+medarbetare\\s+var", "context": 200}
+{"at": "08:12:02", "item": "q268", "as_of": "2026-11-12", "command": "show", "id": 1471807, "grep": "Förvaltningsresultatet\\s+uppgick\\s+till\\s+3\\s+427\\s+mkr\\s+\\(3\\s+474\\),\\s+motsvarande", "context": 200}
+{"at": "08:12:04", "item": "q268", "as_of": "2026-11-12", "command": "show", "id": 1471771, "grep": "Förvaltningsresultatet\\s+uppgick\\s+till\\s+3\\s+427\\s+mkr\\s+\\(3\\s+474\\),\\s+motsvarande", "context": 200}
+{"at": "08:12:06", "item": "q283", "as_of": "2026-11-12", "command": "show", "id": 1460653, "grep": "Likvida\\s+medel\\s+uppgick\\s+till\\s+3\\s+928\\s+MSEK\\s+vid\\s+periodens\\s+utgång", "context": 200}
+{"at": "08:12:07", "item": "q286", "as_of": "2026-11-12", "command": "show", "id": 1470259, "grep": "Administrationskostnaderna\\s+uppgick\\s+till\\s+196\\s+Mkr\\s+\\(228\\)\\s+under\\s+de\\s+första\\s+nio", "context": 200}
+{"at": "08:12:09", "item": "q293", "as_of": "2026-11-12", "command": "show", "id": 1475064, "grep": "Uppskjutna\\s+skattefordringar\\s+49,6\\s+50,8\\s+54,7", "context": 200}
+{"at": "08:12:11", "item": "q293", "as_of": "2026-11-12", "command": "show", "id": 1475064, "grep": "kvartalet\\s+uppgick\\s+till\\s+49,6\\s+\\(50,8\\)\\s+MSEK,\\s+varav\\s+\\-24,2\\s+\\(\\-27,5\\)", "context": 200}
+{"at": "08:12:13", "item": "q307", "as_of": "2026-11-12", "command": "show", "id": 1472792, "grep": "Försäljningen\\s+av\\s+Doptelet\\s+uppgick\\s+till\\s+1\\s+829\\s+MSEK\\s+\\(1\\s+408\\)\\s+för\\s+kvartalet", "context": 200}
+{"at": "08:12:15", "item": "q321", "as_of": "2026-11-12", "command": "show", "id": 1458984, "grep": "Moderbolagets\\s+totala\\s+intäkter\\s+uppgick\\s+till\\s+1\\s+831\\s+\\(40\\s+892\\)\\s+TSEK\\s+för", "context": 200}
+{"at": "08:12:17", "item": "q325", "as_of": "2026-11-12", "command": "show", "id": 1458490, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+4\\s+855\\s+MSEK\\s+\\(4\\s+742\\s+MSEK\\)\\s+för\\s+räkenskapsåret\\.", "context": 200}
+{"at": "08:12:19", "item": "q325", "as_of": "2026-11-12", "command": "show", "id": 1465238, "grep": "Nettoomsättning\\s+1\\s+122\\s+1\\s+103\\s+1,7%\\s+4\\s+874\\s+4\\s+855", "context": 200}
+{"at": "08:12:21", "item": "q326", "as_of": "2026-11-12", "command": "show", "id": 1460474, "grep": "Resultat\\s+per\\s+aktie\\s+uppgick\\s+till\\s+0,60\\s+SEK\\s+\\(\\-1,81\\)\\.", "context": 200}
+{"at": "08:12:23", "item": "q344", "as_of": "2026-10-21", "command": "show", "id": 1469031, "grep": "torsdagen\\s+den\\s+22\\s+oktober\\s+2026\\s+kl\\.\\s+07\\.30", "context": 200}
+{"at": "08:12:25", "item": "q357", "as_of": "2026-11-12", "command": "show", "id": 1459971, "grep": "Likvida\\s+medel\\s+61\\s+229\\s+59\\s+325\\s+90\\s+213", "context": 200}
+{"at": "08:12:27", "item": "q361", "as_of": "2026-11-12", "command": "show", "id": 1476669, "grep": "Nettoomsättningen\\s+uppgick\\s+till\\s+716\\s+175\\s+\\(356\\s+108\\)\\s+TSEK", "context": 200}
+{"at": "08:12:28", "item": "q380", "as_of": "2026-11-04", "command": "show", "id": 1459182, "grep": "Nettoomsättningen\\s+i\\s+kvartalet\\s+uppgick\\s+till\\s+400\\s+mkr\\s+\\(722\\)", "context": 200}
+{"at": "08:12:30", "item": "q395", "as_of": "2026-11-12", "command": "show", "id": 1473377, "grep": "Administrationskostnader\\s+uppgick\\s+till\\s+\\-14,8\\s+MSEK", "context": 200}
+{"at": "08:12:33", "item": "q395", "as_of": "2026-11-12", "command": "show", "id": 1473377, "grep": "Administrationskostnader\\s+\\-14\\s+780\\s+\\-13\\s+967\\s+\\-48\\s+421\\s+\\-57\\s+962\\s+\\-65\\s+721\\s+\\-75\\s+262", "context": 200}
+{"at": "08:12:34", "item": "q400", "as_of": "2026-11-11", "command": "show", "id": 1474872, "grep": "Datum:\\s+12\\s+Nov\\s+2026", "context": 200}
+{"at": "08:12:37", "item": "q400", "as_of": "2026-11-11", "command": "show", "id": 1460510, "grep": "30\\s+juni\\s+2026\\s+uppgick\\s+till\\s+93\\s+441\\s+\\(99\\s+772\\)\\s+TEUR\\s+och\\s+verkligt\\s+värde", "context": 200}
+{"at": "08:12:39", "item": "q444", "as_of": "2026-11-12", "command": "show", "id": 1459543, "grep": "Nettoomsättningen\\s+minskade\\s+med\\s+8\\s+procent\\s+till\\s+2\\s+767,4\\s+Mkr\\s+\\(3\\s+013,8\\)\\.", "context": 200}
+{"at": "08:12:40", "item": "q444", "as_of": "2026-11-12", "command": "show", "id": 1466551, "grep": "Nettoomsättning\\s+2\\s+767,4\\s+3\\s+013,8", "context": 200}

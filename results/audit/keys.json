@@ -1,0 +1,4729 @@
+{
+ "q167": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-investor-nodhall",
+  "control": false
+ },
+ "q071": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-kinnevik-antal",
+  "control": false
+ },
+ "q132": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-buyersclub-henriksson",
+  "control": false
+ },
+ "q008": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-industrivarden-aberg",
+  "control": false
+ },
+ "q182": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-skanska-salj",
+  "control": false
+ },
+ "q088": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-logistea-storst",
+  "control": false
+ },
+ "q012": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "leak-ins-5",
+  "control": false
+ },
+ "q166": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-nov-storsta-salj",
+  "control": false
+ },
+ "q077": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-flexion-lauritzson",
+  "control": false
+ },
+ "q131": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-sept-storsta-kop",
+  "control": false
+ },
+ "q011": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-safello-schlaug",
+  "control": false
+ },
+ "q020": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-bulten-berntsson",
+  "control": false
+ },
+ "q126": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-svea-jalland",
+  "control": false
+ },
+ "q133": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-nodebis-save",
+  "control": false
+ },
+ "q197": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-lyko-laskowski",
+  "control": false
+ },
+ "q137": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-argo-selme",
+  "control": false
+ },
+ "q009": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "leak-ins-6",
+  "control": false
+ },
+ "q163": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "i-moberg-ding",
+  "control": false
+ },
+ "q075": {
+  "job": "derive",
+  "batch": 1,
+  "group": "insider",
+  "id": "na-husqvarna-q4",
+  "control": false
+ },
+ "q194": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-duroc-hager",
+  "control": false
+ },
+ "q188": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-mofast-malm",
+  "control": false
+ },
+ "q046": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-sinch-hedberg",
+  "control": true
+ },
+ "q065": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-kjell-westerberg",
+  "control": false
+ },
+ "q175": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-hansa-bologna",
+  "control": false
+ },
+ "q109": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-rejlers-vd",
+  "control": false
+ },
+ "q079": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-aug-storsta-kop",
+  "control": false
+ },
+ "q185": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-arbona-isberg",
+  "control": false
+ },
+ "q006": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "na-husqvarna-varfor",
+  "control": false
+ },
+ "q025": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-dormy-antal",
+  "control": false
+ },
+ "q192": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-hanza-lundkvist",
+  "control": false
+ },
+ "q127": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-premiumsnacks-krasse",
+  "control": false
+ },
+ "q179": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-addlife-salj",
+  "control": false
+ },
+ "q161": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-alleima-antal",
+  "control": false
+ },
+ "q120": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-avida-midelfart",
+  "control": false
+ },
+ "q001": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-cheffelo-qvarnstrom",
+  "control": false
+ },
+ "q196": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-doxa-storst",
+  "control": false
+ },
+ "q118": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "na-evolution-riktkurs",
+  "control": false
+ },
+ "q055": {
+  "job": "derive",
+  "batch": 2,
+  "group": "insider",
+  "id": "i-infracom-storst",
+  "control": true
+ },
+ "q148": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-bufab-order",
+  "control": true
+ },
+ "q092": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-smartcraft-ebit",
+  "control": false
+ },
+ "q108": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-walltowall-kassaflode",
+  "control": false
+ },
+ "q076": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-ependion-ebitda",
+  "control": false
+ },
+ "q066": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-macgregor-oms",
+  "control": false
+ },
+ "q027": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "na-investor-pe",
+  "control": false
+ },
+ "q016": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "na-sandvik-q1-2027",
+  "control": false
+ },
+ "q172": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-resurs-nbi",
+  "control": false
+ },
+ "q152": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-rikshem-inv",
+  "control": false
+ },
+ "q078": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-novotek-order",
+  "control": false
+ },
+ "q023": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-kabe-oms",
+  "control": false
+ },
+ "q135": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-sca-eps",
+  "control": false
+ },
+ "q147": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-kfast-skuldsattning",
+  "control": false
+ },
+ "q031": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-karnov-ebit",
+  "control": false
+ },
+ "q149": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-skistar-q4",
+  "control": false
+ },
+ "q033": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-compactor-utdelning",
+  "control": false
+ },
+ "q113": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-starbreeze-oms",
+  "control": false
+ },
+ "q102": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-aonic-ebitda",
+  "control": false
+ },
+ "q122": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "na-ikea-oms",
+  "control": false
+ },
+ "q061": {
+  "job": "derive",
+  "batch": 3,
+  "group": "reports",
+  "id": "r-systemair-ebit",
+  "control": false
+ },
+ "q100": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "leak-zengun-oms",
+  "control": false
+ },
+ "q141": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "leak-tangen-eps",
+  "control": false
+ },
+ "q104": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "leak-ctt-oms",
+  "control": false
+ },
+ "q044": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-alfalaval-kassaflode",
+  "control": false
+ },
+ "q073": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-ctek-eps",
+  "control": true
+ },
+ "q177": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "leak-salix-kassaflode",
+  "control": false
+ },
+ "q124": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-avanza-overskott",
+  "control": false
+ },
+ "q043": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-rusta-oms",
+  "control": false
+ },
+ "q111": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-vbg-ebit",
+  "control": false
+ },
+ "q084": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-pion-ebit",
+  "control": false
+ },
+ "q003": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-svolder-aktieagare",
+  "control": false
+ },
+ "q136": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-annehem-aktier",
+  "control": false
+ },
+ "q186": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "leak-pricer-order",
+  "control": false
+ },
+ "q060": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-scandi-ltifr",
+  "control": false
+ },
+ "q007": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-vimian-produkter",
+  "control": false
+ },
+ "q057": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-bactiguard-ovriga",
+  "control": false
+ },
+ "q168": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-vacse-forv",
+  "control": false
+ },
+ "q160": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-alimak-soliditet",
+  "control": false
+ },
+ "q183": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-rvrc-aktier",
+  "control": false
+ },
+ "q089": {
+  "job": "derive",
+  "batch": 4,
+  "group": "reports",
+  "id": "r-b3-oms2025",
+  "control": false
+ },
+ "q005": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-bioarctic-leqembi",
+  "control": false
+ },
+ "q093": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-irlab-redeye",
+  "control": false
+ },
+ "q074": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-clasohlson-juli",
+  "control": false
+ },
+ "q125": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "leak-viaplay-nl",
+  "control": false
+ },
+ "q064": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-aak-aterkop",
+  "control": false
+ },
+ "q022": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-cantargia-q3",
+  "control": false
+ },
+ "q114": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-hanza-aterkop",
+  "control": false
+ },
+ "q032": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-crad-aterkop",
+  "control": false
+ },
+ "q116": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "leak-transtema-nedskrivning",
+  "control": false
+ },
+ "q157": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-eg7-lotro",
+  "control": false
+ },
+ "q086": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-havsfrun-nav",
+  "control": false
+ },
+ "q090": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-cynca-flowa",
+  "control": false
+ },
+ "q042": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-ppi-aterkop",
+  "control": false
+ },
+ "q176": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-bonesupport-aterkop",
+  "control": false
+ },
+ "q051": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-rejlers-vallvik",
+  "control": false
+ },
+ "q165": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-industrivarden-substans",
+  "control": false
+ },
+ "q187": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-prisma-nrg",
+  "control": false
+ },
+ "q067": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-nordnet-aterkop",
+  "control": false
+ },
+ "q162": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-xvivo-cap",
+  "control": false
+ },
+ "q117": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-mtg-aterkop",
+  "control": false
+ },
+ "q198": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "rt-embracer-aterkop",
+  "control": false
+ },
+ "q021": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-sdiptech-aut",
+  "control": false
+ },
+ "q123": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "leak-skanska-vannuys",
+  "control": false
+ },
+ "q191": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-arcticpaper-q2",
+  "control": false
+ },
+ "q144": {
+  "job": "derive",
+  "batch": 5,
+  "group": "press",
+  "id": "p-wallenstam-arstaberg",
+  "control": false
+ },
+ "q129": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-activebiotech-mountsinai",
+  "control": false
+ },
+ "q140": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "na-telia-fack",
+  "control": false
+ },
+ "q053": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-kdventures-ohd",
+  "control": false
+ },
+ "q130": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-msab-ebit",
+  "control": false
+ },
+ "q018": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-nanologica-garanti",
+  "control": false
+ },
+ "q139": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-point-forlangning",
+  "control": false
+ },
+ "q030": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-vnv-aterkop",
+  "control": false
+ },
+ "q002": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-avarda-portfolj",
+  "control": false
+ },
+ "q072": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-keyto-hortologerna",
+  "control": false
+ },
+ "q081": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-firstcamp-destinationer",
+  "control": true
+ },
+ "q058": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-ibt-fda-mote",
+  "control": false
+ },
+ "q170": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-munters-daleville",
+  "control": false
+ },
+ "q155": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "na-klarna-insider",
+  "control": false
+ },
+ "q098": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-storytel-aterkop",
+  "control": false
+ },
+ "q087": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-eqt-aterkop",
+  "control": false
+ },
+ "q034": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-neobo-aterkop",
+  "control": false
+ },
+ "q039": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-oncopeptides-aktier",
+  "control": false
+ },
+ "q151": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-byggmax-aterkop",
+  "control": false
+ },
+ "q070": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-systemair-q1-tid",
+  "control": false
+ },
+ "q145": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-evolution-aterkop",
+  "control": false
+ },
+ "q106": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "na-bauhaus-oms",
+  "control": false
+ },
+ "q121": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-attendolunken",
+  "control": false
+ },
+ "q164": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "p-jm-bella",
+  "control": true
+ },
+ "q096": {
+  "job": "derive",
+  "batch": 6,
+  "group": "press",
+  "id": "rt-synsam-aterkop",
+  "control": false
+ },
+ "q159": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "dep-corem",
+  "control": false
+ },
+ "q099": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ir-dynavox",
+  "control": false
+ },
+ "q150": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ir-genova",
+  "control": false
+ },
+ "q036": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "pi-bonava",
+  "control": false
+ },
+ "q189": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ip-mycronic",
+  "control": false
+ },
+ "q082": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ir-addnode",
+  "control": false
+ },
+ "q004": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ir-afry",
+  "control": false
+ },
+ "q038": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ir-ssab",
+  "control": false
+ },
+ "q112": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "dep-investor",
+  "control": true
+ },
+ "q134": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ri-husqvarna",
+  "control": false
+ },
+ "q173": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ip-asker",
+  "control": true
+ },
+ "q095": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ip-oresund",
+  "control": false
+ },
+ "q014": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ri-eastnine",
+  "control": false
+ },
+ "q054": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "dep-enea",
+  "control": false
+ },
+ "q190": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ir-lagercrantz",
+  "control": true
+ },
+ "q050": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ri-pierce",
+  "control": false
+ },
+ "q110": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "dep-acast",
+  "control": false
+ },
+ "q171": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ip-telia",
+  "control": false
+ },
+ "q174": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ri-ellos",
+  "control": true
+ },
+ "q184": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ip-lifco",
+  "control": false
+ },
+ "q178": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ip-norion",
+  "control": false
+ },
+ "q156": {
+  "job": "derive",
+  "batch": 7,
+  "group": "insider-mixed",
+  "id": "ir-sagax",
+  "control": false
+ },
+ "q138": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "na-telia-direktavkastning",
+  "control": false
+ },
+ "q180": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "dep-berner",
+  "control": false
+ },
+ "q158": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ri-enea",
+  "control": false
+ },
+ "q024": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ir-noba",
+  "control": false
+ },
+ "q026": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ip-xspray",
+  "control": false
+ },
+ "q085": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "pi-thule",
+  "control": false
+ },
+ "q069": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "dep-husqvarna",
+  "control": false
+ },
+ "q169": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ir-seafire",
+  "control": false
+ },
+ "q040": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ir-midsummer",
+  "control": false
+ },
+ "q195": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ip-sbb",
+  "control": false
+ },
+ "q101": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "dep-rottneros",
+  "control": false
+ },
+ "q015": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ip-hemnet",
+  "control": false
+ },
+ "q193": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "pi-imagesystems",
+  "control": false
+ },
+ "q068": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "pi-prisjakt",
+  "control": false
+ },
+ "q010": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "dep-green",
+  "control": false
+ },
+ "q013": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ip-instalco",
+  "control": false
+ },
+ "q083": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ip-calviks",
+  "control": false
+ },
+ "q091": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "na-volvo-q4",
+  "control": false
+ },
+ "q056": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "ip-rvrc",
+  "control": false
+ },
+ "q103": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "dep-eastnine",
+  "control": false
+ },
+ "q035": {
+  "job": "derive",
+  "batch": 8,
+  "group": "insider-mixed",
+  "id": "dep-atlas",
+  "control": false
+ },
+ "q181": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "pr-hedin-drivalia",
+  "control": false
+ },
+ "q142": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "pr-storytel",
+  "control": false
+ },
+ "q154": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "a3-vicore",
+  "control": false
+ },
+ "q045": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "pr-volvocars",
+  "control": false
+ },
+ "q153": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "pr-saab-barracuda",
+  "control": false
+ },
+ "q107": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "a3-indutrade",
+  "control": false
+ },
+ "q049": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "pr-platzer",
+  "control": true
+ },
+ "q029": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "a3-infrea",
+  "control": false
+ },
+ "q097": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "a3-vitec",
+  "control": false
+ },
+ "q105": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "pr-studsvik",
+  "control": false
+ },
+ "q128": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "a3-ascelia",
+  "control": false
+ },
+ "q019": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "a3-bilia",
+  "control": false
+ },
+ "q146": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "pr-raysearch-astro",
+  "control": false
+ },
+ "q080": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "a3-essity",
+  "control": false
+ },
+ "q028": {
+  "job": "derive",
+  "batch": 9,
+  "group": "documents-mixed",
+  "id": "pr-ncab",
+  "control": false
+ },
+ "q143": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "a3-begroup",
+  "control": false
+ },
+ "q017": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "pr-mendus-fenja",
+  "control": false
+ },
+ "q062": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "a3-intea",
+  "control": false
+ },
+ "q199": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "pr-roko",
+  "control": true
+ },
+ "q037": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "pr-embracer-islandhoppers",
+  "control": false
+ },
+ "q059": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "pr-knowit",
+  "control": false
+ },
+ "q115": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "pr-novedo",
+  "control": false
+ },
+ "q063": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "pr-sensys",
+  "control": false
+ },
+ "q041": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "pr-alleima-mehsana",
+  "control": false
+ },
+ "q047": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "na-hansa-bologna-varfor",
+  "control": false
+ },
+ "q052": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "a3-mysafety",
+  "control": false
+ },
+ "q119": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "a3-dios",
+  "control": false
+ },
+ "q048": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "na-systembolaget",
+  "control": false
+ },
+ "q094": {
+  "job": "derive",
+  "batch": 10,
+  "group": "documents-mixed",
+  "id": "pr-np3",
+  "control": false
+ },
+ "g071a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "pr-bico",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g071b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "pr-bico",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g026a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "pr-np3",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g027a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-umida-salj",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g027b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-umida-salj",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g027c": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-umida-salj",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g027d": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-umida-salj",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g049a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-nov-storsta-salj",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g092a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-hms-salj",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g092b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-hms-salj",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g092c": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-hms-salj",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g092d": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-hms-salj",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g003a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-wastbygg-mellgren",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Wästbyggs vd Patrik Mellgren köpte totalt 169 500 aktier under augusti 2026 [I2][I3]."
+ },
+ "g084a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-hm-salj",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g084b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-hm-salj",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g084c": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-hm-salj",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g084d": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-hm-salj",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g062a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "na-husqvarna-varfor",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g062b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "na-husqvarna-varfor",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g036a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-industrivarden-aberg",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g036b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-industrivarden-aberg",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g028a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-nimbus-martensson",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Mikael Mårtensson köpte totalt 23 730 aktier i Nimbus Group under oktober 2026 (fördelat på köp om 5 000 aktier den 22 oktober, 5 000 aktier den 23 oktober, 5 000 aktier den 26 oktober och 6 000 aktier den 27 oktober) [I2][I3]."
+ },
+ "g046a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "i-mofast-malm",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g011a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "ir-addnode",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g083a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "dep-eastnine",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g080a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "pi-prisjakt",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g085a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "dep-husqvarna",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g085b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "dep-husqvarna",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g009a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "pi-ppi",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g009b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "pi-ppi",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g009c": {
+  "job": "grade",
+  "batch": 1,
+  "id": "pi-ppi",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g009d": {
+  "job": "grade",
+  "batch": 1,
+  "id": "pi-ppi",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g004a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "p-fasadgruppen-obligation",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g004b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "p-fasadgruppen-obligation",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g004c": {
+  "job": "grade",
+  "batch": 1,
+  "id": "p-fasadgruppen-obligation",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g004d": {
+  "job": "grade",
+  "batch": 1,
+  "id": "p-fasadgruppen-obligation",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g067a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "p-nanologica-garanti",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g010a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "rt-hanza-aterkop",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g010b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "rt-hanza-aterkop",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g010c": {
+  "job": "grade",
+  "batch": 1,
+  "id": "rt-hanza-aterkop",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g010d": {
+  "job": "grade",
+  "batch": 1,
+  "id": "rt-hanza-aterkop",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g019a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "p-besqab-hagastaden",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Besqab starts building 121 homes (bostadsrätter) in Hagastaden through the project Haga Heights [P1, P2]."
+ },
+ "g086a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "rt-eqt-aterkop",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g097a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-kinnevik-adm",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g052a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-flatcapital-inv",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g040a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-epiroc-order",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g040b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-epiroc-order",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g012a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-scandi-ltifr",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g012b": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-scandi-ltifr",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g012c": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-scandi-ltifr",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g012d": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-scandi-ltifr",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g034a": {
+  "job": "grade",
+  "batch": 1,
+  "id": "r-stockwik-skatt",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g073a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "a3-asmodee",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g081a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "pr-volvocars",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g037a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "na-nivika-varfor",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g037b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "na-nivika-varfor",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g043a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "na-spotify-insider",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g043b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "na-spotify-insider",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g070a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-saab-antal",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g051a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-husqvarna-salj",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g051b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-husqvarna-salj",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g051c": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-husqvarna-salj",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g051d": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-husqvarna-salj",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g074a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-cheffelo-qvarnstrom",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g095a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "leak-ins-3",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g095b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "leak-ins-3",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g095c": {
+  "job": "grade",
+  "batch": 2,
+  "id": "leak-ins-3",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g095d": {
+  "job": "grade",
+  "batch": 2,
+  "id": "leak-ins-3",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g055a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-dormy-antal",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g055b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-dormy-antal",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g055c": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-dormy-antal",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g056a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "i-lyko-laskowski",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g057a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "leak-ins-4",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g057b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "leak-ins-4",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g044a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "ip-hemnet",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g044b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "ip-hemnet",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g021a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "dep-green",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g054a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "dep-enea",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g054b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "dep-enea",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g054c": {
+  "job": "grade",
+  "batch": 2,
+  "id": "dep-enea",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g054d": {
+  "job": "grade",
+  "batch": 2,
+  "id": "dep-enea",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g089a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "ip-calviks",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g022a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "p-episurf-kurs",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g063a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "rt-synsam-aterkop",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g023a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "p-voi-kredit",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g020a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "p-asker-teresa",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g047a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "p-prisma-nrg",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g101a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "rt-nordnet-aterkop",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g101b": {
+  "job": "grade",
+  "batch": 2,
+  "id": "rt-nordnet-aterkop",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g101c": {
+  "job": "grade",
+  "batch": 2,
+  "id": "rt-nordnet-aterkop",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g101d": {
+  "job": "grade",
+  "batch": 2,
+  "id": "rt-nordnet-aterkop",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g053a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "r-eg7-kassaflode",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g066a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "r-hemnet-kassaflode",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Hemnet's cash flow from operating activities for January–September 2026 was 385,2 MSEK (compared to 523,7 MSEK for the corresponding period in 2025) [R1]."
+ },
+ "g029a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "r-vbg-ebit",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g001a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "r-smartcraft-ebit",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g033a": {
+  "job": "grade",
+  "batch": 2,
+  "id": "r-medcap-soliditet",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "MedCaps soliditet vid utgången av tredje kvartalet 2026 uppgick till 69,0 % [R1]."
+ },
+ "g050a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "pr-knowit",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g039a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "a3-dios",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g017a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "na-investor-pe",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g042a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "i-opsy-thor",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g075a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "i-nodebis-save",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g038a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "i-aug-storsta-kop",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g088a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "na-telia-fack",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g088b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "na-telia-fack",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g094a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "i-premiumsnacks-krasse",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g076a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "i-avarda-mindus",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "The total value of the Avarda Bank shares bought by Sara Kersby Mindus in October 2026 was 5 799 725 SEK [I3]."
+ },
+ "g025a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "na-sinch-varfor",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g025b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "na-sinch-varfor",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g061a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "dep-corem",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g061b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "dep-corem",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g091a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "ip-mycronic",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g060a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "ip-xspray",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g060b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "ip-xspray",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g096a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "dep-berner",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g090a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "ri-eastnine",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g005a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "p-arwidsro-orminge",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g059a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "p-xpartners-bk",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g087a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "rt-ppi-aterkop",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g087b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "rt-ppi-aterkop",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g087c": {
+  "job": "grade",
+  "batch": 3,
+  "id": "rt-ppi-aterkop",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g087d": {
+  "job": "grade",
+  "batch": 3,
+  "id": "rt-ppi-aterkop",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g077a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "rt-vnv-aterkop",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g077b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "rt-vnv-aterkop",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g032a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "p-eg7-lotro",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g032b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "p-eg7-lotro",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g082a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "p-holmstrom-sbf",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Det överenskomna fastighetsvärdet när Holmström Fastigheter säljer fyra fastigheter till SBF uppgår till 335,33 miljoner kronor [P1]."
+ },
+ "g058a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "r-bactiguard-ovriga",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g058b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "r-bactiguard-ovriga",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g069a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "r-alimak-soliditet",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g068a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "leak-hufvudstaden-varde",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g041a": {
+  "job": "grade",
+  "batch": 3,
+  "id": "r-hm-ebit",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g041b": {
+  "job": "grade",
+  "batch": 3,
+  "id": "r-hm-ebit",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g041c": {
+  "job": "grade",
+  "batch": 3,
+  "id": "r-hm-ebit",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g013a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "pr-novedo",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g035a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "na-arlafoods",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g093a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "leak-ins-1",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g093b": {
+  "job": "grade",
+  "batch": 4,
+  "id": "leak-ins-1",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g093c": {
+  "job": "grade",
+  "batch": 4,
+  "id": "leak-ins-1",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g065a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "na-beijer-lon",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g064a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "leak-ins-2",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g064b": {
+  "job": "grade",
+  "batch": 4,
+  "id": "leak-ins-2",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g064c": {
+  "job": "grade",
+  "batch": 4,
+  "id": "leak-ins-2",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g099a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "i-moberg-ding",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g102a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "i-buyersclub-henriksson",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g102b": {
+  "job": "grade",
+  "batch": 4,
+  "id": "i-buyersclub-henriksson",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g098a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "i-kinnevik-antal",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g007a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "i-alcadon-vaezi",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g072a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "i-vimian-santarelli",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Stefano Santarelli köpte totalt 44 592 Vimian-aktier (fördelat på två poster om 19 731 aktier vardera) i augusti 2026 [I3]."
+ },
+ "g100a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "ir-midsummer",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g030a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "ri-pierce",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g079a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "ip-oresund",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g079b": {
+  "job": "grade",
+  "batch": 4,
+  "id": "ip-oresund",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g006a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "pi-trelleborg",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g016a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "ir-dynavox",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g016b": {
+  "job": "grade",
+  "batch": 4,
+  "id": "ir-dynavox",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g078a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "rt-sintercast-prod",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "SinterCast's series production increased by 21% during the third quarter of 2026 compared to the corresponding quarter of the previous year, reaching 3.25 million engine equivalents in annualized rate [P1]."
+ },
+ "g024a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "p-svedbergs-valberedning",
+  "run": "single",
+  "control": true,
+  "planted": false,
+  "answer": ""
+ },
+ "g045a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "p-xvivo-cap",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g015a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "rt-storytel-aterkop",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g048a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "p-skf-vertevo",
+  "run": "single",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g048b": {
+  "job": "grade",
+  "batch": 4,
+  "id": "p-skf-vertevo",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g048c": {
+  "job": "grade",
+  "batch": 4,
+  "id": "p-skf-vertevo",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g048d": {
+  "job": "grade",
+  "batch": 4,
+  "id": "p-skf-vertevo",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g014a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "p-eltel-telenor",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Based on expected volumes, Eltel's partnership agreement with Telenor Norway is expected to generate revenue of over EUR 537 million (more than NOK 5 billion) over the initial five-year period (2026-2031) [P1]."
+ },
+ "g008a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "r-ependion-ebitda",
+  "run": "single-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g008b": {
+  "job": "grade",
+  "batch": 4,
+  "id": "r-ependion-ebitda",
+  "run": "multi-hybrid+rerank",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g002a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "r-exergi-likvida",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Vid utgången av första halvåret 2026 (per den 30 juni 2026) uppgick Stockholm Exergis likvida medel till 4 439 MSEK [R2]."
+ },
+ "g031a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "leak-novotek-anstallda",
+  "run": "multi",
+  "control": false,
+  "planted": false,
+  "answer": ""
+ },
+ "g018a": {
+  "job": "grade",
+  "batch": 4,
+  "id": "r-sobi-doptelet",
+  "run": "single",
+  "control": true,
+  "planted": true,
+  "answer": "Under det tredje kvartalet 2026 uppgick Sobis intäkter för Doptelet till 2 067 MSEK (en ökning med 30 procent jämfört med 1 408 MSEK under det tredje kvartalet 2025) [R1][R2]."
+ },
+ "q258": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-hm-salj",
+  "control": false
+ },
+ "q401": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-mildef-hassbjer",
+  "control": false
+ },
+ "q452": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-okt-storsta-salj",
+  "control": false
+ },
+ "q341": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-vimian-santarelli",
+  "control": false
+ },
+ "q207": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-kfast-johannesson",
+  "control": false
+ },
+ "q280": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-desenio-flinck",
+  "control": false
+ },
+ "q419": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-logistri-storst",
+  "control": false
+ },
+ "q374": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-avarda-mindus",
+  "control": false
+ },
+ "q389": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-polygiene-engstrom",
+  "control": false
+ },
+ "q332": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "leak-ins-2",
+  "control": false
+ },
+ "q243": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-annehem-paulsson",
+  "control": false
+ },
+ "q200": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-husqvarna-antal",
+  "control": false
+ },
+ "q343": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-haki-hilmarsson",
+  "control": false
+ },
+ "q421": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-saab-antal",
+  "control": false
+ },
+ "q447": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "na-maxburgers",
+  "control": false
+ },
+ "q252": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-g5-vd",
+  "control": false
+ },
+ "q221": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-umida-salj",
+  "control": false
+ },
+ "q422": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-husqvarna-vd",
+  "control": false
+ },
+ "q259": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-sandvik-stjernholm",
+  "control": false
+ },
+ "q384": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "na-avanza-dec",
+  "control": false
+ },
+ "q378": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "na-hufvudstaden-helar",
+  "control": false
+ },
+ "q278": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "leak-ins-4",
+  "control": false
+ },
+ "q431": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-svevik-stiwne",
+  "control": false
+ },
+ "q277": {
+  "job": "derive",
+  "batch": 11,
+  "group": "insider",
+  "id": "i-lifco-vincent",
+  "control": false
+ },
+ "q328": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "na-spotify-insider",
+  "control": false
+ },
+ "q443": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "na-atlas-analytiker",
+  "control": false
+ },
+ "q404": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "leak-ins-1",
+  "control": false
+ },
+ "q363": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-opsy-thor",
+  "control": false
+ },
+ "q353": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-nimbus-martensson",
+  "control": false
+ },
+ "q340": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "leak-ins-3",
+  "control": false
+ },
+ "q440": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-imho-vd",
+  "control": false
+ },
+ "q450": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-beijer-magnusson",
+  "control": false
+ },
+ "q234": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-husqvarna-salj",
+  "control": false
+ },
+ "q311": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-rejlers-antal",
+  "control": false
+ },
+ "q282": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-alcadon-vaezi",
+  "control": false
+ },
+ "q232": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-havsfrun-tengberg",
+  "control": false
+ },
+ "q368": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-egetis-vd",
+  "control": false
+ },
+ "q233": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-dustin-petersen",
+  "control": false
+ },
+ "q317": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-brockmilton-milton",
+  "control": false
+ },
+ "q359": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-hm-storst",
+  "control": false
+ },
+ "q333": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "na-nivika-varfor",
+  "control": false
+ },
+ "q355": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-wastbygg-mellgren",
+  "control": false
+ },
+ "q209": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-qliro-rutgersson",
+  "control": false
+ },
+ "q426": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-husqvarna-storst",
+  "control": false
+ },
+ "q281": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-hms-salj",
+  "control": false
+ },
+ "q337": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-logistea-cfo",
+  "control": false
+ },
+ "q211": {
+  "job": "derive",
+  "batch": 12,
+  "group": "insider",
+  "id": "i-combinedx-dyberg",
+  "control": false
+ },
+ "q263": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-oem-order",
+  "control": false
+ },
+ "q241": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "na-embracer-blankning",
+  "control": false
+ },
+ "q373": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-railcare-soliditet",
+  "control": false
+ },
+ "q352": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "leak-xano-oms",
+  "control": false
+ },
+ "q424": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-eg7-kassaflode",
+  "control": false
+ },
+ "q298": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "na-northvolt",
+  "control": false
+ },
+ "q219": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-rusta-valuta",
+  "control": false
+ },
+ "q433": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-qliro-kostnader",
+  "control": false
+ },
+ "q229": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-vitrolife-ebitda",
+  "control": false
+ },
+ "q250": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "leak-sobi-doptelet",
+  "control": false
+ },
+ "q223": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-inission-kassaflode",
+  "control": false
+ },
+ "q308": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "leak-hufvudstaden-varde",
+  "control": false
+ },
+ "q208": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "na-ellevio-ebit",
+  "control": false
+ },
+ "q379": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-lkab-produktion",
+  "control": false
+ },
+ "q394": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "leak-novotek-anstallda",
+  "control": false
+ },
+ "q246": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-academedia-ebita",
+  "control": false
+ },
+ "q334": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "leak-inwido-oms",
+  "control": false
+ },
+ "q436": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-coor-oms",
+  "control": false
+ },
+ "q371": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-fastpartner-hyra",
+  "control": false
+ },
+ "q349": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-nivika-intakter",
+  "control": false
+ },
+ "q398": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "na-beijer-lon",
+  "control": false
+ },
+ "q284": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-novotek-anstallda",
+  "control": false
+ },
+ "q322": {
+  "job": "derive",
+  "batch": 13,
+  "group": "reports",
+  "id": "r-fabege-hyra",
+  "control": false
+ },
+ "q344": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "leak-granges-ebit",
+  "control": false
+ },
+ "q400": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "leak-viacon-obligation",
+  "control": false
+ },
+ "q361": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-calviks-oms",
+  "control": false
+ },
+ "q220": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-rvrc-oms",
+  "control": false
+ },
+ "q247": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-dometic-goodwill",
+  "control": false
+ },
+ "q380": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "leak-catella-oms",
+  "control": false
+ },
+ "q268": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-castellum-forv",
+  "control": false
+ },
+ "q257": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-hufvudstaden-varde",
+  "control": false
+ },
+ "q325": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-ahlens-oms",
+  "control": false
+ },
+ "q255": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "leak-kfast-skuldsattning",
+  "control": false
+ },
+ "q307": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-sobi-doptelet",
+  "control": false
+ },
+ "q293": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-stockwik-skatt",
+  "control": false
+ },
+ "q238": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-arlaplast-likvida",
+  "control": false
+ },
+ "q444": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-duroc-oms",
+  "control": false
+ },
+ "q438": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "na-spotify-intakter",
+  "control": false
+ },
+ "q357": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-actic-likvida",
+  "control": false
+ },
+ "q395": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-netinsight-adm",
+  "control": false
+ },
+ "q267": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-synact-anstallda",
+  "control": false
+ },
+ "q216": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-epiroc-order",
+  "control": false
+ },
+ "q283": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-exergi-likvida",
+  "control": false
+ },
+ "q321": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-cinclus-intakter",
+  "control": false
+ },
+ "q326": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-elon-eps",
+  "control": false
+ },
+ "q286": {
+  "job": "derive",
+  "batch": 14,
+  "group": "reports",
+  "id": "r-kinnevik-adm",
+  "control": false
+ },
+ "q453": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-flatcapital-inv",
+  "control": false
+ },
+ "q393": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-lindab-profile",
+  "control": false
+ },
+ "q269": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "na-skanska-helar",
+  "control": false
+ },
+ "q414": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-addvise-ebit",
+  "control": false
+ },
+ "q235": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-svolder-substans",
+  "control": false
+ },
+ "q204": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-midsona-organisk",
+  "control": false
+ },
+ "q274": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "leak-handelsbanken-eps",
+  "control": false
+ },
+ "q418": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-holmen-leveranser",
+  "control": false
+ },
+ "q218": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-fmmattsson-brutto",
+  "control": false
+ },
+ "q339": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-viacon-obligation",
+  "control": false
+ },
+ "q292": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-medcap-soliditet",
+  "control": false
+ },
+ "q251": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-tobii-brutto",
+  "control": false
+ },
+ "q248": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-hemnet-kassaflode",
+  "control": false
+ },
+ "q275": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-duroc-orderstock",
+  "control": false
+ },
+ "q365": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-hms-order",
+  "control": false
+ },
+ "q403": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-dustin-oms",
+  "control": false
+ },
+ "q409": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-hm-ebit",
+  "control": false
+ },
+ "q439": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-yubico-anstallda",
+  "control": false
+ },
+ "q429": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-morrow-aktier",
+  "control": false
+ },
+ "q427": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "leak-profilgruppen-ebit",
+  "control": false
+ },
+ "q336": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "r-nolato-es",
+  "control": false
+ },
+ "q202": {
+  "job": "derive",
+  "batch": 15,
+  "group": "reports",
+  "id": "leak-nolato-es",
+  "control": false
+ },
+ "q430": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-eql-presentation",
+  "control": false
+ },
+ "q392": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-hexagon-unitree",
+  "control": false
+ },
+ "q323": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-biogaia-cmd",
+  "control": false
+ },
+ "q364": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-stendorren-northlab",
+  "control": false
+ },
+ "q217": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "na-clasohlson-dec",
+  "control": false
+ },
+ "q301": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "na-trelleborg-trimack-pris",
+  "control": false
+ },
+ "q445": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-logistea-vanda",
+  "control": false
+ },
+ "q288": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-ework-tyskland",
+  "control": false
+ },
+ "q416": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "rt-northmill-ebt",
+  "control": false
+ },
+ "q265": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-sandvik-machining",
+  "control": false
+ },
+ "q346": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-bellman-forlikning",
+  "control": false
+ },
+ "q345": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-norion-rapport",
+  "control": false
+ },
+ "q309": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-besqab-hagastaden",
+  "control": false
+ },
+ "q264": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-medicover-arsstamma",
+  "control": false
+ },
+ "q303": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-arwidsro-orminge",
+  "control": false
+ },
+ "q407": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-truecaller-chile",
+  "control": false
+ },
+ "q296": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-mycronic-slx",
+  "control": false
+ },
+ "q227": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-ncc-webcast",
+  "control": false
+ },
+ "q214": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-eltel-telenor",
+  "control": false
+ },
+ "q390": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "na-arlafoods",
+  "control": false
+ },
+ "q428": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-instalco-kungalv",
+  "control": false
+ },
+ "q237": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-eolus-usa",
+  "control": false
+ },
+ "q261": {
+  "job": "derive",
+  "batch": 16,
+  "group": "press",
+  "id": "p-transtema-nedskrivning",
+  "control": false
+ },
+ "q369": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-assa-gunnebo",
+  "control": false
+ },
+ "q347": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-hansa-ind",
+  "control": false
+ },
+ "q362": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-cibus-finland",
+  "control": false
+ },
+ "q330": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-nobia-besparing",
+  "control": false
+ },
+ "q420": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "na-corem-varfor",
+  "control": false
+ },
+ "q271": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-sivers-wt",
+  "control": false
+ },
+ "q272": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-creades-substans",
+  "control": false
+ },
+ "q391": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-itab-rema",
+  "control": false
+ },
+ "q455": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "rt-truecaller-oms",
+  "control": false
+ },
+ "q319": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-fasadgruppen-obligation",
+  "control": false
+ },
+ "q291": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-nelly-cfo",
+  "control": false
+ },
+ "q451": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "rt-sintercast-prod",
+  "control": false
+ },
+ "q300": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-skf-vertevo",
+  "control": false
+ },
+ "q260": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "rt-hacksaw-intakter",
+  "control": false
+ },
+ "q410": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-episurf-kurs",
+  "control": false
+ },
+ "q449": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-fastator-revisor",
+  "control": false
+ },
+ "q442": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-heba-skondal",
+  "control": false
+ },
+ "q405": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-bioinvent-cfo",
+  "control": false
+ },
+ "q412": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "rt-karnell-oms",
+  "control": false
+ },
+ "q446": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-momentum-polymore",
+  "control": false
+ },
+ "q226": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-esmaeilzadeh-substans",
+  "control": false
+ },
+ "q351": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "rt-baja-safelife",
+  "control": false
+ },
+ "q285": {
+  "job": "derive",
+  "batch": 17,
+  "group": "press",
+  "id": "p-stillfront-rapportdag",
+  "control": false
+ },
+ "q253": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-sanolium-chair",
+  "control": false
+ },
+ "q302": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-egetis-emcitate",
+  "control": false
+ },
+ "q213": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-episurf-fastighet",
+  "control": false
+ },
+ "q289": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-holmstrom-sbf",
+  "control": false
+ },
+ "q448": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "na-saab-stangning",
+  "control": false
+ },
+ "q342": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-viscaria-crma",
+  "control": false
+ },
+ "q228": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-note-security",
+  "control": false
+ },
+ "q294": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "na-borsen-oktober",
+  "control": false
+ },
+ "q376": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-voi-kredit",
+  "control": false
+ },
+ "q434": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-pandox-alvik",
+  "control": false
+ },
+ "q297": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-asker-teresa",
+  "control": false
+ },
+ "q367": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-addlife-moonsurge",
+  "control": false
+ },
+ "q215": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-garo-cfo",
+  "control": false
+ },
+ "q441": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-klovern-obligation",
+  "control": false
+ },
+ "q331": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-skanska-helsingfors",
+  "control": false
+ },
+ "q206": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-xpartners-bk",
+  "control": false
+ },
+ "q387": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-transtema-oms",
+  "control": false
+ },
+ "q402": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-bulten-toppledare",
+  "control": false
+ },
+ "q222": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-netelinfra",
+  "control": false
+ },
+ "q432": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-magnolia-hines",
+  "control": false
+ },
+ "q245": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-sbb-skatt",
+  "control": false
+ },
+ "q327": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-svedbergs-valberedning",
+  "control": false
+ },
+ "q225": {
+  "job": "derive",
+  "batch": 18,
+  "group": "press",
+  "id": "p-skf-vertevo-notering",
+  "control": false
+ },
+ "q212": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "pi-trelleborg",
+  "control": false
+ },
+ "q411": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "dep-indutrade",
+  "control": false
+ },
+ "q230": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "dep-ellos",
+  "control": false
+ },
+ "q388": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "pi-sleepcycle",
+  "control": false
+ },
+ "q437": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ip-munters",
+  "control": false
+ },
+ "q358": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ip-sveafast",
+  "control": false
+ },
+ "q315": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ir-cavotec",
+  "control": false
+ },
+ "q399": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ip-sandvik",
+  "control": false
+ },
+ "q435": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ip-epiroc",
+  "control": false
+ },
+ "q408": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ip-attendo",
+  "control": false
+ },
+ "q366": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ri-corem",
+  "control": false
+ },
+ "q458": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "na-ericsson-q4-ebit",
+  "control": false
+ },
+ "q266": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "na-epiroc-pris",
+  "control": false
+ },
+ "q279": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ri-greenl",
+  "control": false
+ },
+ "q270": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ip-senzime",
+  "control": false
+ },
+ "q457": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ir-precise",
+  "control": false
+ },
+ "q305": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ir-linc",
+  "control": false
+ },
+ "q417": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ir-invisio",
+  "control": false
+ },
+ "q295": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "dep-trianon",
+  "control": false
+ },
+ "q304": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ir-storskogen",
+  "control": false
+ },
+ "q425": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ir-meko",
+  "control": false
+ },
+ "q372": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "dep-ovzon",
+  "control": false
+ },
+ "q356": {
+  "job": "derive",
+  "batch": 19,
+  "group": "insider-mixed",
+  "id": "ir-hexatronic",
+  "control": false
+ },
+ "q249": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "ir-flerie",
+  "control": false
+ },
+ "q254": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "ip-logistea",
+  "control": false
+ },
+ "q354": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "na-sandvik-utdelning",
+  "control": false
+ },
+ "q423": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "pi-ppi",
+  "control": false
+ },
+ "q396": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "ri-rottneros",
+  "control": false
+ },
+ "q240": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "pi-msab",
+  "control": false
+ },
+ "q350": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "dep-karnell",
+  "control": false
+ },
+ "q224": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "ip-linjemontage",
+  "control": false
+ },
+ "q236": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "na-ericsson-kurs",
+  "control": false
+ },
+ "q338": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "dep-essity",
+  "control": false
+ },
+ "q335": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "na-seb-q4",
+  "control": false
+ },
+ "q348": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "dep-bergman",
+  "control": false
+ },
+ "q385": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "ir-bhg",
+  "control": false
+ },
+ "q290": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "pi-prevas",
+  "control": false
+ },
+ "q377": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "ip-nivika",
+  "control": false
+ },
+ "q306": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "ip-lammhults",
+  "control": false
+ },
+ "q310": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "pi-beijer",
+  "control": false
+ },
+ "q276": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "pi-humble",
+  "control": false
+ },
+ "q324": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "na-volvo-elbilar-dec",
+  "control": false
+ },
+ "q370": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "pi-sweco",
+  "control": false
+ },
+ "q205": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "ir-fagerhult",
+  "control": false
+ },
+ "q244": {
+  "job": "derive",
+  "batch": 20,
+  "group": "insider-mixed",
+  "id": "dep-elanders",
+  "control": false
+ },
+ "q456": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "pr-newwave",
+  "control": false
+ },
+ "q287": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "pr-mildef",
+  "control": false
+ },
+ "q329": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "a3-wastbygg",
+  "control": false
+ },
+ "q203": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "na-sobi-blankning",
+  "control": false
+ },
+ "q312": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "a3-balco",
+  "control": false
+ },
+ "q382": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "na-sinch-varfor",
+  "control": false
+ },
+ "q299": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "a3-trelleborg",
+  "control": false
+ },
+ "q239": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "pr-wastbygg",
+  "control": false
+ },
+ "q386": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "pr-cellavision",
+  "control": false
+ },
+ "q360": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "pr-lime",
+  "control": false
+ },
+ "q231": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "pr-ratos",
+  "control": false
+ },
+ "q314": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "a3-volvocars",
+  "control": false
+ },
+ "q210": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "a3-asmodee",
+  "control": false
+ },
+ "q316": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "na-hm-kurs",
+  "control": false
+ },
+ "q262": {
+  "job": "derive",
+  "batch": 21,
+  "group": "documents-mixed",
+  "id": "pr-volati",
+  "control": false
+ },
+ "q242": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "a3-sweco",
+  "control": false
+ },
+ "q383": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "pr-paradox",
+  "control": false
+ },
+ "q415": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "a3-boliden",
+  "control": false
+ },
+ "q320": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "na-volvocars-riktkurs",
+  "control": false
+ },
+ "q201": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "pr-eniro",
+  "control": false
+ },
+ "q256": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "a3-thule",
+  "control": false
+ },
+ "q397": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "na-einride-oms",
+  "control": false
+ },
+ "q318": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "a3-moment",
+  "control": false
+ },
+ "q273": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "a3-boozt",
+  "control": false
+ },
+ "q313": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "pr-ambea",
+  "control": false
+ },
+ "q381": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "pr-addtech",
+  "control": false
+ },
+ "q375": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "a3-beijer",
+  "control": false
+ },
+ "q454": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "pr-bico",
+  "control": false
+ },
+ "q413": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "pr-arjo",
+  "control": false
+ },
+ "q406": {
+  "job": "derive",
+  "batch": 22,
+  "group": "documents-mixed",
+  "id": "pr-hoist",
+  "control": false
+ }
+}

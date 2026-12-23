@@ -1,0 +1,71 @@
+{"at": "08:08:21", "item": "q214", "as_of": "2026-11-12", "command": "schema"}
+{"at": "08:08:30", "item": "q214", "as_of": "2026-11-12", "command": "find", "pattern": "Telenor", "company": "Eltel", "where": "all", "limit": 12}
+{"at": "08:08:32", "item": "q217", "as_of": "2026-11-12", "command": "find", "pattern": "December", "company": "Clas Ohlson", "where": "all", "limit": 12}
+{"at": "08:08:34", "item": "q227", "as_of": "2026-11-12", "command": "find", "pattern": "webcast|webbs", "company": "NCC", "where": "all", "limit": 12}
+{"at": "08:08:36", "item": "q237", "as_of": "2026-11-12", "command": "find", "pattern": "USD|solar", "company": "Eolus", "where": "all", "limit": 12}
+{"at": "08:08:38", "item": "q261", "as_of": "2026-11-12", "command": "find", "pattern": "nedskrivning", "company": "Transtema", "where": "all", "limit": 12}
+{"at": "08:08:40", "item": "q264", "as_of": "2026-11-12", "command": "find", "pattern": "årsstämma|annual general meeting", "company": "Medicover", "where": "all", "limit": 12}
+{"at": "08:08:42", "item": "q265", "as_of": "2026-11-12", "command": "find", "pattern": "Machining.{0,200}(lämna|leav|step)|(lämna|leav|step).{0,200}Machining", "company": "Sandvik", "where": "all", "limit": 12}
+{"at": "08:08:44", "item": "q288", "as_of": "2026-11-12", "command": "find", "pattern": "förvärv.{0,100}(GmbH|tysk)|acqui.{0,100}(GmbH|German)", "company": "Ework", "where": "all", "limit": 12}
+{"at": "08:08:46", "item": "q296", "as_of": "2026-11-12", "command": "find", "pattern": "SLX", "company": "Mycronic", "where": "all", "limit": 12}
+{"at": "08:08:48", "item": "q301", "as_of": "2026-11-12", "command": "find", "pattern": "Tri-Mack", "company": "Trelleborg", "where": "all", "limit": 12}
+{"at": "08:08:50", "item": "q303", "as_of": "2026-11-12", "command": "find", "pattern": "Industricentralen", "company": "Orminge", "where": "all", "limit": 12}
+{"at": "08:08:52", "item": "q309", "as_of": "2026-11-12", "command": "find", "pattern": "Hagastaden", "company": "Besqab", "where": "all", "limit": 12}
+{"at": "08:08:54", "item": "q323", "as_of": "2026-11-12", "command": "find", "pattern": "kapitalmarknadsdag|capital markets day", "company": "BioGaia", "where": "all", "limit": 12}
+{"at": "08:08:56", "item": "q345", "as_of": "2026-11-12", "command": "find", "pattern": "delårsrapport.{0,80}(september|kvartal)|interim report", "company": "Norion", "where": "all", "limit": 12}
+{"at": "08:08:58", "item": "q346", "as_of": "2026-11-12", "command": "find", "pattern": "förlikning", "company": "Bellman", "where": "all", "limit": 12}
+{"at": "08:09:00", "item": "q364", "as_of": "2026-11-12", "command": "find", "pattern": "Northlab", "company": "Stendörren", "where": "all", "limit": 12}
+{"at": "08:09:02", "item": "q390", "as_of": "2026-11-12", "command": "companies", "name": "Arla"}
+{"at": "08:09:04", "item": "q390", "as_of": "2026-11-12", "command": "find", "pattern": "Arla Foods", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:06", "item": "q392", "as_of": "2026-11-12", "command": "find", "pattern": "Unitree", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:09", "item": "q407", "as_of": "2026-11-12", "command": "find", "pattern": "Chile", "company": "Truecaller", "where": "all", "limit": 12}
+{"at": "08:09:11", "item": "q416", "as_of": "2026-10-01", "command": "companies", "name": "Northmill"}
+{"at": "08:09:13", "item": "q416", "as_of": "2026-10-01", "command": "find", "pattern": "före skatt|before tax", "company": "Northmill", "where": "all", "limit": 12}
+{"at": "08:09:14", "item": "q428", "as_of": "2026-11-12", "command": "find", "pattern": "Kungälv", "company": "Instalco", "where": "all", "limit": 12}
+{"at": "08:09:16", "item": "q430", "as_of": "2026-11-12", "command": "find", "pattern": "presentation|presenter", "company": "EQL", "where": "all", "limit": 12}
+{"at": "08:09:18", "item": "q445", "as_of": "2026-11-12", "command": "find", "pattern": "Vanda|Vantaa", "company": "Logistea", "where": "all", "limit": 12}
+{"at": "08:09:28", "item": "q214", "as_of": "2026-11-12", "command": "show", "id": 1462244, "grep": "miljon|fem åren", "context": 250}
+{"at": "08:09:30", "item": "q214", "as_of": "2026-11-12", "command": "show", "id": 1473423, "grep": "förväntas generera", "context": 250}
+{"at": "08:09:31", "item": "q217", "as_of": "2026-11-12", "command": "list", "company": "Clas Ohlson", "since": "0000", "limit": 60}
+{"at": "08:09:33", "item": "q217", "as_of": "2026-11-12", "command": "find", "pattern": "försäljning.{0,40}december|december.{0,40}försäljning|sales in December", "company": "Clas Ohlson", "where": "all", "limit": 12}
+{"at": "08:09:34", "item": "q237", "as_of": "2026-11-12", "command": "list", "company": "Eolus", "since": "2026-09-01", "limit": 60}
+{"at": "08:09:36", "item": "q261", "as_of": "2026-11-12", "command": "show", "id": 1473756, "grep": "nedskrivning", "context": 250}
+{"at": "08:09:38", "item": "q301", "as_of": "2026-11-12", "command": "show", "id": 1471525, "grep": "", "context": 200}
+{"at": "08:09:40", "item": "q301", "as_of": "2026-11-12", "command": "show", "id": 1472124, "grep": "Tri-Mack", "context": 700}
+{"at": "08:09:42", "item": "q296", "as_of": "2026-11-12", "command": "show", "id": 1470029, "grep": "SLX", "context": 300}
+{"at": "08:09:44", "item": "q296", "as_of": "2026-11-12", "command": "find", "pattern": "SLX.{0,60}ny .{0,20}kund|ny SLX-kund", "company": "Mycronic", "where": "all", "limit": 12}
+{"at": "08:09:46", "item": "q303", "as_of": "2026-11-12", "command": "find", "pattern": "Industricentralen|Arwidsro", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:50", "item": "q303", "as_of": "2026-11-12", "command": "companies", "name": "Orminge"}
+{"at": "08:09:52", "item": "q303", "as_of": "2026-11-12", "command": "find", "pattern": "Orminge", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:55", "item": "q390", "as_of": "2026-11-12", "command": "find", "pattern": "\\bArla\\b", "company": "", "where": "all", "limit": 12}
+{"at": "08:09:59", "item": "q390", "as_of": "2026-11-12", "command": "find", "pattern": "mejeri.{0,80}(omsättning|revenue)|dairy cooperative", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:03", "item": "q346", "as_of": "2026-11-12", "command": "show", "id": 1469968, "grep": "MSEK", "context": 400}
+{"at": "08:10:06", "item": "q346", "as_of": "2026-11-12", "command": "list", "company": "Bellman", "since": "2026-10-01", "limit": 60}
+{"at": "08:10:07", "item": "q392", "as_of": "2026-11-12", "command": "find", "pattern": "Unitree|Yushu", "company": "Hexagon", "where": "reports", "limit": 12}
+{"at": "08:10:09", "item": "q416", "as_of": "2026-10-01", "command": "show", "id": 1460215, "grep": "EBT|\\b86\\b", "context": 200}
+{"at": "08:10:11", "item": "q416", "as_of": "2026-10-01", "command": "list", "company": "Northmill", "since": "0000", "limit": 60}
+{"at": "08:10:12", "item": "q430", "as_of": "2026-11-12", "command": "show", "id": 1473561, "grep": "", "context": 200}
+{"at": "08:10:14", "item": "q445", "as_of": "2026-11-12", "command": "find", "pattern": "6 ?078|Vanda|Vantaa|kyl- och", "company": "Logistea", "where": "all", "limit": 12}
+{"at": "08:10:16", "item": "q345", "as_of": "2026-11-12", "command": "list", "company": "Norion", "since": "2026-10-01", "limit": 60}
+{"at": "08:10:18", "item": "q309", "as_of": "2026-11-12", "command": "find", "pattern": "Haga Heights", "company": "Besqab", "where": "all", "limit": 12}
+{"at": "08:10:20", "item": "q265", "as_of": "2026-11-12", "command": "list", "company": "Sandvik", "since": "2026-11-01", "limit": 60}
+{"at": "08:10:29", "item": "q303", "as_of": "2026-11-12", "command": "show", "id": 1464033, "grep": "aktieägarlån|ägarlån|miljoner|Mkr", "context": 300}
+{"at": "08:10:30", "item": "q303", "as_of": "2026-11-12", "command": "show", "id": 1466346, "grep": "aktieägarlån|ägarlån|miljoner", "context": 300}
+{"at": "08:10:32", "item": "q303", "as_of": "2026-11-12", "command": "show", "id": 1474748, "grep": "aktieägarlån", "context": 200}
+{"at": "08:10:33", "item": "q390", "as_of": "2026-11-12", "command": "find", "pattern": "\\bArla\\b(?! ?⏎? ?Plast)", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:36", "item": "q390", "as_of": "2026-11-12", "command": "find", "pattern": "Arla (Foods|amba)|\\bARLA FOODS", "company": "", "where": "all", "limit": 12}
+{"at": "08:10:41", "item": "q301", "as_of": "2026-11-12", "command": "show", "id": 1472124, "grep": "Tri-Mack Plastics Manufacturing Corp, ", "context": 500}
+{"at": "08:10:43", "item": "q301", "as_of": "2026-11-12", "command": "find", "pattern": "Tri-Mack.{0,400}(köpeskilling|MUSD|purchase price)", "company": "Trelleborg", "where": "all", "limit": 12}
+{"at": "08:10:44", "item": "q392", "as_of": "2026-11-12", "command": "show", "id": 1459103, "grep": "1,198", "context": 400}
+{"at": "08:10:46", "item": "q392", "as_of": "2026-11-12", "command": "find", "pattern": "Unitree|Yushu|Robotics.{0,40}innehav", "company": "", "where": "reports", "limit": 12}
+{"at": "08:10:50", "item": "q345", "as_of": "2026-11-12", "command": "show", "id": 1471725, "grep": "07[.:]30|offentliggörande", "context": 150}
+{"at": "08:10:52", "item": "q345", "as_of": "2026-11-12", "command": "show", "id": 1469058, "grep": "07:30", "context": 200}
+{"at": "08:10:54", "item": "q217", "as_of": "2026-11-12", "command": "show", "id": 1475433, "grep": "", "context": 200}
+{"at": "08:10:56", "item": "q237", "as_of": "2026-11-12", "command": "show", "id": 1461852, "grep": "MUSD", "context": 400}
+{"at": "08:10:57", "item": "q288", "as_of": "2026-11-12", "command": "show", "id": 1462753, "grep": "Astor", "context": 200}
+{"at": "08:11:00", "item": "q288", "as_of": "2026-11-12", "command": "find", "pattern": "Astor|HRB", "company": "Ework", "where": "all", "limit": 12}
+{"at": "08:11:02", "item": "q407", "as_of": "2026-11-12", "command": "show", "id": 1469837, "grep": "Tigo Chile", "context": 150}
+{"at": "08:11:04", "item": "q323", "as_of": "2026-11-12", "command": "show", "id": 1463755, "grep": "8 december 2026", "context": 400}
+{"at": "08:11:06", "item": "q265", "as_of": "2026-11-12", "command": "show", "id": 1462487, "grep": "Crauwels", "context": 150}
+{"at": "08:11:36", "item": "q301", "as_of": "2026-11-12", "command": "show", "id": 1472124, "grep": "för flygplansstrukturer och|Bolaget har sitt säte i Bristol|marginell påverkan på koncernens nyckeltal. Bolaget", "context": 400}
+{"at": "08:11:37", "item": "q323", "as_of": "2026-11-12", "command": "show", "id": 1463755, "grep": "", "context": 200}

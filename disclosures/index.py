@@ -103,6 +103,24 @@ class FastEmbedder:
         return vecs / np.linalg.norm(vecs, axis=1, keepdims=True).clip(min=1e-9)
 
 
+class Reranker(Protocol):
+    def score(self, query: str, texts: list[str]) -> list[float]: ...
+
+
+class FastReranker:
+    """A multilingual cross-encoder on CPU through ONNX. It reads the query and a passage
+    together, which ranks better than comparing two separate embeddings, and costs one
+    model pass per passage."""
+
+    def __init__(self, model: str, cache_dir: str) -> None:
+        from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+        self.model = TextCrossEncoder(model, cache_dir=cache_dir)
+
+    def score(self, query: str, texts: list[str]) -> list[float]:
+        return [float(s) for s in self.model.rerank(query, texts, batch_size=16)]
+
+
 def split_text(text: str, limit: int = CHUNK_CHARS) -> list[str]:
     """Group consecutive lines into passages of at most `limit` characters."""
     pieces: list[str] = []

@@ -9,6 +9,7 @@ the question's date. Reported per search mode:
     leaks   passages returned from after the question's date (must be 0)
 
     uv run python -m evals.retrieval [--corpus press] [--split dev] [--min-hit-rate 0.8]
+    uv run python -m evals.retrieval --rerank     # also each mode with the reranker on top
 """
 
 from __future__ import annotations
@@ -20,10 +21,10 @@ import time
 from pathlib import Path
 
 from disclosures.config import Settings
-from disclosures.index import CORPORA, FastEmbedder, Index
+from disclosures.index import CORPORA, FastEmbedder, FastReranker, Index
 from disclosures.retrieve import Filters, Retriever
 
-from .common import load
+from .common import SPLITS, load
 
 K = 8
 MODES = ["bm25", "dense", "hybrid"]
@@ -64,14 +65,17 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument("--corpus", default="press", choices=CORPORA)
-    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--split", default="dev", choices=SPLITS)
     ap.add_argument("--min-hit-rate", type=float, help=f"fail unless hybrid hit@{K} reaches this")
+    ap.add_argument("--rerank", action="store_true", help="also score each mode reranked")
     ap.add_argument("--out", type=Path, default=Path("results"))
     args = ap.parse_args()
 
     cfg = Settings()
     index = Index.load(cfg.index_dir(args.corpus))
-    retriever = Retriever(index, FastEmbedder(cfg.embed_model, cfg.model_cache))
+    reranker = FastReranker(cfg.rerank_model, cfg.model_cache) if args.rerank else None
+    retriever = Retriever(index, FastEmbedder(cfg.embed_model, cfg.model_cache), "hybrid", reranker)
+    modes = MODES + [f"{m}+rerank" for m in MODES] if args.rerank else MODES
     known = {c.release_id for c in index.chunks}
     questions = [q for q in load(args.split) if args.corpus in q.specialists]
     missing = [q.id for q in questions if q.gold and not set(q.gold) & known]
@@ -83,7 +87,7 @@ def main() -> None:
     if not any(q.gold for q in questions):
         sys.exit("no questions to evaluate")
 
-    rows = [evaluate(retriever, questions, mode) for mode in MODES]
+    rows = [evaluate(retriever, questions, mode) for mode in modes]
     cols = list(rows[0])
     print(" | ".join(cols))
     for row in rows:
@@ -97,7 +101,7 @@ def main() -> None:
     }
     (args.out / f"retrieval-{args.corpus}.json").write_text(json.dumps(summary, indent=2))
 
-    hybrid = rows[-1]
+    hybrid = rows[MODES.index("hybrid")]
     if hybrid["leaks"] or hybrid["trap_hits"]:
         sys.exit("point-in-time leak: a passage from after the question date was returned")
     if args.min_hit_rate is not None and hybrid[f"hit@{K}"] < args.min_hit_rate:

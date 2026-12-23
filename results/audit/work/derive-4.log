@@ -1,0 +1,66 @@
+{"at": "07:57:51", "item": "q003", "as_of": "2026-11-12", "command": "schema"}
+{"at": "07:57:56", "item": "q003", "as_of": "2026-11-12", "command": "list", "company": "Svolder", "since": "0000", "limit": 60}
+{"at": "07:57:57", "item": "q007", "as_of": "2026-11-12", "command": "list", "company": "Vimian", "since": "0000", "limit": 60}
+{"at": "07:57:58", "item": "q043", "as_of": "2026-11-12", "command": "list", "company": "Rusta", "since": "0000", "limit": 60}
+{"at": "07:58:00", "item": "q044", "as_of": "2026-11-12", "command": "list", "company": "Alfa Laval", "since": "2026-10-10", "limit": 60}
+{"at": "07:58:02", "item": "q057", "as_of": "2026-11-12", "command": "list", "company": "Bactiguard", "since": "0000", "limit": 60}
+{"at": "07:58:04", "item": "q060", "as_of": "2026-11-12", "command": "list", "company": "Scandi Standard", "since": "0000", "limit": 60}
+{"at": "07:58:06", "item": "q073", "as_of": "2026-11-12", "command": "list", "company": "CTEK", "since": "0000", "limit": 60}
+{"at": "07:58:09", "item": "q084", "as_of": "2026-11-12", "command": "list", "company": "PION", "since": "0000", "limit": 60}
+{"at": "07:58:11", "item": "q089", "as_of": "2026-11-12", "command": "list", "company": "B3 Consulting", "since": "0000", "limit": 60}
+{"at": "07:58:13", "item": "q100", "as_of": "2026-11-10", "command": "list", "company": "Zengun", "since": "0000", "limit": 60}
+{"at": "07:58:16", "item": "q104", "as_of": "2026-10-26", "command": "list", "company": "CTT", "since": "0000", "limit": 60}
+{"at": "07:58:19", "item": "q111", "as_of": "2026-11-12", "command": "list", "company": "VBG", "since": "0000", "limit": 60}
+{"at": "07:58:21", "item": "q124", "as_of": "2026-11-12", "command": "list", "company": "Avanza", "since": "2026-10-01", "limit": 60}
+{"at": "07:58:24", "item": "q136", "as_of": "2026-11-12", "command": "list", "company": "Annehem", "since": "0000", "limit": 60}
+{"at": "07:58:27", "item": "q141", "as_of": "2026-10-28", "command": "list", "company": "Tången", "since": "0000", "limit": 60}
+{"at": "07:58:29", "item": "q160", "as_of": "2026-11-12", "command": "list", "company": "Alimak", "since": "0000", "limit": 60}
+{"at": "07:58:32", "item": "q168", "as_of": "2026-11-12", "command": "list", "company": "Vacse", "since": "0000", "limit": 60}
+{"at": "07:58:35", "item": "q177", "as_of": "2026-10-20", "command": "list", "company": "Salix", "since": "0000", "limit": 60}
+{"at": "07:58:38", "item": "q183", "as_of": "2026-11-12", "command": "list", "company": "RVRC", "since": "0000", "limit": 60}
+{"at": "07:58:40", "item": "q186", "as_of": "2026-10-21", "command": "list", "company": "Pricer", "since": "0000", "limit": 60}
+{"at": "07:59:28", "item": "q003", "as_of": "2026-11-12", "command": "show", "id": 1473151, "grep": "antal(et)? aktieägare|\\d ?\\d{3} aktieägare", "context": 150}
+{"at": "07:59:30", "item": "q003", "as_of": "2026-11-12", "command": "find", "pattern": "[0-9] ?[0-9]{3} aktieägare|antalet aktieägare", "company": "Svolder", "where": "all", "limit": 12}
+{"at": "07:59:33", "item": "q007", "as_of": "2026-11-12", "command": "show", "id": 1471746, "grep": "nya produkt|produktlanser|lansera", "context": 200}
+{"at": "07:59:35", "item": "q043", "as_of": "2026-11-12", "command": "show", "id": 1459565, "grep": "nettoomsättning(en)? (uppgick|ökade)|Nettoomsättning, MSEK", "context": 200}
+{"at": "07:59:38", "item": "q044", "as_of": "2026-11-12", "command": "show", "id": 1472739, "grep": "löpande verksamhet|rörelseverksamhet", "context": 200}
+{"at": "07:59:40", "item": "q057", "as_of": "2026-11-12", "command": "show", "id": 1471667, "grep": "övriga (rörelse)?intäkter", "context": 200}
+{"at": "07:59:43", "item": "q060", "as_of": "2026-11-12", "command": "show", "id": 1471057, "grep": "LTI|skadefrekvens", "context": 200}
+{"at": "07:59:45", "item": "q073", "as_of": "2026-11-12", "command": "show", "id": 1473393, "grep": "utspädning", "context": 200}
+{"at": "07:59:49", "item": "q084", "as_of": "2026-11-12", "command": "show", "id": 1474738, "grep": "rörelseresultat|EBIT\\b", "context": 180}
+{"at": "07:59:52", "item": "q089", "as_of": "2026-11-12", "command": "show", "id": 1473340, "grep": "helår|nettoomsättning", "context": 180}
+{"at": "07:59:56", "item": "q089", "as_of": "2026-11-12", "command": "show", "id": 1464674, "grep": "omsättning|omsatte", "context": 180}
+{"at": "07:59:59", "item": "q089", "as_of": "2026-11-12", "command": "find", "pattern": "omsatte|omsättning.{0,60}2025", "company": "B3 Consulting", "where": "all", "limit": 12}
+{"at": "08:00:02", "item": "q100", "as_of": "2026-11-10", "command": "find", "pattern": "Zengun", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:07", "item": "q104", "as_of": "2026-10-26", "command": "find", "pattern": "CTT Systems", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:10", "item": "q111", "as_of": "2026-11-12", "command": "show", "id": 1472892, "grep": "rörelseresultat", "context": 180}
+{"at": "08:00:14", "item": "q124", "as_of": "2026-11-12", "command": "show", "id": 1470503, "grep": "överskottslikviditet", "context": 200}
+{"at": "08:00:17", "item": "q136", "as_of": "2026-11-12", "command": "show", "id": 1473428, "grep": "utestående|antal aktier", "context": 180}
+{"at": "08:00:27", "item": "q089", "as_of": "2026-11-12", "command": "show", "id": 1473340, "grep": "helår|jan-dec|januari.december|Nettoomsättning", "context": 130}
+{"at": "08:00:29", "item": "q089", "as_of": "2026-11-12", "command": "show", "id": 1464674, "grep": "omsättning|omsatte", "context": 130}
+{"at": "08:00:31", "item": "q089", "as_of": "2026-11-12", "command": "find", "pattern": "omsatte|omsättning.{0,60}2025", "company": "B3 Consulting", "where": "all", "limit": 12}
+{"at": "08:00:33", "item": "q100", "as_of": "2026-11-10", "command": "find", "pattern": "Zengun", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:37", "item": "q104", "as_of": "2026-10-26", "command": "find", "pattern": "CTT Systems", "company": "", "where": "all", "limit": 12}
+{"at": "08:00:40", "item": "q111", "as_of": "2026-11-12", "command": "show", "id": 1472892, "grep": "rörelseresultat", "context": 150}
+{"at": "08:00:42", "item": "q124", "as_of": "2026-11-12", "command": "show", "id": 1470503, "grep": "överskottslikviditet", "context": 200}
+{"at": "08:00:45", "item": "q136", "as_of": "2026-11-12", "command": "show", "id": 1473428, "grep": "utestående|antal aktier", "context": 180}
+{"at": "08:00:47", "item": "q007", "as_of": "2026-11-12", "command": "show", "id": 1471746, "grep": "produkter", "context": 100}
+{"at": "08:00:49", "item": "q183", "as_of": "2026-11-12", "command": "find", "pattern": "107 ?359 ?430|antalet aktier|registrerade aktier|indragning", "company": "RVRC", "where": "all", "limit": 12}
+{"at": "08:00:52", "item": "q100", "as_of": "2026-11-10", "command": "show", "id": 1460214, "grep": "tredje kvartal|kalend|30 september|november", "context": 120}
+{"at": "08:00:54", "item": "q104", "as_of": "2026-10-26", "command": "show", "id": 1469035, "grep": "oktober", "context": 120}
+{"at": "08:00:57", "item": "q141", "as_of": "2026-10-28", "command": "show", "id": 1470069, "grep": "oktober", "context": 100}
+{"at": "08:00:59", "item": "q186", "as_of": "2026-10-21", "command": "find", "pattern": "Pricer.{0,80}orderingång|orderingång.{0,80}Pricer", "company": "", "where": "all", "limit": 12}
+{"at": "08:01:02", "item": "q141", "as_of": "2026-10-28", "command": "find", "pattern": "resultat per aktie", "company": "Tången", "where": "all", "limit": 12}
+{"at": "08:01:03", "item": "q043", "as_of": "2026-11-12", "command": "find", "pattern": "12 597|12 ?597", "company": "Rusta", "where": "all", "limit": 12}
+{"at": "08:01:05", "item": "q044", "as_of": "2026-11-12", "command": "find", "pattern": "löpande verksamheten", "company": "Alfa Laval", "where": "all", "limit": 12}
+{"at": "08:01:12", "item": "q089", "as_of": "2026-11-12", "command": "show", "id": 1473340, "grep": "avvecklad|omräkna|1 209|1 140", "context": 220}
+{"at": "08:01:14", "item": "q136", "as_of": "2026-11-12", "command": "show", "id": 1473428, "grep": "Totalt antal emitterade", "context": 120}
+{"at": "08:01:15", "item": "q007", "as_of": "2026-11-12", "command": "show", "id": 1471746, "grep": "lanserades 12", "context": 900}
+{"at": "08:01:17", "item": "q007", "as_of": "2026-11-12", "command": "find", "pattern": "12 nya|new product", "company": "Vimian", "where": "all", "limit": 12}
+{"at": "08:01:18", "item": "q060", "as_of": "2026-11-12", "command": "show", "id": 1471057, "grep": "Jämförelsetalen har justerats", "context": 250}
+{"at": "08:01:20", "item": "q183", "as_of": "2026-11-12", "command": "find", "pattern": "aktier i bolaget|egna aktier uppg|samtliga aktier", "company": "RVRC", "where": "all", "limit": 12}
+{"at": "08:01:48", "item": "q100", "as_of": "2026-11-10", "command": "show", "id": 1460214, "grep": "Delårsrapport januari – september 2026", "context": 20}
+{"at": "08:01:50", "item": "q003", "as_of": "2026-11-12", "command": "show", "id": 1463616, "grep": "uppgick till 52 000 enligt", "context": 40}
+{"at": "08:01:51", "item": "q136", "as_of": "2026-11-12", "command": "show", "id": 1473428, "grep": "utestående aktier 83 590 060 88 488 821", "context": 10}
+{"at": "08:01:53", "item": "q177", "as_of": "2026-10-20", "command": "show", "id": 1470058, "grep": "onsdagen den 21 oktober 2026", "context": 10}
+{"at": "08:01:54", "item": "q060", "as_of": "2026-11-12", "command": "show", "id": 1471057, "grep": "LTIFR|23,0", "context": 250}

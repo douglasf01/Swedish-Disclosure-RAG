@@ -1,5 +1,6 @@
-# Deploys to Cloud Run when main changes, but only if the tests pass and retrieval quality
-# on the labelled press-release questions stays above the threshold.
+# Deploys to Cloud Run when main changes, but only if the tests pass, retrieval quality on
+# the labelled press-release questions stays above the threshold, and so does the share of
+# sampled questions that the assistant answers rightly.
 #
 # Requires three repository variables (Settings > Secrets and variables > Actions > Variables),
 # taken from `terraform output`:
@@ -15,6 +16,7 @@ concurrency: deploy
 env:
   REGION: europe-north1
   MIN_HIT_RATE: "0.80"
+  MIN_RIGHT: "0.75"
 
 jobs:
   deploy:
@@ -40,6 +42,18 @@ jobs:
           mkdir -p data/index/press
           gcloud storage cp "gs://${{ vars.GCP_PROJECT }}-disclosures-data/index/press/*" data/index/press/
           uv run python -m evals.retrieval --corpus press --min-hit-rate "$MIN_HIT_RATE"
+
+      # Answers a fixed sample of the document questions with the model and has the judge
+      # model grade them. Stops the deploy on a low share right or a point-in-time leak.
+      # The insider questions are left out, since the deployer cannot read the warehouse.
+      - name: Answer evaluation gate
+        env:
+          GOOGLE_CLOUD_PROJECT: ${{ vars.GCP_PROJECT }}
+          SPECIALISTS: press,reports
+        run: |
+          mkdir -p data/index/reports
+          gcloud storage cp "gs://${{ vars.GCP_PROJECT }}-disclosures-data/index/reports/*" data/index/reports/
+          uv run python -m evals.answers --kinds press reports leak --sample 30 --min-right "$MIN_RIGHT"
 
       - name: Build and push
         run: |

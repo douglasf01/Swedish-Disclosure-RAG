@@ -62,6 +62,22 @@ class Sources:
         return list(self.by_key.values())
 
 
+class SourcePool:
+    """Several registers side by side, one per data source, for an agent that reads them all.
+
+    Each register numbers its own sources, so ids stay unique across the pool ([P1], [I1]).
+    """
+
+    def __init__(self, registers: list[Sources]) -> None:
+        self.registers = {r.kind: r for r in registers}
+
+    def __getitem__(self, kind: str) -> Sources:
+        return self.registers[kind]
+
+    def all(self) -> list[Source]:
+        return [s for r in self.registers.values() for s in r.all()]
+
+
 @dataclass
 class Usage:
     tokens_in: int = 0
@@ -167,6 +183,7 @@ class Specialist:
     prefix: str  # letter of its source ids, e.g. "P"
     summary: str  # one sentence for the supervisor: what this specialist can answer
     tools: list[dict]
+    max_steps = MAX_STEPS
 
     def __init__(self, model: BaseChatModel) -> None:
         self.model = model.bind_tools(self.tools)
@@ -174,27 +191,31 @@ class Specialist:
     def system_prompt(self, today: str) -> str:
         raise NotImplementedError
 
-    def call(self, name: str, args: dict, as_of: str | None, sources: Sources) -> dict:
+    def sources(self) -> Sources | SourcePool:
+        """An empty register for one question."""
+        return Sources(self.name, self.prefix)
+
+    def call(self, name: str, args: dict, as_of: str | None, sources) -> dict:
         """Run one tool call. Whatever it returns to the model must be registered in `sources`."""
         raise NotImplementedError
 
     def run(self, question: str, as_of: str | None = None) -> Finding:
         started = time.monotonic()
-        sources = Sources(self.name, self.prefix)
+        sources = self.sources()
         finding = Finding(self.name, question, text="", answerable=False)
         messages = [SystemMessage(self.system_prompt(today(as_of))), HumanMessage(question)]
 
         reply = self.model.invoke(messages)
-        for _ in range(MAX_STEPS):
+        for _ in range(self.max_steps):
             finding.usage.count(reply)
             if not reply.tool_calls:
                 break
             finding.rounds += 1
             messages.append(reply)
             for call in reply.tool_calls:
-                before = len(sources.by_key)
+                before = {s.id for s in sources.all()}
                 result = self.call(call["name"], call["args"], as_of, sources)
-                new = [s.id for s in sources.all()[before:]]
+                new = [s.id for s in sources.all() if s.id not in before]
                 content = json.dumps(result, ensure_ascii=False)
                 messages.append(ToolMessage(content, tool_call_id=call["id"]))
                 finding.tool_calls.append(
@@ -208,6 +229,6 @@ class Specialist:
         finding.text, finding.answerable, finding.sources = check_citations(
             str(reply.text), sources.all()
         )
-        finding.seen = len(sources.by_key)
+        finding.seen = len(sources.all())
         finding.latency_ms = int((time.monotonic() - started) * 1000)
         return finding
