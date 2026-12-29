@@ -134,7 +134,7 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
 uv sync
 uv run python -m disclosures.ingest --since 2026-08-01   # throttled, takes over an hour
 uv run python -m disclosures.index                        # the reports take a while
-uv run python -m pytest -q                                # 118 tests, no network or model needed
+uv run python -m pytest -q                                # 123 tests, no network or model needed
 
 # Search needs no credentials:
 uv run uvicorn disclosures.app:create_app --factory --port 8080
