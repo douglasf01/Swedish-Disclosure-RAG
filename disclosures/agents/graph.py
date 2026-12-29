@@ -66,6 +66,7 @@ class Task(TypedDict):
     question: str
     as_of: str | None
     tongue: str | None
+    round: int  # 1 for the plan's tasks, 2 for the follow-ups
 
 
 @dataclass
@@ -78,7 +79,9 @@ class Answer:
     tokens_out: int = 0
     latency_ms: int = 0
     team: list[str] = field(default_factory=list)  # every specialist the supervisor could ask
-    supervisor: Step = field(default_factory=lambda: Step(ran=False))
+    supervisor: Step = field(default_factory=lambda: Step(ran=False))  # plan and review together
+    plan: Step = field(default_factory=lambda: Step(ran=False))
+    review: Step = field(default_factory=lambda: Step(ran=False))
     judge: Step = field(default_factory=lambda: Step(ran=False))
     question: str = ""  # what was answered: a follow-up is rewritten to stand on its own
 
@@ -149,7 +152,12 @@ class MultiAgent:
         return [
             Send(
                 a.specialist,
-                Task(question=a.question, as_of=state["as_of"], tongue=state.get("tongue")),
+                Task(
+                    question=a.question,
+                    as_of=state["as_of"],
+                    tongue=state.get("tongue"),
+                    round=2 if state.get("reviewed") else 1,
+                ),
             )
             for a in state["assignments"]
         ]
@@ -159,6 +167,7 @@ class MultiAgent:
         def node(task: Task) -> dict:
             # The user's language, not the task's: the supervisor may write a task in English.
             finding = specialist.run(task["question"], task["as_of"], task["tongue"])
+            finding.round = task["round"]
             return {"findings": [finding], "usage": [finding.usage]}
 
         return node
@@ -182,7 +191,8 @@ class MultiAgent:
             {"question": question, "as_of": as_of, "tongue": spoken(asked, question)}
         )
         verdict: Verdict = state["verdict"]
-        steps = state["supervising"]
+        steps = state["supervising"]  # the plan, then the review, when the model was called
+        idle = Step(ran=False)
         return Answer(
             text=in_language(verdict.text, asked, question),
             answerable=verdict.answerable,
@@ -198,6 +208,8 @@ class MultiAgent:
                 sum(s.tokens_in for s in steps),
                 sum(s.tokens_out for s in steps),
             ),
+            plan=steps[0] if steps else idle,
+            review=steps[1] if len(steps) > 1 else idle,
             judge=state["judging"],
             question=question,
         )

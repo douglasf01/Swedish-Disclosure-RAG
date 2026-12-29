@@ -6,6 +6,8 @@ same thing.
 
 from __future__ import annotations
 
+from langchain_core.language_models import BaseChatModel
+
 from .agents import (
     Direct,
     InsiderSpecialist,
@@ -24,7 +26,7 @@ from .retrieve import Retriever
 from .telemetry import log
 
 DOCUMENT_SPECIALISTS = {"press": PressSpecialist, "reports": ReportsSpecialist}
-ARCHITECTURES = ("multi", "single")
+ARCHITECTURES = ("single", "multi")
 
 
 def load_retrievers(cfg: Settings) -> dict[str, Retriever]:
@@ -46,15 +48,14 @@ def load_retrievers(cfg: Settings) -> dict[str, Retriever]:
     return retrievers
 
 
-def build_assistant(cfg: Settings, retrievers: dict[str, Retriever]) -> MultiAgent | Direct:
-    """The assistant with the specialists named in the settings, in the chosen architecture.
+def build_specialists(
+    cfg: Settings, retrievers: dict[str, Retriever], model: BaseChatModel
+) -> list[Specialist]:
+    """The specialists named in the settings.
 
     A document specialist whose index is missing is left out, so the service still starts
     when a corpus has not been built yet.
     """
-    if cfg.architecture not in ARCHITECTURES:
-        raise ValueError(f"unknown ARCHITECTURE {cfg.architecture!r}. Choose from {ARCHITECTURES}")
-    model = chat_model(cfg)
     specialists: list[Specialist] = []
     for name in (n.strip() for n in cfg.specialists.split(",")):
         if name in DOCUMENT_SPECIALISTS:
@@ -66,6 +67,33 @@ def build_assistant(cfg: Settings, retrievers: dict[str, Retriever]) -> MultiAge
             raise ValueError(f"unknown specialist {name!r} in SPECIALISTS")
     if not specialists:
         raise RuntimeError("no specialist could be built. Check SPECIALISTS and the indexes")
-    if cfg.architecture == "single":
+    return specialists
+
+
+def _design(name: str, specialists: list[Specialist], model: BaseChatModel) -> MultiAgent | Direct:
+    if name == "single":
         return Direct(SingleAgent(specialists, model), [s.name for s in specialists], model)
     return MultiAgent(specialists, model)
+
+
+def build_assistant(cfg: Settings, retrievers: dict[str, Retriever]) -> MultiAgent | Direct:
+    """The assistant in the architecture the settings choose."""
+    if cfg.architecture not in ARCHITECTURES:
+        raise ValueError(f"unknown ARCHITECTURE {cfg.architecture!r}. Choose from {ARCHITECTURES}")
+    model = chat_model(cfg)
+    return _design(cfg.architecture, build_specialists(cfg, retrievers, model), model)
+
+
+def build_designs(
+    cfg: Settings, retrievers: dict[str, Retriever]
+) -> dict[str, MultiAgent | Direct]:
+    """Both architectures over the same specialists, tools and model, for the web service.
+
+    A specialist keeps nothing between questions, so the two designs can share them and
+    answer at the same time.
+    """
+    if cfg.architecture not in ARCHITECTURES:
+        raise ValueError(f"unknown ARCHITECTURE {cfg.architecture!r}. Choose from {ARCHITECTURES}")
+    model = chat_model(cfg)
+    specialists = build_specialists(cfg, retrievers, model)
+    return {name: _design(name, specialists, model) for name in ARCHITECTURES}

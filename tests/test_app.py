@@ -1,10 +1,15 @@
+import json
+
 from fastapi.testclient import TestClient
 
-from disclosures.agents import MultiAgent, PressSpecialist
-from disclosures.app import create_app
+from disclosures.agents import Direct, MultiAgent, PressSpecialist, SingleAgent
+from disclosures.app import FAILED, create_app
 from disclosures.config import Settings
 
-from .conftest import ScriptedModel, final, search
+from .conftest import ScriptedModel, final, search, tool_call
+
+ONE = [tool_call("press_search", query="förvärv Gamma"), final("Beta förvärvar Gamma [P1].")]
+TEAM = [search(query="förvärv Gamma"), final("Beta förvärvar Gamma för 400 MSEK [P1].")]
 
 
 def client(retriever, replies, **env):
@@ -110,3 +115,53 @@ def test_ask_limits_the_earlier_turns(retriever):
         assert c.post("/ask", json={"question": "Och?", "history": [turn] * 13}).status_code == 422
         long = [{"question": "x" * 501, "answer": ""}]
         assert c.post("/ask", json={"question": "Och?", "history": long}).status_code == 422
+
+
+def both(retriever, single, multi, **env):
+    """Both designs over the press index, each with its own scripted replies."""
+    model = ScriptedModel(*single)
+    designs = {
+        "single": Direct(SingleAgent([PressSpecialist(retriever, model)], model), ["press"], model),
+        "multi": MultiAgent([PressSpecialist(retriever, ScriptedModel(*multi))], ScriptedModel()),
+    }
+    return TestClient(create_app(designs, {"press": retriever}, Settings(**env)))
+
+
+def compared(response):
+    """The lines of a /compare reply, by design."""
+    return {line["design"]: line for line in map(json.loads, response.text.splitlines())}
+
+
+def test_compare_answers_with_both_designs_one_line_each(retriever):
+    with both(retriever, ONE, TEAM) as c:
+        r = c.post("/compare", json={"question": "Vad köper Beta?"})
+    got = compared(r)
+    assert r.status_code == 200 and set(got) == {"single", "multi"}
+    one, team = got["single"], got["multi"]
+    assert one["answer"] == "Beta förvärvar Gamma [P1]." and one["team"] == ["single"]
+    assert one["specialists"][0]["tool_calls"][0]["name"] == "press_search"
+    assert team["answer"] == "Beta förvärvar Gamma för 400 MSEK [P1]." and team["team"] == ["press"]
+    # One round of tool calls and the reply after it, in each design.
+    assert one["model_calls"] == 2 and team["model_calls"] == 2
+    assert not team["plan"]["ran"] and not team["review"]["ran"]
+    assert [s["round"] for s in team["specialists"]] == [1]
+
+
+def test_one_design_failing_leaves_the_other_its_answer(retriever):
+    with both(retriever, ONE, []) as c:  # the team's model has no reply left and raises
+        got = compared(c.post("/compare", json={"question": "Vad köper Beta?"}))
+    assert got["multi"] == {"design": "multi", "error": FAILED}
+    assert got["single"]["answerable"]
+
+
+def test_a_comparison_counts_as_one_question(retriever):
+    with both(retriever, ONE, TEAM, per_ip_per_min=10, daily_cap=1) as c:
+        codes = [c.post("/compare", json={"question": "Vad köper Beta?"}).status_code for _ in "12"]
+    assert codes == [200, 429]
+
+
+def test_ask_answers_with_the_design_the_settings_name(retriever):
+    with both(retriever, ONE, TEAM, architecture="multi") as c:
+        assert c.post("/ask", json={"question": "Vad köper Beta?"}).json()["design"] == "multi"
+    with both(retriever, ONE, TEAM) as c:  # the default
+        assert c.post("/ask", json={"question": "Vad köper Beta?"}).json()["design"] == "single"

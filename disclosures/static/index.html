@@ -5,135 +5,248 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swedish Disclosure RAG</title>
 <style>
-  :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#dedbd2; --accent:#0b5d4a; --card:#fff;
-    --soft:#f4f2ec; --pick:#eef5f2; --wire:#8a8378; }
+  :root { color-scheme: light; --bg:#fff; --ink:#111; --grey:#6b6b6b; --line:#e2e2e2; --edge:#c4c4c4; --soft:#f5f5f5;
+    --single:#257de0; --multi:#f47230; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#161614; --fg:#ecebe6; --muted:#9b9a94; --line:#33322e; --accent:#6fcfb5; --card:#1e1e1b;
-      --soft:#262622; --pick:#1d2f29; --wire:#77746c; }
+    :root { color-scheme: dark; --bg:#111; --ink:#eee; --grey:#9a9a9a; --line:#2b2b2b; --edge:#4a4a4a; --soft:#1b1b1b;
+      --single:#338ced; --multi:#e76624; }
   }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 1.5rem; margin: 0 0 4px; }
-  h2 { font-size: 1.15rem; margin: 36px 0 4px; }
-  p.lead { color: var(--muted); margin: 0 0 12px; }
-  p.coverage { color: var(--muted); font-size: .85rem; margin: 0 0 24px; }
-  form { display:grid; gap:12px; }
-  textarea, input { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line);
-    border-radius:8px; padding:10px 12px; width:100%; }
-  .row { display:flex; gap:12px; align-items:end; flex-wrap:wrap; }
-  label { font-size:.85rem; color:var(--muted); display:grid; gap:4px; }
-  button { font:inherit; font-weight:600; background:var(--accent); color:var(--bg); border:0;
-    border-radius:8px; padding:10px 20px; cursor:pointer; }
-  button:disabled { opacity:.5; cursor:wait; }
-  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  #answer { white-space:pre-wrap; margin:28px 0 8px; }
-  #meta { color:var(--muted); font-size:.85rem; }
-  ol { padding-left: 0; list-style:none; display:grid; gap:10px; }
-  li { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
-  li b { color:var(--accent); }
-  li small { color:var(--muted); display:block; }
-  li p { margin:6px 0 0; font-size:.9rem; color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; }
-  li .head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
-  a { color:var(--accent); }
+  [data-design="single"] { --c: var(--single); }
+  [data-design="multi"] { --c: var(--multi); }
 
-  /* How an answer was made: a diagram of the steps, and a panel for the one selected. */
-  p.hint { color: var(--muted); font-size: .85rem; margin: 0 0 16px; }
-  .scroll { overflow-x: auto; }
-  .flow { position: relative; display: grid; gap: 48px; min-width: 340px; }
-  .flow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .flow svg path { fill: none; stroke: var(--wire); stroke-width: 2; stroke-linecap: round; }
-  .flow svg path.tip { fill: var(--wire); stroke: none; }
-  .tier { position: relative; display: flex; justify-content: center; }
-  .tier.lanes { display: grid; gap: 24px; }
-  .node { position: relative; width: 296px; max-width: 100%; padding: 8px 12px; font: inherit; font-size: 14px;
-    line-height: 20px; color: inherit; text-align: center; background: var(--card); border: 1px solid var(--line);
-    border-radius: 10px; }
-  .lanes .node { width: auto; min-height: 96px; display: flex; align-items: center; justify-content: center; }
-  .node.end { background: var(--soft); }
-  .node.off { background: transparent; border-style: dashed; color: var(--muted); }
-  button.node[aria-pressed="true"] { border: 2px solid var(--accent); padding: 7px 11px; background: var(--pick); }
-  button.node.off[aria-pressed="true"] { border-style: dashed; }
-  .step { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
-  .step-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-  .step h3 { margin: 0; font-size: 1.1rem; }
-  .step-head span, .line small { color: var(--muted); font-size: .85rem; }
-  .block { margin-top: 16px; display: grid; gap: 6px; }
-  .block .label { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .line { display: grid; gap: 2px; }
-  .line p { margin: 0; font-size: .95rem; white-space: pre-wrap; }
-  .line pre { margin: 0; padding: 8px 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 6px;
-    white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  @media (max-width: 560px) {
-    .tier.lanes { gap: 10px; }
-    .lanes .node { padding: 8px 6px; font-size: 13px; line-height: 18px; }
-    .lanes button.node[aria-pressed="true"] { padding: 7px 5px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 96px; }
+  a { color: inherit; text-underline-offset: 3px; }
+  button, textarea, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .site { margin: 0 0 56px; font-size: 14px; color: var(--grey); }
+  h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
+  .lead { margin: 0; max-width: 58ch; }
+  .note { margin: 8px 0 0; max-width: 58ch; font-size: 14px; color: var(--grey); }
+  h2 { margin: 72px 0 24px; font-size: 20px; font-weight: 600; }
+
+  form { display: grid; gap: 12px; margin-top: 36px; }
+  textarea, input[type="date"] { background: var(--bg); border: 1px solid var(--edge); border-radius: 6px; padding: 11px 13px; }
+  textarea { width: 100%; min-height: 76px; resize: vertical; }
+  textarea:focus, input:focus { border-color: var(--ink); outline: 0; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .row label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--grey); }
+  .go { margin-left: auto; background: var(--ink); color: var(--bg); border: 0; border-radius: 6px; padding: 11px 26px; font-weight: 600; cursor: pointer; }
+  .go:disabled { opacity: .5; cursor: wait; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+  .examples button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; color: var(--grey); text-align: left;
+    cursor: pointer; }
+  .examples button:hover { border-color: var(--ink); color: var(--ink); }
+  #notice { margin: 0; }
+  #notice:empty { display: none; }
+
+  /* Two columns, one per design. The parts of a column share rows with the other, so they line up. */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: start; }
+  .two.rows { grid-template-rows: auto auto 1fr auto; margin-top: 56px; }
+  .two.rows .col { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+  .col { min-width: 0; }
+  .name { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding-top: 12px; border-top: 2px solid var(--c);
+    font-size: 16px; font-weight: 600; }
+  .name span { font-weight: 400; color: var(--grey); font-variant-numeric: tabular-nums; }
+  .what { margin: 2px 0 0; font-size: 14px; color: var(--grey); }
+  .answer { margin: 20px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .answer:empty { margin: 0; }
+  .cite { background: none; border: 0; padding: 0; font-size: 13px; color: var(--grey); cursor: pointer; }
+  .cite:hover { color: var(--ink); text-decoration: underline; }
+  .stats { margin: 28px 0 0; font-size: 14px; }
+  .stats div { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); }
+  .stats dt { color: var(--grey); }
+  .stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+  /* How an answer was made: boxes from top to bottom, with a word on each line for what is passed on. */
+  .hint { margin: -16px 0 24px; font-size: 14px; color: var(--grey); }
+  .flow { display: grid; justify-items: center; margin-top: 20px; }
+  .node { display: flex; flex-direction: column; justify-content: flex-start; width: min(100%, 320px); padding: 9px 12px; text-align: left;
+    background: var(--bg); border: 1px solid var(--edge); border-radius: 6px; font-size: 14px; line-height: 1.4; color: var(--ink); }
+  button.node { cursor: pointer; }
+  button.node:hover { border-color: var(--ink); }
+  .node .top { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+  .node .top span { font-weight: 400; color: var(--grey); white-space: nowrap; }
+  .node .sub { color: var(--grey); }
+  .node.model { border-left: 3px solid var(--c); }
+  .node.end { border-color: transparent; background: var(--soft); align-items: center; }
+  .node.off { border-style: dashed; }
+  .node.off .top { font-weight: 400; color: var(--grey); }
+  .node[aria-pressed="true"] { border-color: var(--ink); background: var(--soft); }
+  .node.model[aria-pressed="true"] { border-left-color: var(--c); }
+  .node.wide { width: 100%; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .tile { padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; overflow-wrap: anywhere; }
+  .tile.off { border-style: dashed; color: var(--grey); }
+  .tools { display: grid; gap: 1px; margin-top: 6px; font-size: 13px; }
+  .tool { display: flex; justify-content: space-between; gap: 6px; }
+  .tool.idle { color: var(--grey); }
+  .tool span { font-variant-numeric: tabular-nums; }
+  .tile .tools { margin-top: 2px; }
+  .pipe { position: relative; width: 100%; height: 30px; }
+  .pipe::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--edge); }
+  .pipe.tip::before { bottom: 5px; }
+  .pipe.tip::after, .lane.on::before { content: ""; position: absolute; left: 50%; bottom: 0; margin-left: -3.5px; border: 4px solid transparent;
+    border-bottom: 0; border-top: 6px solid var(--edge); }
+  .pipe span { position: absolute; left: calc(50% + 10px); top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--grey); }
+  .fork { position: relative; width: 100%; padding: 12px 0; --gap: 8px; --w: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); }
+  .fork::before, .fork::after { content: ""; position: absolute; border-top: 1px solid var(--edge);
+    left: calc(var(--w) * (var(--from) + .5) + var(--from) * var(--gap));
+    right: calc(100% - var(--w) * (var(--to) + .5) - var(--to) * var(--gap)); }
+  .fork::before { top: 0; }
+  .fork::after { bottom: 0; }
+  .lanes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); }
+  .lane { position: relative; display: grid; }
+  .lane .node { width: 100%; padding: 8px 9px; overflow-wrap: anywhere; }
+  .lane.on::before { top: -7px; bottom: auto; }
+  .lane.on::after { content: ""; position: absolute; left: 50%; bottom: -12px; height: 12px; border-left: 1px solid var(--edge); }
+  .lane.on > i { position: absolute; left: 50%; top: -12px; height: 6px; border-left: 1px solid var(--edge); }
+
+  /* The selected step. */
+  .step { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+  .step h3 { display: flex; justify-content: space-between; gap: 16px; margin: 0; font-size: 15px; font-weight: 600; }
+  .step h3 span { font-weight: 400; color: var(--grey); }
+  .step h4 { margin: 16px 0 4px; font-size: 14px; font-weight: 400; color: var(--grey); }
+  .step p { margin: 0 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .step pre { margin: 0 0 2px; padding: 8px 10px; background: var(--soft); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+    font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .step small { display: block; margin: 0 0 8px; color: var(--grey); }
+
+  ol.cites { margin: 20px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  ol.cites li { padding: 10px 0; border-top: 1px solid var(--line); }
+  ol.cites li:first-child { border-top: 0; padding-top: 0; }
+  ol.cites li.hit { background: var(--soft); box-shadow: 0 0 0 8px var(--soft); }
+  ol.cites small { display: block; color: var(--grey); font-size: 13px; }
+  ol.cites summary { margin-top: 2px; cursor: pointer; font-size: 13px; color: var(--grey); }
+  ol.cites details p { margin: 6px 0 0; font-size: 13px; color: var(--grey); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  @media (max-width: 760px) {
+    main { padding: 24px 16px 64px; }
+    .site { margin-bottom: 32px; }
+    h1 { font-size: 28px; }
+    .two { grid-template-columns: minmax(0, 1fr); gap: 48px 0; }
+    .two.rows { grid-template-rows: none; }
+    .two.rows .col { display: block; }
+    .go { margin-left: 0; flex: 1; }
   }
-  button.via { font-size: .8rem; color: var(--accent); background: var(--pick); border: 1px solid var(--line);
-    border-radius: 999px; padding: 4px 14px; min-height: 36px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Swedish Disclosure RAG</h1>
-  <p class="lead">Ask about companies listed on Nasdaq Stockholm. Three specialists answer from
-    their own source: press releases, financial reports and the insider-trade register. A judge
-    combines what they find. The sources are in Swedish, and you can ask in Swedish or English.
-    Every answer links to what it is based on.</p>
-  <p class="coverage">Data from 1 August 2026, updated twice every weekday (09:30 and 19:30
-    Stockholm time).<span id="newest"></span></p>
+  <p class="site">Swedish Disclosure RAG</p>
+  <h1>One question, two designs</h1>
+  <p class="lead">Ask about a company on Nasdaq Stockholm. Two assistants answer the same
+    question: one agent with every tool, and a team of specialists led by a supervisor.</p>
+  <p class="note">In tests on 118 questions the single agent got 104 right and the team got
+    101. The single agent was about twice as fast.<span id="newest"></span></p>
+
   <form id="f">
-    <textarea id="q" rows="3" required minlength="3" maxlength="500" aria-label="Question"
-      placeholder="Vad var nettoomsättningen i MEKO under tredje kvartalet, och har ledningen köpt aktier sedan rapporten?"></textarea>
+    <textarea id="q" rows="2" required minlength="3" maxlength="500" aria-label="Question"
+      placeholder="Ask in Swedish or English"></textarea>
     <div class="row">
-      <label>Answer as of date (optional)<input type="date" id="asof"></label>
-      <button id="go">Ask</button>
+      <label>As of <input type="date" id="asof"></label>
+      <button class="go" id="go">Ask</button>
     </div>
+    <div class="examples" id="examples"></div>
+    <p id="notice" role="status"></p>
   </form>
-  <div id="answer"></div>
-  <div id="meta"></div>
-  <section id="flow" hidden>
-    <h2>How this answer was made</h2>
-    <p class="hint">Each box is one model call. Select one to see what it was asked, the tools it
-      called and what it passed on. The supervisor gives each chosen specialist its own question,
-      and they run in parallel. Dashed boxes were not needed for this question.</p>
-    <div class="scroll"><div class="flow" id="diagram"></div></div>
-    <section class="step" id="step" aria-live="polite"></section>
-  </section>
-  <h2 id="sources" hidden>Sources</h2>
-  <ol id="cites"></ol>
+
+  <div class="two rows">
+    <section class="col" data-design="single">
+      <h2 class="name">Single agent <span id="status-single" role="status"></span></h2>
+      <p class="what">One model with all seven tools.</p>
+      <p class="answer" id="answer-single"></p>
+      <dl class="stats" id="stats-single" hidden></dl>
+    </section>
+    <section class="col" data-design="multi">
+      <h2 class="name">Multi-agent <span id="status-multi" role="status"></span></h2>
+      <p class="what">Three specialists with their own tools, a supervisor and a judge.</p>
+      <p class="answer" id="answer-multi"></p>
+      <dl class="stats" id="stats-multi" hidden></dl>
+    </section>
+  </div>
+
+  <h2 id="flow-title">How each design works</h2>
+  <p class="hint" id="hint"></p>
+  <div class="two">
+    <section class="col" data-design="single">
+      <h3 class="name">Single agent</h3>
+      <div class="flow" id="flow-single"></div>
+      <div class="step" id="step-single" aria-live="polite" hidden></div>
+    </section>
+    <section class="col" data-design="multi">
+      <h3 class="name">Multi-agent</h3>
+      <div class="flow" id="flow-multi"></div>
+      <div class="step" id="step-multi" aria-live="polite" hidden></div>
+    </section>
+  </div>
+
+  <div id="sources" hidden>
+    <h2>Sources</h2>
+    <div class="two">
+      <section class="col" data-design="single">
+        <h3 class="name">Single agent</h3>
+        <ol class="cites" id="cites-single"></ol>
+      </section>
+      <section class="col" data-design="multi">
+        <h3 class="name">Multi-agent</h3>
+        <ol class="cites" id="cites-multi"></ol>
+      </section>
+    </div>
+  </div>
 </main>
 <script>
 const $ = id => document.getElementById(id)
+const ORDER = ["single", "multi"]
+const TEAM = ["press", "reports", "insider"]  // drawn before any question has been asked
 const KINDS = {press: "press release", reports: "report", insider: "insider register"}
-const TOOLS = {
-  search: ["search", "searches"],
-  latest: ["newest-first listing", "newest-first listings"],
-  list_companies: ["name lookup", "name lookups"],
-  query_trades: ["SQL query", "SQL queries"],
-}
-const SVG = "http://www.w3.org/2000/svg"
+const DOCUMENT_TOOLS = ["search", "latest", "list_companies"]
+const TOOLSETS = {press: DOCUMENT_TOOLS, reports: DOCUMENT_TOOLS, insider: ["query_trades"]}
+const LABELS = {search: "Search", latest: "Newest first", list_companies: "Company names", query_trades: "SQL query"}
+const REFUSALS = ["I could not find support for an answer in the sources.", "Jag hittade inget stöd för ett svar i källorna."]
+const EXAMPLES = [
+  "Vad var Epirocs orderingång i tredje kvartalet 2026?",
+  "Vilken soliditet redovisade MEKO efter tredje kvartalet 2026, och har vd köpt aktier i bolaget under hösten?",
+  "Which insiders bought shares in Volvo in October 2026?",
+]
 
-let shown = null  // the last answer, with the question it answers
-let picked = "supervisor"  // the step whose panel is open
+// Per design: null before a question, {pending} while it works, {error} or the answer after.
+const state = {single: null, multi: null}
+const picked = {single: "agent", multi: "plan"}
+let started = 0
+let clock = 0
 
 function el(tag, props = {}, ...kids) {
   const node = Object.assign(document.createElement(tag), props)
-  node.append(...kids)
+  node.append(...kids.filter(k => k !== null && k !== ""))
   return node
 }
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 const secs = ms => `${(ms / 1000).toFixed(1)} s`
-const tokens = step => (step.tokens.in + step.tokens.out).toLocaleString("en-US")
-const status = s => s.stopped_early ? "stopped early" : s.answerable ? "answered" : "no finding"
-const cites = ids => ids.length ? `cites ${ids.join(", ")}` : "cites nothing"
+const count = n => n.toLocaleString("en-US")
+const tokens = step => step.tokens.in + step.tokens.out
 const capital = text => text.charAt(0).toUpperCase() + text.slice(1)
+const done = d => d && !d.pending && !d.error
+const ids = list => list.length ? list.join(", ") : "nothing"
+const status = s => s.stopped_early ? "Stopped early" : s.answerable ? "Answered" : "Found nothing"
 
-function toolSummary(calls) {
+// The single agent's tools carry their source in the name: press_search, insider_query_trades.
+function split(call) {
+  const cut = call.name.indexOf("_")
+  return TEAM.includes(call.name.slice(0, cut)) ? [call.name.slice(0, cut), call.name.slice(cut + 1)] : ["", call.name]
+}
+
+// The tools of one source, drawn inside the box that can use them. With `calls`, a tool
+// that was used shows how many times, and the others are greyed.
+function toolset(name, calls) {
   const counts = new Map()
-  for (const c of calls) counts.set(c.name, (counts.get(c.name) || 0) + 1)
-  if (!counts.size) return "no tool calls"
-  return Array.from(counts, ([name, n]) => plural(n, ...(TOOLS[name] || [name, name]))).join(" · ")
+  for (const c of calls || []) counts.set(split(c)[1], (counts.get(split(c)[1]) || 0) + 1)
+  return el("span", {className: "tools"}, ...(TOOLSETS[name] || []).map(tool =>
+    el("span", {className: `tool${calls && !counts.has(tool) ? " idle" : ""}`}, LABELS[tool],
+      counts.has(tool) ? el("span", {textContent: counts.get(tool)}) : "")))
 }
 
 function callText(c) {
@@ -142,231 +255,354 @@ function callText(c) {
   return `${c.name}(${args})`
 }
 
-// A box in the diagram: a bold name and the rest of its first line, then more lines.
-// With a key it is a button that opens that step's panel.
-function box(name, first, lines, {key = "", off = false, end = false} = {}) {
-  const label = el("span", {}, el("b", {textContent: name}), first ? ` · ${first}` : "")
-  for (const line of lines) label.append(el("br"), line)
-  const classes = ["node", off ? "off" : "", end ? "end" : ""].filter(Boolean).join(" ")
-  const node = el(key ? "button" : "div", {className: classes}, label)
+// A box in a diagram. `kind` is "model", "code", "end" or "off". With a key it opens that step.
+function box(design, {kind, name, time = "", lines = [], key = "", inside = null, wide = false}) {
+  const top = el("span", {className: "top"}, name, time ? el("span", {textContent: time}) : "")
+  const node = el(key ? "button" : "div", {className: `node ${kind}${wide ? " wide" : ""}`}, top,
+    ...lines.map(text => el("span", {className: "sub", textContent: text})), inside)
   if (key) {
     node.type = "button"
     node.dataset.key = key
-    node.setAttribute("aria-pressed", String(key === picked))
-    node.addEventListener("click", () => pick(key))
+    node.setAttribute("aria-pressed", String(key === picked[design]))
+    node.addEventListener("click", () => pick(design, key))
   }
   return node
 }
 
-function drawFlow() {
-  const d = shown
-  const byName = new Map(d.specialists.map(s => [s.name, s]))
+const pipe = (text, tip = true) => el("div", {className: `pipe${tip ? " tip" : ""}`}, el("span", {textContent: text}))
+
+// A row of boxes between two bars. `on` says which of them take part.
+function fork(nodes, on) {
+  const middle = (nodes.length - 1) / 2
+  const taking = on.map((yes, i) => yes ? i : middle)
+  const row = el("div", {className: "fork"}, el("div", {className: "lanes"},
+    ...nodes.map((node, i) => el("div", {className: `lane${on[i] ? " on" : ""}`}, on[i] ? el("i") : "", node))))
+  row.style.setProperty("--n", nodes.length)
+  row.style.setProperty("--from", Math.min(middle, ...taking))
+  row.style.setProperty("--to", Math.max(middle, ...taking))
+  return row
+}
+
+const checked = d => d.answerable ? "Passed" : REFUSALS.includes(d.answer) ? "Failed" : "No answer found"
+
+function singleFlow(d) {
+  const design = "single"
+  const live = done(d)
+  const agent = live ? d.specialists[0] : null
+  const used = new Map()
+  for (const c of live ? agent.tool_calls : []) used.set(split(c)[0], [...(used.get(split(c)[0]) || []), c])
+  const tiles = el("span", {className: "tiles"}, ...TEAM.map(name => {
+    const mine = used.get(name) || []
+    return el("span", {className: `tile${live && !mine.length ? " off" : ""}`}, name, toolset(name, live ? mine : null))
+  }))
+  return [
+    box(design, {kind: "end", name: "Question"}),
+    pipe("whole question"),
+    live
+      ? box(design, {kind: "model", name: "Agent", time: secs(agent.latency_ms), key: "agent", wide: true, inside: tiles,
+          lines: [`${plural(agent.rounds + 1, "model call", "model calls")}, ${plural(agent.tool_calls.length, "tool call", "tool calls")}`]})
+      : box(design, {kind: "model", name: "Agent", wide: true, inside: tiles, lines: ["Sees the question and every tool"]}),
+    pipe("answer"),
+    box(design, {kind: "code", name: "Citation check", key: live ? "check" : "", lines: [live ? checked(d) : "The answer must cite a source"]}),
+    pipe(live && !d.answerable ? "refusal" : "answer"),
+    box(design, {kind: "end", name: "You"}),
+  ]
+}
+
+function multiFlow(d) {
+  const design = "multi"
+  if (!done(d)) {
+    return [
+      box(design, {kind: "end", name: "Question"}),
+      pipe("whole question"),
+      box(design, {kind: "model", name: "Supervisor", lines: ["Writes a task for each specialist"]}),
+      pipe("one task each", false),
+      fork(TEAM.map(name => box(design, {kind: "model", name, lines: ["Sees only its task"], inside: toolset(name, null)})), TEAM.map(() => true)),
+      pipe("findings"),
+      box(design, {kind: "model", name: "Supervisor", lines: ["Can send follow-up tasks"]}),
+      pipe("findings"),
+      box(design, {kind: "model", name: "Judge", lines: ["Writes the answer"]}),
+      pipe("answer"),
+      box(design, {kind: "code", name: "Citation check", lines: ["The answer must cite a source"]}),
+      pipe("answer"),
+      box(design, {kind: "end", name: "You"}),
+    ]
+  }
+  const round = n => d.specialists.filter(s => s.round === n)
+  const lanes = n => {
+    const mine = new Map(round(n).map(s => [s.name, s]))
+    return fork(d.team.map(name => {
+      const s = mine.get(name)
+      if (!s) return box(design, {kind: "off", name, lines: ["Not asked"], inside: toolset(name, [])})
+      return box(design, {kind: "model", name, time: secs(s.latency_ms), key: `${name}#${n}`, lines: [status(s)], inside: toolset(name, s.tool_calls)})
+    }), d.team.map(name => mine.has(name)))
+  }
+  const first = round(1)
+  const second = round(2)
   const answered = d.specialists.filter(s => s.answerable)
-  const tier = node => el("div", {className: "tier"}, node)
-
-  const lanes = el("div", {className: "tier lanes"})
-  lanes.style.gridTemplateColumns = `repeat(${d.team.length}, minmax(0, 1fr))`
-  for (const name of d.team) {
-    const s = byName.get(name)
-    if (!s) lanes.append(box(name, "", ["not asked"], {off: true}))
-    else lanes.append(box(name, status(s), [toolSummary(s.tool_calls), `${cites(s.cited)} · ${secs(s.latency_ms)}`], {key: name}))
-  }
-  const routed = d.supervisor.ran
-    ? `chose ${d.specialists.length} of ${d.team.length} specialists · ${secs(d.supervisor.latency_ms)}`
-    : "not needed: one specialist"
-  const judged = d.judge.ran
-    ? `answer from ${plural(answered.length, "finding", "findings")} · ${secs(d.judge.latency_ms)}`
-    : d.specialists.length === 1 ? "not needed: one specialist" : "not needed: nothing to combine"
-  const ids = d.citations.map(c => c.id).join(", ")
-
-  $("diagram").replaceChildren(
-    document.createElementNS(SVG, "svg"),
-    tier(box("Question", `as of ${d.as_of}`, [], {end: true})),
-    tier(box("Supervisor", "", [routed], {key: "supervisor", off: !d.supervisor.ran})),
-    lanes,
-    tier(box("Judge", "", [judged], {key: "judge", off: !d.judge.ran})),
-    tier(box("Answer", ids ? `cites ${ids}` : "a refusal", [`${secs(d.latency_ms)} in all`], {end: true})),
+  const tiers = [
+    box(design, {kind: "end", name: "Question"}),
+    pipe("whole question"),
+    d.plan.ran
+      ? box(design, {kind: "model", name: "Supervisor", time: secs(d.plan.latency_ms), key: "plan", lines: [`Wrote ${plural(first.length, "task", "tasks")}`]})
+      : box(design, {kind: "off", name: "Supervisor", key: "plan", lines: ["Not needed"]}),
+    pipe(first.length === 1 ? "one task" : "one task each", false),
+    lanes(1),
+    pipe("findings"),
+    d.review.ran
+      ? box(design, {kind: "model", name: "Supervisor", time: secs(d.review.latency_ms), key: "review",
+          lines: [second.length ? `Wrote ${plural(second.length, "follow-up task", "follow-up tasks")}` : "No follow-up"]})
+      : box(design, {kind: "off", name: "Supervisor", key: "review", lines: ["Not needed"]}),
+  ]
+  if (second.length) tiers.push(pipe(second.length === 1 ? "follow-up task" : "follow-up tasks", false), lanes(2))
+  tiers.push(
+    pipe("findings"),
+    d.judge.ran
+      ? box(design, {kind: "model", name: "Judge", time: secs(d.judge.latency_ms), key: "judge", lines: [`Combined ${plural(answered.length, "finding", "findings")}`]})
+      : box(design, {kind: "off", name: "Judge", key: "judge", lines: ["Not needed"]}),
+    pipe("answer"),
+    box(design, {kind: "code", name: "Citation check", key: "check", lines: [checked(d)]}),
+    pipe(d.answerable ? "answer" : "refusal"),
+    box(design, {kind: "end", name: "You"}),
   )
-  wire()
+  return tiers
 }
 
-// Draws the lines between the boxes from where they ended up, so they follow any width.
-function wire() {
-  const diagram = $("diagram")
-  const svg = diagram.querySelector("svg")
-  if (!svg || !shown || $("flow").hidden) return
-  const frame = diagram.getBoundingClientRect()
-  const place = node => {
-    const r = node.getBoundingClientRect()
-    return {x: r.left - frame.left + r.width / 2, top: r.top - frame.top, bottom: r.bottom - frame.top}
-  }
-  const tiers = Array.from(diagram.querySelectorAll(".tier"))
-  const [question, supervisor, , judge, answer] = tiers.map(t => place(t.firstElementChild))
-  const row = place(tiers[2])
-  const asked = Array.from(tiers[2].children).filter(n => n.tagName === "BUTTON").map(place)
-  const xs = asked.map(p => p.x)
-
-  const lines = []
-  const heads = []
-  const line = (x1, y1, x2, y2) => lines.push(`M ${x1} ${y1} L ${x2} ${y2}`)
-  const arrow = (x, from, to) => {
-    line(x, from, x, to - 8)
-    heads.push(`M ${x - 5} ${to - 10} L ${x + 5} ${to - 10} L ${x} ${to - 1} Z`)
-  }
-  arrow(question.x, question.bottom, supervisor.top)
-  const out = (supervisor.bottom + row.top) / 2
-  line(supervisor.x, supervisor.bottom, supervisor.x, out)
-  line(Math.min(supervisor.x, ...xs), out, Math.max(supervisor.x, ...xs), out)
-  for (const p of asked) arrow(p.x, out, p.top)
-  const back = (row.bottom + judge.top) / 2
-  for (const p of asked) line(p.x, p.bottom, p.x, back)
-  line(Math.min(judge.x, ...xs), back, Math.max(judge.x, ...xs), back)
-  arrow(judge.x, back, judge.top)
-  arrow(judge.x, judge.bottom, answer.top)
-
-  svg.setAttribute("aria-hidden", "true")
-  svg.innerHTML = lines.map(p => `<path d="${p}"/>`).join("") + heads.map(p => `<path class="tip" d="${p}"/>`).join("")
+function drawFlow(design) {
+  const d = state[design]
+  $(`flow-${design}`).replaceChildren(...(design === "single" ? singleFlow(d) : multiFlow(d)))
+  $(`step-${design}`).hidden = !done(d)
+  if (done(d)) drawStep(design)
 }
 
-function supervisorStep(d) {
-  const asked = new Map(d.specialists.map(s => [s.name, s.question]))
-  const plan = d.team.map(name => ({text: `${name}: ${asked.has(name) ? asked.get(name) : "not asked"}`}))
-  const blocks = [
-    {label: "Question it got", lines: [{text: d.question}]},
-    {label: "Plan it made", lines: plan},
-  ]
-  if (!d.supervisor.ran) {
-    blocks.push({label: "Why no model call", lines: [{text: "Only one specialist is set up, so it got the question as it was."}]})
-  }
-  const meta = d.supervisor.ran ? `${secs(d.supervisor.latency_ms)} · ${tokens(d.supervisor)} tokens` : "no model call"
-  return {title: "Supervisor", meta, blocks}
+const toolLines = list => list.length ? list.map(c => ({code: callText(c), note: c.result})) : [{text: "None"}]
+const spent = step => `${secs(step.latency_ms)}, ${count(tokens(step))} tokens`
+
+function agentStep(d) {
+  const s = d.specialists[0]
+  const blocks = [["Got", [{text: d.question}]], ["Tool calls", toolLines(s.tool_calls)], ["Wrote", [{rich: s.answerable ? s.text : d.answer}]]]
+  if (s.stopped_early) blocks.push(["Stopped early", [{text: "It ran out of rounds before it finished."}]])
+  return {title: "Agent", meta: spent(s), blocks}
 }
 
-function specialistStep(d, s) {
-  const calls = s.tool_calls.map(c => ({code: true, text: callText(c), note: c.result}))
-  const blocks = [
-    {label: "Its question", lines: [{text: s.question}]},
-    {label: "Tool calls", lines: calls.length ? calls : [{text: "None."}]},
-  ]
-  if (s.answerable) {
-    blocks.push({label: d.judge.ran ? "Handed to the judge" : "Its answer, passed on as it was", lines: [{text: s.text}]})
-  } else {
-    blocks.push({label: "No finding", lines: [{text: "It found nothing it could cite, so it passed on no finding."}]})
-  }
-  if (s.stopped_early) {
-    blocks.push({label: "Stopped early", lines: [{text: "It used all five rounds of tool calls without finishing."}]})
-  }
-  blocks.push({label: "Point in time", lines: [{text: `The server limited every tool call to data published up to ${d.as_of}.`}]})
-  const meta = [
-    secs(s.latency_ms),
-    plural(s.rounds, "round of tool calls", "rounds of tool calls"),
-    `${tokens(s)} tokens`,
-    plural(s.seen, "source seen", "sources seen"),
-  ].join(" · ")
-  return {title: `${capital(s.name)} specialist`, meta, blocks}
-}
-
-function judgeStep(d) {
-  const ids = d.citations.map(c => c.id).join(", ")
-  const check = d.answerable
-    ? `Every source id in the answer (${ids}) was shown to a specialist, so the answer stands.`
-    : "The answer cites no source a specialist was shown, so the user gets a refusal."
-  if (!d.judge.ran) {
-    const why = d.specialists.length === 1
-      ? "Only one specialist was asked, so what it found is passed on as it was."
-      : "No specialist found an answer, so there was nothing to combine."
-    return {title: "Judge", meta: "no model call", blocks: [
-      {label: "Why no model call", lines: [{text: why}]},
-      {label: "Citation check, in code", lines: [{text: check}]},
-      {label: "What the user got", lines: [{text: d.answer}]},
-    ]}
-  }
-  const got = d.specialists.map(s => ({text: s.answerable ? `${s.name}: a finding citing ${s.cited.join(", ")}` : `${s.name}: no finding`}))
-  return {title: "Judge", meta: `${secs(d.judge.latency_ms)} · ${tokens(d.judge)} tokens`, blocks: [
-    {label: "What it got", lines: [{text: "The question, and each specialist's finding with the sources it cites:"}, ...got]},
-    {label: "Citation check, in code", lines: [{text: check}]},
-    {label: "What it wrote", lines: [{text: d.answer}]},
+function planStep(d) {
+  const asked = new Map(d.specialists.filter(s => s.round === 1).map(s => [s.name, s.question]))
+  if (!d.plan.ran) return {title: "Supervisor", meta: "", blocks: [["Not needed", [{text: "There is only one specialist, so it got the question as it was."}]]]}
+  return {title: "Supervisor", meta: spent(d.plan), blocks: [
+    ["Got", [{text: d.question}]],
+    ["Tasks", d.team.filter(name => asked.has(name)).map(name => ({text: `${capital(name)}: ${asked.get(name)}`}))],
   ]}
 }
 
-function drawStep() {
-  const d = shown
-  const specialist = d.specialists.find(s => s.name === picked)
-  const step = specialist ? specialistStep(d, specialist) : picked === "judge" ? judgeStep(d) : supervisorStep(d)
-  const line = l => {
-    const wrap = el("div", {className: "line"})
-    wrap.append(l.code ? el("pre", {}, el("code", {textContent: l.text})) : el("p", {textContent: l.text}))
-    if (l.note) wrap.append(el("small", {textContent: l.note}))
-    return wrap
+function reviewStep(d) {
+  if (!d.review.ran) return {title: "Supervisor", meta: "", blocks: [["Not needed", [{text: "There is only one specialist, so there is nothing to follow up."}]]]}
+  const brief = s => ({text: `${capital(s.name)}: ${s.answerable ? `answered, citing ${ids(s.cited)}` : "found nothing"}`})
+  const second = d.specialists.filter(s => s.round === 2)
+  return {title: "Supervisor", meta: spent(d.review), blocks: [
+    ["Got", d.specialists.filter(s => s.round === 1).map(brief)],
+    ["Follow-up tasks", second.length ? second.map(s => ({text: `${capital(s.name)}: ${s.question}`})) : [{text: "None"}]],
+  ]}
+}
+
+function specialistStep(s) {
+  const blocks = [
+    ["Task", [{text: s.question}, {note: "This is all it sees. It does not get your question."}]],
+    ["Tool calls", toolLines(s.tool_calls)],
+    ["Finding", [s.answerable ? {rich: s.text} : {text: "Nothing it could cite."}]],
+  ]
+  if (s.stopped_early) blocks.push(["Stopped early", [{text: "It ran out of rounds before it finished."}]])
+  return {title: capital(s.name), meta: spent(s), blocks}
+}
+
+function judgeStep(d) {
+  if (!d.judge.ran) {
+    const why = d.specialists.length === 1 ? "There was one finding, so it was passed on as it was." : "No specialist found an answer."
+    return {title: "Judge", meta: "", blocks: [["Not needed", [{text: why}]]]}
   }
-  const blocks = step.blocks.map(b => el("div", {className: "block"}, el("div", {className: "label", textContent: b.label}), ...b.lines.map(line)))
-  $("step").replaceChildren(
-    el("div", {className: "step-head"}, el("h3", {textContent: step.title}), el("span", {textContent: step.meta})),
-    ...blocks,
+  const got = d.specialists.map(s => ({text: `${capital(s.name)}: ${s.answerable ? `a finding citing ${ids(s.cited)}` : "no finding"}`}))
+  return {title: "Judge", meta: spent(d.judge), blocks: [["Got", got], ["Wrote", [{rich: d.answer}]]]}
+}
+
+function checkStep(d) {
+  const result = d.answerable
+    ? `It cites ${ids(d.citations.map(c => c.id))}, so it passed.`
+    : REFUSALS.includes(d.answer)
+      ? "It cited no source, so you got a refusal."
+      : "The model found no answer, and said so."
+  return {title: "Citation check", meta: "Code, no model", blocks: [
+    ["Rule", [{text: "An answer must cite a source that a tool returned."}]],
+    ["Result", [{text: result}]],
+  ]}
+}
+
+function stepOf(design, d) {
+  const key = picked[design]
+  if (key === "check") return checkStep(d)
+  if (design === "single") return agentStep(d)
+  if (key === "review") return reviewStep(d)
+  if (key === "judge") return judgeStep(d)
+  const [name, round] = key.split("#")
+  const s = d.specialists.find(x => x.name === name && x.round === Number(round))
+  return s ? specialistStep(s) : planStep(d)
+}
+
+function drawStep(design) {
+  const step = stepOf(design, state[design])
+  const line = l => {
+    if (l.code) return [el("pre", {}, el("code", {textContent: l.code})), el("small", {textContent: l.note})]
+    if (l.rich) return [el("p", {}, ...answerNodes(design, l.rich))]
+    return [l.note ? el("small", {textContent: l.note}) : el("p", {textContent: l.text})]
+  }
+  $(`step-${design}`).replaceChildren(
+    el("h3", {}, step.title, el("span", {textContent: step.meta})),
+    ...step.blocks.flatMap(([label, lines]) => [el("h4", {textContent: label}), ...lines.flatMap(line)]),
   )
 }
 
-function pick(key) {
-  picked = key
-  for (const b of $("diagram").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.key === key))
-  drawStep()
+function pick(design, key) {
+  picked[design] = key
+  for (const b of $(`flow-${design}`).querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.key === key))
+  drawStep(design)
 }
 
-function drawSources(d) {
-  for (const c of d.citations) {
-    const b = el("b", {textContent: `[${c.id}] `})
-    const a = el("a", {href: c.url, target: "_blank", rel: "noopener", textContent: c.title})
-    const via = el("button", {type: "button", className: "via", textContent: `via ${c.kind}`})
-    via.setAttribute("aria-label", `Show the ${c.kind} specialist's step`)
-    via.addEventListener("click", () => {
-      pick(c.kind)
-      $("flow").scrollIntoView({behavior: "smooth", block: "start"})
-    })
-    const about = [c.company, c.published.slice(0, 10), KINDS[c.kind] || c.kind, c.page ? `page ${c.page}` : ""]
-    const small = el("small", {textContent: about.filter(Boolean).join(" · ")})
-    $("cites").append(el("li", {}, el("div", {className: "head"}, el("span", {}, b, a), via), small, el("p", {textContent: c.text})))
+// The answer as text, with **bold** kept and each source id a button to its source below.
+function answerNodes(design, text) {
+  const out = []
+  for (const part of text.split(/(\[[A-Z]\d+(?:\s*,\s*[A-Z]\d+)*\]|\*\*[^*\n]+\*\*)/)) {
+    if (/^\[[A-Z]\d/.test(part)) {
+      const chip = el("button", {type: "button", className: "cite", textContent: part})
+      chip.addEventListener("click", () => showSource(design, part.slice(1, -1).split(/\s*,\s*/)[0]))
+      out.push(chip)
+    } else if (part.startsWith("**") && part.endsWith("**") && part.length > 4) out.push(el("b", {textContent: part.slice(2, -2)}))
+    else if (part) out.push(part)
   }
-  $("sources").hidden = !d.citations.length
+  return out
+}
+
+function showSource(design, id) {
+  const item = $(`src-${design}-${id}`)
+  if (!item) return
+  item.scrollIntoView({behavior: "smooth", block: "center"})
+  item.classList.add("hit")
+  setTimeout(() => item.classList.remove("hit"), 1600)
+}
+
+function drawAnswer(design) {
+  const d = state[design]
+  const stats = $(`stats-${design}`)
+  if (done(d)) $(`answer-${design}`).replaceChildren(...answerNodes(design, d.answer))
+  else $(`answer-${design}`).textContent = d && d.error ? d.error : ""
+  if (!d || !d.pending) $(`status-${design}`).textContent = done(d) ? secs(d.latency_ms) : ""
+  stats.hidden = !done(d)
+  if (!done(d)) return
+  const rows = [
+    ["Time", secs(d.latency_ms)],
+    ["Model calls", count(d.model_calls)],
+    ["Tool calls", count(d.specialists.reduce((n, s) => n + s.tool_calls.length, 0))],
+    ["Tokens", count(tokens(d))],
+    ["Cost", `${(d.cost_usd * 100).toFixed(2)} cents`],
+  ]
+  stats.replaceChildren(...rows.map(([label, value]) => el("div", {}, el("dt", {textContent: label}), el("dd", {textContent: value}))))
+}
+
+function drawSources(design) {
+  const d = state[design]
+  const list = $(`cites-${design}`)
+  if (!done(d) || !d.citations.length) return list.replaceChildren(el("li", {}, el("small", {textContent: done(d) ? "None" : ""})))
+  list.replaceChildren(...d.citations.map(c => {
+    const title = c.url ? el("a", {href: c.url, target: "_blank", rel: "noopener", textContent: c.title}) : c.title
+    const about = [c.company, c.published.slice(0, 10), KINDS[c.kind] || c.kind, c.page ? `page ${c.page}` : ""].filter(Boolean).join(", ")
+    return el("li", {id: `src-${design}-${c.id}`}, `[${c.id}] `, title, el("small", {textContent: about}),
+      el("details", {}, el("summary", {textContent: "Show text"}), el("p", {textContent: c.text})))
+  }))
+}
+
+function draw(design) {
+  drawAnswer(design)
+  drawFlow(design)
+  drawSources(design)
+  const any = ORDER.some(name => done(state[name]))
+  $("sources").hidden = !any
+  $("flow-title").textContent = any ? "How each answer was made" : "How each design works"
+  $("hint").textContent = "A coloured box is a model. It can only use the tools listed inside it."
+    + (any ? " Select a box to see what it got and what it did." : "")
+}
+
+function tick() {
+  const text = `Working ${secs(Date.now() - started)}`
+  for (const design of ORDER) if (state[design] && state[design].pending) $(`status-${design}`).textContent = text
+}
+
+async function ask(question, asOf) {
+  for (const design of ORDER) {
+    state[design] = {pending: true}
+    picked[design] = design === "single" ? "agent" : "plan"
+    draw(design)
+  }
+  started = Date.now()
+  clock = setInterval(tick, 100)
+  tick()
+  const settle = change => {
+    for (const design of ORDER) {
+      if (!state[design].pending) continue
+      state[design] = change
+      draw(design)
+    }
+  }
+  try {
+    const r = await fetch("/compare", {method: "POST", headers: {"content-type": "application/json"},
+      body: JSON.stringify({question, as_of: asOf || null})})
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}))
+      $("notice").textContent = typeof d.detail === "string" ? d.detail : "The question could not be sent."
+      return settle(null)
+    }
+    // One line of JSON per design, each sent when that design has finished.
+    const reader = r.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = ""
+    while (true) {
+      const {done: ended, value} = await reader.read()
+      buffer += decoder.decode(value || new Uint8Array(), {stream: !ended})
+      const lines = buffer.split("\n")
+      buffer = lines.pop()
+      for (const line of lines.filter(Boolean)) {
+        const d = JSON.parse(line)
+        state[d.design] = d
+        draw(d.design)
+      }
+      if (ended) break
+    }
+    settle({error: "No answer came back."})
+  } catch {
+    settle({error: "Could not reach the service."})
+  } finally {
+    clearInterval(clock)
+  }
+}
+
+for (const text of EXAMPLES) {
+  const b = el("button", {type: "button", textContent: text})
+  b.addEventListener("click", () => {
+    $("q").value = text
+    $("q").focus()
+  })
+  $("examples").append(b)
 }
 
 fetch("/health").then(r => r.json()).then(d => {
   const newest = d.corpora.press && d.corpora.press.newest
-  if (newest) $("newest").textContent = ` Newest press release: ${newest.slice(0, 10)}.`
+  if (newest) $("newest").textContent = ` The data runs from 2026-08-01 to ${newest.slice(0, 10)}.`
 }).catch(() => {})
 
-new ResizeObserver(() => wire()).observe($("diagram"))
+for (const design of ORDER) draw(design)
 
 $("f").addEventListener("submit", async e => {
   e.preventDefault()
-  const question = $("q").value
   $("go").disabled = true
-  $("answer").textContent = "Searching…"
-  $("meta").textContent = ""
-  $("cites").replaceChildren()
-  $("flow").hidden = true
-  $("sources").hidden = true
-  try {
-    const r = await fetch("/ask", {method: "POST", headers: {"content-type": "application/json"},
-      body: JSON.stringify({question, as_of: $("asof").value || null})})
-    const d = await r.json()
-    if (!r.ok) {
-      $("answer").textContent = d.detail || "Something went wrong."
-      return
-    }
-    $("answer").textContent = d.answer
-    const asked = d.specialists.map(x => x.name).join(", ")
-    $("meta").textContent = `${secs(d.latency_ms)} · ${tokens(d)} tokens · about $${d.cost_usd.toFixed(4)} · asked: ${asked}`
-    shown = {...d, question}
-    picked = "supervisor"
-    $("flow").hidden = false
-    drawFlow()
-    drawStep()
-    drawSources(d)
-  } catch {
-    $("answer").textContent = "Could not reach the service."
-  } finally {
-    $("go").disabled = false
-  }
+  $("notice").textContent = ""
+  await ask($("q").value, $("asof").value)
+  $("go").disabled = false
 })
 </script>
 </body>

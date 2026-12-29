@@ -1,6 +1,9 @@
 """HTTP service.
 
-POST /ask      answers a question, or a follow-up when earlier turns are sent along
+POST /ask      answers a question, or a follow-up when earlier turns are sent along,
+               with the design the ARCHITECTURE setting names
+POST /compare  answers it with both designs at the same time, one line of JSON per design
+               as each finishes. This is what the web client calls
 GET  /search   retrieval only, in one corpus (no model call)
 GET  /health   which indexes are loaded, their versions and how fresh they are
 GET  /         a one-page web client
@@ -8,27 +11,31 @@ GET  /         a one-page web client
 
 from __future__ import annotations
 
+import json
 import time
 from collections import defaultdict, deque
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from .agents import Direct, MultiAgent, Turn
+from .agents import Answer, Direct, MultiAgent, Turn
 from .agents.base import today
 from .agents.graph import Step
 from .config import Settings
 from .index import CORPORA
 from .retrieve import Filters, Retriever
 from .telemetry import cost_usd, log
-from .wiring import build_assistant, load_retrievers
+from .wiring import build_designs, load_retrievers
 
 STATIC = Path(__file__).parent / "static"
+FAILED = "The language model could not be reached."
 DATE = r"^\d{4}-\d{2}-\d{2}$"
 
 
@@ -53,6 +60,51 @@ def step(s: Step) -> dict:
         "ran": s.ran,
         "latency_ms": s.latency_ms,
         "tokens": {"in": s.tokens_in, "out": s.tokens_out},
+    }
+
+
+def shape(ans: Answer, design: str, as_of: str | None, cost: float) -> dict:
+    """One design's answer and how it was made, as `/ask` and `/compare` return it."""
+    # The parallel specialists finish in any order. The client draws them in team order,
+    # and a specialist's follow-up task after its first.
+    findings = sorted(ans.findings, key=lambda f: (f.round, ans.team.index(f.specialist)))
+    steps = (ans.plan, ans.review, ans.judge)
+    return {
+        "design": design,
+        "answer": ans.text,
+        "question": ans.question,  # as answered: a follow-up is rewritten to stand alone
+        "answerable": ans.answerable,
+        "citations": [asdict(s) for s in ans.citations],
+        "as_of": today(as_of),
+        "team": ans.team,
+        "supervisor": step(ans.supervisor),
+        "plan": step(ans.plan),
+        "review": step(ans.review),
+        "specialists": [
+            {
+                "name": f.specialist,
+                "round": f.round,
+                "question": f.question,
+                "answerable": f.answerable,
+                # A finding without an answer is uncited text, which the judge never
+                # sees either, so only its absence is shown.
+                "text": f.text if f.answerable else "",
+                "tool_calls": f.tool_calls,
+                "cited": [s.id for s in f.sources],
+                "seen": f.seen,
+                "rounds": f.rounds,
+                "stopped_early": f.stopped_early,
+                "latency_ms": f.latency_ms,
+                "tokens": {"in": f.usage.tokens_in, "out": f.usage.tokens_out},
+            }
+            for f in findings
+        ],
+        "judge": step(ans.judge),
+        # Every agent replies once more than it has rounds of tool calls.
+        "model_calls": sum(f.rounds + 1 for f in findings) + sum(s.ran for s in steps),
+        "latency_ms": ans.latency_ms,
+        "tokens": {"in": ans.tokens_in, "out": ans.tokens_out},
+        "cost_usd": cost,
     }
 
 
@@ -89,27 +141,64 @@ class Limiter:
 
 
 def create_app(
-    assistant: MultiAgent | Direct | None = None,
+    assistant: MultiAgent | Direct | dict[str, MultiAgent | Direct] | None = None,
     retrievers: dict[str, Retriever] | None = None,
     cfg: Settings | None = None,
 ) -> FastAPI:
-    """The web service. Tests pass a ready assistant and retrievers. Production loads them."""
+    """The web service. Production loads the retrievers and builds both designs.
+
+    Tests pass ready ones: both designs by name, or one assistant, which then stands in
+    for the design that ARCHITECTURE names.
+    """
     cfg = cfg or Settings()
     limiter = Limiter(cfg.per_ip_per_min, cfg.daily_cap)
+    given = (
+        assistant
+        if assistant is None or isinstance(assistant, dict)
+        else {cfg.architecture: assistant}
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.retrievers = load_retrievers(cfg) if retrievers is None else retrievers
-        app.state.assistant = assistant
+        app.state.designs = given
         yield
 
     app = FastAPI(title="Swedish Disclosure RAG", lifespan=lifespan)
 
-    def get_assistant() -> MultiAgent | Direct:
+    def designs() -> dict[str, MultiAgent | Direct]:
         # Built on the first question, so search and health checks work without model credentials.
-        if app.state.assistant is None:
-            app.state.assistant = build_assistant(cfg, app.state.retrievers)
-        return app.state.assistant
+        if app.state.designs is None:
+            app.state.designs = build_designs(cfg, app.state.retrievers)
+        return app.state.designs
+
+    def caller(request: Request) -> str:
+        # Cloud Run puts the caller's address first in X-Forwarded-For.
+        forwarded = request.headers.get("x-forwarded-for", "")
+        return forwarded.split(",")[0].strip() or (request.client.host if request.client else "?")
+
+    def run(design: str, body: AskRequest) -> dict:
+        """Answer with one design, log it, and return what the client gets."""
+        history = [Turn(t.question, t.answer) for t in body.history]
+        ans = designs()[design].answer(body.question, as_of=body.as_of, history=history)
+        cost = cost_usd(ans.tokens_in, ans.tokens_out, cfg.price_in, cfg.price_out)
+        log(
+            "ask",
+            design=design,
+            latency_ms=ans.latency_ms,
+            tokens_in=ans.tokens_in,
+            tokens_out=ans.tokens_out,
+            cost_usd=cost,
+            answerable=ans.answerable,
+            citations=len(ans.citations),
+            specialists=[f.specialist for f in ans.findings],
+            tool_calls=sum(len(f.tool_calls) for f in ans.findings),
+            stopped_early=any(f.stopped_early for f in ans.findings),
+            as_of=body.as_of,
+            earlier_turns=len(body.history),
+            model=cfg.llm_model,
+        )
+        return shape(ans, design, body.as_of, cost)
 
     @app.get("/health")
     def health() -> dict:
@@ -141,67 +230,39 @@ def create_app(
 
     @app.post("/ask")
     def ask(body: AskRequest, request: Request) -> dict:
-        # Cloud Run puts the caller's address first in X-Forwarded-For.
-        forwarded = request.headers.get("x-forwarded-for", "")
-        client = forwarded.split(",")[0].strip() or (request.client.host if request.client else "?")
-        limiter.check(client)
-
+        limiter.check(caller(request))
         try:
-            history = [Turn(t.question, t.answer) for t in body.history]
-            ans = get_assistant().answer(body.question, as_of=body.as_of, history=history)
+            return run(cfg.architecture, body)
         except Exception as err:  # model or network failure: log it, return a clean error
-            log("ask_failed", severity="ERROR", error=repr(err)[:500])
-            raise HTTPException(502, "The language model could not be reached.") from err
+            log("ask_failed", severity="ERROR", design=cfg.architecture, error=repr(err)[:500])
+            raise HTTPException(502, FAILED) from err
 
-        cost = cost_usd(ans.tokens_in, ans.tokens_out, cfg.price_in, cfg.price_out)
-        log(
-            "ask",
-            latency_ms=ans.latency_ms,
-            tokens_in=ans.tokens_in,
-            tokens_out=ans.tokens_out,
-            cost_usd=cost,
-            answerable=ans.answerable,
-            citations=len(ans.citations),
-            specialists=[f.specialist for f in ans.findings],
-            tool_calls=sum(len(f.tool_calls) for f in ans.findings),
-            stopped_early=any(f.stopped_early for f in ans.findings),
-            as_of=body.as_of,
-            earlier_turns=len(body.history),
-            model=cfg.llm_model,
-        )
-        # The parallel specialists finish in any order. The client draws them in team order.
-        findings = sorted(ans.findings, key=lambda f: ans.team.index(f.specialist))
-        return {
-            "answer": ans.text,
-            "question": ans.question,  # as answered: a follow-up is rewritten to stand alone
-            "answerable": ans.answerable,
-            "citations": [asdict(s) for s in ans.citations],
-            "as_of": today(body.as_of),
-            "team": ans.team,
-            "supervisor": step(ans.supervisor),
-            "specialists": [
-                {
-                    "name": f.specialist,
-                    "question": f.question,
-                    "answerable": f.answerable,
-                    # A finding without an answer is uncited text, which the judge never
-                    # sees either, so only its absence is shown.
-                    "text": f.text if f.answerable else "",
-                    "tool_calls": f.tool_calls,
-                    "cited": [s.id for s in f.sources],
-                    "seen": f.seen,
-                    "rounds": f.rounds,
-                    "stopped_early": f.stopped_early,
-                    "latency_ms": f.latency_ms,
-                    "tokens": {"in": f.usage.tokens_in, "out": f.usage.tokens_out},
-                }
-                for f in findings
-            ],
-            "judge": step(ans.judge),
-            "latency_ms": ans.latency_ms,
-            "tokens": {"in": ans.tokens_in, "out": ans.tokens_out},
-            "cost_usd": cost,
-        }
+    @app.post("/compare")
+    def compare(body: AskRequest, request: Request) -> StreamingResponse:
+        """The same question to both designs at once. Counts as one question.
+
+        The reply is one line of JSON per design, sent when that design has finished, so
+        the client can show the faster one while the other still works. A design that
+        fails sends a line with "error" in place of its answer.
+        """
+        limiter.check(caller(request))
+        ready = designs()
+
+        def one(design: str) -> dict:
+            try:
+                return run(design, body)
+            except Exception as err:  # noqa: BLE001  the other design may still answer
+                log("ask_failed", severity="ERROR", design=design, error=repr(err)[:500])
+                return {"design": design, "error": FAILED}
+
+        def lines() -> Iterator[str]:
+            with ThreadPoolExecutor(len(ready)) as pool:
+                for done in as_completed([pool.submit(one, name) for name in ready]):
+                    yield json.dumps(done.result(), ensure_ascii=False) + "\n"
+
+        # Without this header a proxy may hold the first line back until the second is ready.
+        headers = {"cache-control": "no-store", "x-accel-buffering": "no"}
+        return StreamingResponse(lines(), media_type="application/x-ndjson", headers=headers)
 
     @app.get("/")
     def home() -> FileResponse:

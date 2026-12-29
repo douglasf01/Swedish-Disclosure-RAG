@@ -234,6 +234,7 @@ class Finding:
     rounds: int = 0  # replies in which the model called tools
     seen: int = 0  # sources the tools showed the model, cited or not
     latency_ms: int = 0
+    round: int = 1  # 2 when the task was a follow-up from the supervisor's review
 
 
 def tool(name: str, description: str, properties: dict, required: list[str]) -> dict:

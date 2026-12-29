@@ -45,7 +45,8 @@ Finansinspektionen ---> insider trades --+             +--> insider-trade table 
 ```
 
 The assistant comes in two designs. They share every tool, the search and the rules, so
-they can be compared fairly. `ARCHITECTURE` selects one, and the default is `single`.
+they can be compared fairly. The web page runs both on every question. `ARCHITECTURE`
+selects the one that `POST /ask` and the evaluations use, and the default is `single`.
 
 | Design | What it is |
 |---|---|
@@ -74,8 +75,11 @@ Three rules are enforced in code, not in the prompts:
 - **Bounded SQL.** The insider query must be a single `SELECT` on the view `trades`. It
   gets at most 50 rows and runs read-only.
 
-The web client draws how each answer was made: which specialists were asked, their
-searches or SQL, and what came back. `POST /ask` returns all of it.
+The web page sends each question to both designs at the same time and shows them side by
+side: the two answers, what each took in time, model calls and tokens, and a diagram of how
+each answer was made, with the searches or SQL and what came back. `POST /compare` returns
+all of it, one line of JSON per design as each finishes. `POST /ask` answers with one design
+and returns the same detail.
 
 ## Results
 
@@ -145,7 +149,7 @@ Settings are environment variables, all listed in `disclosures/config.py`:
 
 | Setting | What it does |
 |---|---|
-| `ARCHITECTURE=multi` | Uses the multi-agent design instead of the single agent |
+| `ARCHITECTURE=multi` | Uses the multi-agent design instead of the single agent in `/ask` and the evaluations |
 | `SPECIALISTS=press` | Runs one specialist alone |
 | `SEARCH_MODE` | Changes how passages are ranked |
 | `WAREHOUSE=bigquery` | Queries BigQuery instead of the local SQLite file |
@@ -213,14 +217,15 @@ gcloud run jobs execute disclosures-ingest --project PROJECT --region europe-nor
   the job checks which index versions the service has loaded, and starts a new revision if
   they are old.
 - **Limits and cost.** The service runs one instance and answers six questions per minute
-  per address and 50 per day (`DAILY_QUESTION_CAP`). A question costs about 0.4 cents in
-  tokens. Every question is logged as one JSON line that feeds a dashboard.
+  per address and 50 per day (`DAILY_QUESTION_CAP`). A question on the web page runs both
+  designs and counts once. Each design costs about 0.4 cents in tokens, so a question
+  there costs about twice that. Every answer is logged as one JSON line that feeds a
+  dashboard.
 
 ## Status and limits
 
-Deployed on Cloud Run. The live service still runs an earlier multi-agent version until
-the next deploy, which will switch it to `single`. Deploys through GitHub Actions have not
-run yet, so the checks in the workflow are untested.
+Deployed on Cloud Run through GitHub Actions. The live page answers every question with
+both designs.
 
 - **One model.** All answers come from the smallest Gemini model. A stronger model could
   change which design wins.

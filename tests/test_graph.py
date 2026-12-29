@@ -102,6 +102,23 @@ def test_the_review_sends_one_follow_up_with_what_the_first_round_found(team):
     assert ans.supervisor.tokens_in == 100 and ans.judge.ran
 
 
+def test_the_answer_records_each_findings_round_and_both_supervisor_steps(team):
+    # The web page draws the plan, the first round, the review and the follow-ups apart.
+    assistant, _ = team(
+        lead=[
+            plan(press="Har Alfa AB sänkt prognosen?"),
+            plan(insider="Köp i Alfa AB?"),
+            final("Alfa sänkte prognosen [P1]. Därefter köpte Anna Berg aktier [I1]."),
+        ],
+        press=PRESS_ANSWER,
+        insider=INSIDER_ANSWER,
+    )
+    ans = assistant.answer("Har Alfa sänkt prognosen, och köpte någon insynsperson efteråt?")
+    assert [(f.specialist, f.round) for f in ans.findings] == [("press", 1), ("insider", 2)]
+    assert ans.plan.ran and ans.review.ran
+    assert ans.supervisor.tokens_in == ans.plan.tokens_in + ans.review.tokens_in
+
+
 def test_there_is_only_one_review_round(team):
     # The follow-up finds nothing too, and the supervisor is not asked again: the next
     # call on the lead model is the judge's.
