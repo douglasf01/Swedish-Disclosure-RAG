@@ -41,6 +41,49 @@ def _iso(value: str, end_of_day: bool = False) -> str:
     return value
 
 
+class Keywords:
+    """BM25 scores of every passage for a query, from a list per word of the passages it is in.
+
+    rank_bm25 works out the statistics, and its formula is the one used here. Its own
+    scoring looks every query word up in every passage, in Python, which took most of the
+    time of a search and all of one core under load. Here only the passages that hold the
+    word are touched. The scores are the same.
+    """
+
+    def __init__(self, passages: list[list[str]]) -> None:
+        bm25 = BM25Okapi(passages)
+        self.idf: dict[str, float] = bm25.idf
+        self.boost = bm25.k1 + 1
+        lengths = np.asarray(bm25.doc_len, dtype=np.float64)
+        self.length = bm25.k1 * (1 - bm25.b + bm25.b * lengths / bm25.avgdl)
+        number: dict[str, int] = {}
+        words, where, counts = [], [], []
+        for i, frequencies in enumerate(bm25.doc_freqs):
+            for word, count in frequencies.items():
+                words.append(number.setdefault(word, len(number)))
+                where.append(i)
+                counts.append(count)
+        order = np.argsort(np.asarray(words, dtype=np.int64), kind="stable")
+        self.number = number
+        self.where = np.asarray(where, dtype=np.int32)[order]
+        self.counts = np.asarray(counts, dtype=np.float64)[order]
+        # Word n has its passages at start[n]:start[n + 1].
+        self.start = np.searchsorted(
+            np.asarray(words, dtype=np.int64)[order], np.arange(len(number) + 1)
+        )
+
+    def scores(self, query: list[str]) -> np.ndarray:
+        out = np.zeros(len(self.length))
+        for word in query:
+            n = self.number.get(word)
+            if n is None:
+                continue
+            a, b = self.start[n], self.start[n + 1]
+            where, counts = self.where[a:b], self.counts[a:b]
+            out[where] += self.idf[word] * counts * self.boost / (counts + self.length[where])
+        return out
+
+
 class Retriever:
     def __init__(
         self,
@@ -53,7 +96,7 @@ class Retriever:
         self.embedder = embedder
         self.mode = mode  # used when a search names none
         self.reranker = reranker
-        self.bm25 = BM25Okapi([tokenize(c.embed_text) for c in index.chunks] or [["empty"]])
+        self.keywords = Keywords([tokenize(c.embed_text) for c in index.chunks] or [["empty"]])
         self.published = np.array([c.published for c in index.chunks])
         self.company = np.array([c.company.lower() for c in index.chunks])
         self.category = np.array([c.category.lower() for c in index.chunks])
@@ -102,7 +145,7 @@ class Retriever:
             return []
         rankings = []
         if mode in ("bm25", "hybrid"):
-            scores = np.asarray(self.bm25.get_scores(tokenize(query)), dtype=np.float32)
+            scores = self.keywords.scores(tokenize(query)).astype(np.float32)
             rankings.append(np.where(keep & (scores > 0), scores, -np.inf))
         if mode in ("dense", "hybrid"):
             scores = self.index.vectors @ self.embedder.embed([query], query=True)[0]

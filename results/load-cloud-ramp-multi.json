@@ -1,0 +1,77 @@
+{
+  "pattern": "ramp",
+  "phases": [
+    {
+      "users": 1,
+      "seconds": 67.1,
+      "requests": 9,
+      "failed": 0,
+      "statuses": {
+        "200": 9
+      },
+      "answers_per_second": 0.13,
+      "p50_s": 7.47,
+      "p95_s": 7.59
+    },
+    {
+      "users": 2,
+      "seconds": 67.3,
+      "requests": 17,
+      "failed": 0,
+      "statuses": {
+        "200": 17
+      },
+      "answers_per_second": 0.25,
+      "p50_s": 7.41,
+      "p95_s": 7.91
+    },
+    {
+      "users": 4,
+      "seconds": 63.7,
+      "requests": 32,
+      "failed": 0,
+      "statuses": {
+        "200": 32
+      },
+      "answers_per_second": 0.5,
+      "p50_s": 7.6,
+      "p95_s": 8.81
+    },
+    {
+      "users": 8,
+      "seconds": 67.0,
+      "requests": 64,
+      "failed": 0,
+      "statuses": {
+        "200": 64
+      },
+      "answers_per_second": 0.96,
+      "p50_s": 8.1,
+      "p95_s": 9.3
+    },
+    {
+      "users": 16,
+      "seconds": 73.5,
+      "requests": 72,
+      "failed": 0,
+      "statuses": {
+        "200": 72
+      },
+      "answers_per_second": 0.98,
+      "p50_s": 15.2,
+      "p95_s": 18.19
+    },
+    {
+      "users": 32,
+      "seconds": 87.5,
+      "requests": 88,
+      "failed": 0,
+      "statuses": {
+        "200": 88
+      },
+      "answers_per_second": 1.01,
+      "p50_s": 29.81,
+      "p95_s": 33.09
+    }
+  ]
+}

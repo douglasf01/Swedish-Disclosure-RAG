@@ -12,7 +12,7 @@
       "mrr": 0.571,
       "leaks": 0,
       "trap_hits": 0,
-      "ms_per_query": 287.1
+      "ms_per_query": 2.9
     },
     {
       "mode": "dense",
@@ -23,7 +23,7 @@
       "mrr": 0.937,
       "leaks": 0,
       "trap_hits": 0,
-      "ms_per_query": 39.6
+      "ms_per_query": 32.4
     },
     {
       "mode": "hybrid",
@@ -34,7 +34,7 @@
       "mrr": 0.774,
       "leaks": 0,
       "trap_hits": 0,
-      "ms_per_query": 314.8
+      "ms_per_query": 37.5
     },
     {
       "mode": "bm25+rerank",

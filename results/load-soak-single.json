@@ -1,0 +1,14 @@
+{
+  "pattern": "steady",
+  "phases": [
+    {
+      "users": 8,
+      "seconds": 3603.4,
+      "requests": 6383,
+      "failed": 0,
+      "answers_per_second": 1.77,
+      "p50_s": 4.4,
+      "p95_s": 5.3
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# The load-test service: the web service's image with the stand-in model of evals/load.py
+# as its language model. Built with this folder as the context, by scripts/load-test.sh.
+ARG BASE
+FROM ${BASE}
+COPY __init__.py load.py ./evals/
+CMD ["sh", "-c", "uvicorn evals.load:service --factory --host 0.0.0.0 --port ${PORT:-8080}"]

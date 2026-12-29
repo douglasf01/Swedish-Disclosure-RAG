@@ -1,0 +1,43 @@
+{
+  "pattern": "spike",
+  "phases": [
+    {
+      "users": 2,
+      "seconds": 32.3,
+      "requests": 20,
+      "failed": 5,
+      "statuses": {
+        "200": 15,
+        "429": 5
+      },
+      "answers_per_second": 0.46,
+      "p50_s": 4.0,
+      "p95_s": 5.06
+    },
+    {
+      "users": 32,
+      "seconds": 42.7,
+      "requests": 678,
+      "failed": 648,
+      "statuses": {
+        "200": 30,
+        "429": 648
+      },
+      "answers_per_second": 0.7,
+      "p50_s": 12.78,
+      "p95_s": 14.61
+    },
+    {
+      "users": 2,
+      "seconds": 33.0,
+      "requests": 16,
+      "failed": 0,
+      "statuses": {
+        "200": 16
+      },
+      "answers_per_second": 0.48,
+      "p50_s": 4.1,
+      "p95_s": 4.25
+    }
+  ]
+}

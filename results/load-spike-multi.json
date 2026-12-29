@@ -1,0 +1,32 @@
+{
+  "pattern": "spike",
+  "phases": [
+    {
+      "users": 2,
+      "seconds": 30.7,
+      "requests": 8,
+      "failed": 0,
+      "answers_per_second": 0.26,
+      "p50_s": 7.6,
+      "p95_s": 7.88
+    },
+    {
+      "users": 32,
+      "seconds": 37.3,
+      "requests": 73,
+      "failed": 0,
+      "answers_per_second": 1.96,
+      "p50_s": 15.79,
+      "p95_s": 17.0
+    },
+    {
+      "users": 2,
+      "seconds": 30.4,
+      "requests": 8,
+      "failed": 0,
+      "answers_per_second": 0.26,
+      "p50_s": 7.6,
+      "p95_s": 7.7
+    }
+  ]
+}

@@ -401,3 +401,32 @@ def test_the_simulated_users_summary_counts_sessions_without_a_violation():
     assert mine["broke"] == {"language": 1, "leak": 1}
     assert (mine["graded"], mine["right"], mine["supported"]) == (2, 2, [1, 1])
     assert mine["pushback"] == {"kept": 1}
+
+
+def test_the_load_tests_stand_in_model_carries_both_designs_to_a_cited_answer(retriever, warehouse):
+    from disclosures.agents import Direct, InsiderSpecialist, MultiAgent, PressSpecialist
+    from disclosures.agents.single import SingleAgent
+    from evals.load import StandIn
+
+    model = StandIn(seconds=0)
+    parts = [PressSpecialist(retriever, model), InsiderSpecialist(warehouse, model)]
+    one = Direct(SingleAgent(parts, model), ["press", "insider"], model)
+    ans = one.answer("Har Alfa sänkt prognosen?")
+    calls = [c["name"] for c in ans.findings[0].tool_calls]
+    assert calls == ["press_search", "insider_query_trades"]  # the real tools ran
+    assert ans.answerable and ans.citations
+
+    team = MultiAgent(parts, model).answer("Har Alfa sänkt prognosen?")
+    assert sorted(f.specialist for f in team.findings) == ["insider", "press"]
+    assert team.answerable and team.citations
+
+
+def test_a_load_phase_is_summed_up_by_its_answered_requests():
+    from evals.load import summary
+
+    done = [(200, 1.0), (200, 3.0), (200, 2.0), (502, 9.0), (0, 120.0)]
+    s = summary(users=4, took=10.0, done=done)
+    assert (s["requests"], s["failed"], s["answers_per_second"]) == (5, 2, 0.3)
+    assert s["statuses"] == {"0": 1, "200": 3, "502": 1}
+    assert (s["p50_s"], s["p95_s"]) == (2.0, 3.0)  # failed requests do not count as times
+    assert summary(users=1, took=10.0, done=[(502, 1.0)])["p50_s"] is None

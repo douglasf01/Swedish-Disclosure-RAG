@@ -99,3 +99,20 @@ def test_report_passages_keep_their_page_and_release():
 def test_search_reports_by_content(reports_retriever):
     (hit, *_) = reports_retriever.search("rörelseresultat segment Norden")
     assert hit.chunk.page == 2
+
+
+def test_keyword_scores_equal_the_librarys_own():
+    import numpy as np
+    from rank_bm25 import BM25Okapi
+
+    from disclosures.retrieve import Keywords
+
+    passages = [
+        ["alfa", "sänker", "prognosen", "för", "året"],
+        ["beta", "höjer", "prognosen", "prognosen"],
+        ["gamma", "köper", "bolag", "i", "norge"],
+        ["alfa", "köper", "beta"],
+    ]
+    for query in (["prognosen"], ["alfa", "köper", "okänt"], ["prognosen", "prognosen"], []):
+        ours = Keywords(passages).scores(query)
+        assert np.allclose(ours, BM25Okapi(passages).get_scores(query))
