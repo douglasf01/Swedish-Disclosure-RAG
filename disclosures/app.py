@@ -1,6 +1,6 @@
 """HTTP service.
 
-POST /ask      runs the multi-agent assistant
+POST /ask      answers a question, or a follow-up when earlier turns are sent along
 GET  /search   retrieval only, in one corpus (no model call)
 GET  /health   which indexes are loaded, their versions and how fresh they are
 GET  /         a one-page web client
@@ -19,7 +19,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from .agents import Direct, MultiAgent
+from .agents import Direct, MultiAgent, Turn
 from .agents.base import today
 from .agents.graph import Step
 from .config import Settings
@@ -32,9 +32,19 @@ STATIC = Path(__file__).parent / "static"
 DATE = r"^\d{4}-\d{2}-\d{2}$"
 
 
+class EarlierTurn(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
+    answer: str = Field(max_length=6000)
+
+
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     as_of: str | None = Field(default=None, pattern=DATE, description="Answer as of this date")
+    history: list[EarlierTurn] = Field(
+        default_factory=list,
+        max_length=12,
+        description="Earlier turns of the conversation, oldest first, for a follow-up question",
+    )
 
 
 def step(s: Step) -> dict:
@@ -137,7 +147,8 @@ def create_app(
         limiter.check(client)
 
         try:
-            ans = get_assistant().answer(body.question, as_of=body.as_of)
+            history = [Turn(t.question, t.answer) for t in body.history]
+            ans = get_assistant().answer(body.question, as_of=body.as_of, history=history)
         except Exception as err:  # model or network failure: log it, return a clean error
             log("ask_failed", severity="ERROR", error=repr(err)[:500])
             raise HTTPException(502, "The language model could not be reached.") from err
@@ -155,12 +166,14 @@ def create_app(
             tool_calls=sum(len(f.tool_calls) for f in ans.findings),
             stopped_early=any(f.stopped_early for f in ans.findings),
             as_of=body.as_of,
+            earlier_turns=len(body.history),
             model=cfg.llm_model,
         )
         # The parallel specialists finish in any order. The client draws them in team order.
         findings = sorted(ans.findings, key=lambda f: ans.team.index(f.specialist))
         return {
             "answer": ans.text,
+            "question": ans.question,  # as answered: a follow-up is rewritten to stand alone
             "answerable": ans.answerable,
             "citations": [asdict(s) for s in ans.citations],
             "as_of": today(body.as_of),

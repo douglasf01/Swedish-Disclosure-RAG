@@ -148,6 +148,14 @@ resource "google_service_account_iam_member" "ingest_acts_as_runtime" {
   member             = google_service_account.ingest.member
 }
 
+# Cloud Run only makes a new revision for a caller that may read the revision's image.
+resource "google_artifact_registry_repository_iam_member" "ingest_reads_image" {
+  repository = google_artifact_registry_repository.app.name
+  location   = var.region
+  role       = "roles/artifactregistry.reader"
+  member     = google_service_account.ingest.member
+}
+
 # Runs the ingestion job twice every weekday, after the morning and evening release peaks.
 resource "google_service_account" "scheduler" {
   account_id   = "${local.name}-scheduler"

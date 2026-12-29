@@ -81,3 +81,32 @@ def test_search_and_health_need_no_model(retriever):
             "press": {"passages": 3, "newest": "2026-09-10T16:00:00Z", "version": ""}
         }
         assert "Swedish Disclosure RAG" in c.get("/").text
+
+
+def test_a_follow_up_is_rewritten_with_the_earlier_turns_and_then_answered(retriever):
+    lead = ScriptedModel(final("Vad betalar Beta för Gamma?"))
+    worker = ScriptedModel(search(query="Beta Gamma pris"), final("400 MSEK [P1]."))
+    app = create_app(MultiAgent([PressSpecialist(retriever, worker)], lead), {"press": retriever})
+    earlier = [{"question": "Vad köper Beta?", "answer": "Beta förvärvar Gamma [P1]."}]
+    with TestClient(app) as c:
+        body = c.post("/ask", json={"question": "Och priset?", "history": earlier}).json()
+    assert body["question"] == "Vad betalar Beta för Gamma?" and body["answer"] == "400 MSEK [P1]."
+    # The rewrite read the earlier turn, and the specialist got the rewritten question only.
+    assert "Beta förvärvar Gamma" in lead.sent[0][-1].content
+    assert worker.sent[0][-1].content == "Vad betalar Beta för Gamma?"
+    assert body["tokens"] == {"in": 700, "out": 90}  # the rewrite's 300 and 40 are counted
+
+
+def test_a_question_without_earlier_turns_is_not_rewritten(retriever):
+    replies = [search(query="förvärv Gamma"), final("Beta förvärvar Gamma för 400 MSEK [P1].")]
+    with client(retriever, replies) as c:  # the lead model has no reply: a call would fail
+        body = c.post("/ask", json={"question": "Vad köper Beta?"}).json()
+    assert body["question"] == "Vad köper Beta?" and body["answerable"]
+
+
+def test_ask_limits_the_earlier_turns(retriever):
+    turn = {"question": "Vad köper Beta?", "answer": "Gamma."}
+    with client(retriever, []) as c:
+        assert c.post("/ask", json={"question": "Och?", "history": [turn] * 13}).status_code == 422
+        long = [{"question": "x" * 501, "answer": ""}]
+        assert c.post("/ask", json={"question": "Och?", "history": long}).status_code == 422

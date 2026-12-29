@@ -11,6 +11,7 @@ on the same questions (`ARCHITECTURE` in the settings chooses one).
 from __future__ import annotations
 
 import copy
+import time
 
 from langchain_core.language_models import BaseChatModel
 
@@ -19,7 +20,10 @@ from .base import (
     SourcePool,
     Sources,
     Specialist,
+    in_language,
+    spoken,
 )
+from .followup import Turn, standalone
 from .graph import Answer
 from .insider import InsiderSpecialist
 
@@ -44,6 +48,10 @@ latest tool.
 [P3] or [R2][I1].
 - If the tools do not return enough to answer: reply with {no_answer} on the first line, \
 then one sentence on what is missing. Do not guess.
+- If the question names no period and the answer depends on one: answer for the latest \
+period the documents hold, or for all trades in the register, and say which period the \
+answer covers, for example "in the third quarter of 2026" or "among all trades reported up \
+to {today}".
 - Answer briefly, in the language of the question. Give amounts and dates as the source \
 states them.{insider}"""
 
@@ -111,19 +119,26 @@ class SingleAgent(Specialist):
 class Direct:
     """Answers with one `SingleAgent`: no supervisor, no judge."""
 
-    def __init__(self, worker: SingleAgent, sources: list[str]) -> None:
+    def __init__(self, worker: SingleAgent, sources: list[str], model: BaseChatModel) -> None:
         self.worker = worker
         self.specialists = dict.fromkeys(sources)  # the sources it reads, for reporting
+        self.model = model  # without tools, for rewriting a follow-up question
 
-    def answer(self, question: str, as_of: str | None = None) -> Answer:
-        finding = self.worker.run(question, as_of)
+    def answer(
+        self, question: str, as_of: str | None = None, history: list[Turn] | None = None
+    ) -> Answer:
+        started = time.monotonic()
+        asked = question
+        question, rewrite = standalone(self.model, history, question)
+        finding = self.worker.run(question, as_of, spoken(asked, question))
         return Answer(
-            text=finding.text,
+            text=in_language(finding.text, asked, question),
             answerable=finding.answerable,
             citations=finding.sources,
             findings=[finding],
-            tokens_in=finding.usage.tokens_in,
-            tokens_out=finding.usage.tokens_out,
-            latency_ms=finding.latency_ms,
+            tokens_in=rewrite.tokens_in + finding.usage.tokens_in,
+            tokens_out=rewrite.tokens_out + finding.usage.tokens_out,
+            latency_ms=int((time.monotonic() - started) * 1000),
             team=[self.worker.name],
+            question=question,
         )

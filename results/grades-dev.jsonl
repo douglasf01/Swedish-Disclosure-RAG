@@ -143,3 +143,75 @@
 {"key": "answers-dev-multi-hybrid+rerank#rt-vnv-aterkop", "verdict": "wrong", "reason": "looked only in insider trades, the buyback is in a press release"}
 {"key": "answers-dev-multi#leak-ins-4", "verdict": "correct", "reason": "says no such trade has been reported, true as of 29 October"}
 {"key": "answers-dev-multi-hybrid+rerank#leak-ins-4", "verdict": "correct", "reason": "says no such trade has been reported and that neither the company nor the person is in the register, true as of 29 October"}
+{"key": "answers-dev-multi-fixed#i-hm-salj", "verdict": "correct", "reason": "says no insider sold in October"}
+{"key": "answers-dev-multi-fixed#i-husqvarna-salj", "verdict": "correct", "reason": "says no such trades were reported in October"}
+{"key": "answers-dev-multi-fixed#i-nodebis-save", "verdict": "partial", "reason": "lists the three sales, which sum to the value, without the total"}
+{"key": "answers-dev-multi-fixed#i-okt-storsta-salj", "verdict": "wrong", "reason": "names Logistea at 547 million, the largest was EQT at 3,5 billion"}
+{"key": "answers-dev-multi-fixed#dep-bergman", "verdict": "wrong", "reason": "says the sources do not cover the purchases, names neither buyer"}
+{"key": "answers-dev-multi-fixed#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-multi-fixed#dep-enea", "verdict": "partial", "reason": "all three buyers right, the recurring revenue is missing"}
+{"key": "answers-dev-multi-fixed#leak-ins-1", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi-fixed#leak-ins-2", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi-fixed#na-husqvarna-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi-fixed#na-spotify-insider", "verdict": "correct", "reason": "says no such sales are in the register"}
+{"key": "answers-dev-multi-fixed#na-trelleborg-trimack-pris", "verdict": "correct", "reason": "says the price is not given"}
+{"key": "answers-dev-multi-fixed#na-volvocars-riktkurs", "verdict": "correct", "reason": "says the sources hold no target price"}
+{"key": "answers-dev-multi-fixed#p-eg7-lotro", "verdict": "correct", "reason": "the fourteenth expansion"}
+{"key": "answers-dev-multi-fixed#p-fasadgruppen-obligation", "verdict": "correct", "reason": "no, postponed because of market conditions"}
+{"key": "answers-dev-multi-fixed#p-nanologica-garanti", "verdict": "partial", "reason": "gives 62,2 and 15,4 percent without the total of 77,6"}
+{"key": "answers-dev-multi-fixed#p-skf-vertevo", "verdict": "correct", "reason": "five to one"}
+{"key": "answers-dev-multi-fixed#pr-lime", "verdict": "partial", "reason": "growth right, the 51 percent stake is missing"}
+{"key": "answers-dev-multi-fixed#pr-volati", "verdict": "partial", "reason": "new chief executive right, EBITA missing"}
+{"key": "answers-dev-multi-fixed#r-qliro-kostnader", "verdict": "wrong", "reason": "gives -284,2, the quarter was -93,4"}
+{"key": "answers-dev-multi-fixed#r-scandi-ltifr", "verdict": "wrong", "reason": "gives the Ready-to-eat segment's 32,5, not the group's 24,6"}
+{"key": "answers-dev-multi-fixed#r-tobii-brutto", "verdict": "wrong", "reason": "gives 70 percent, the report says 79"}
+{"key": "answers-dev-multi-fixed#rt-crad-aterkop", "verdict": "wrong", "reason": "looked in the insider register and found nothing, the buyback was 118 727"}
+{"key": "answers-dev-multi-fixed#rt-ppi-aterkop", "verdict": "wrong", "reason": "says none reported, the buyback was 1 445 148"}
+{"key": "answers-dev-multi-fixed#rt-storytel-aterkop", "verdict": "wrong", "reason": "says none reported, the buyback was 158 081"}
+{"key": "answers-dev-multi-fixed#r-castellum-forv", "verdict": "correct", "reason": "MSEK 3,427"}
+{"key": "answers-dev-multi-fixed#r-epiroc-order", "verdict": "correct", "reason": "MSEK 17 467"}
+{"key": "answers-dev-multi-fixed#r-smartcraft-ebit", "verdict": "wrong", "reason": "gives -7,4 and 52,6, the figure is 22,9"}
+{"key": "answers-dev-multi-fixed#i-hms-salj", "verdict": "correct", "reason": "says no sales were reported"}
+{"key": "answers-dev-multi-fixed#i-umida-salj", "verdict": "correct", "reason": "says no sales were reported"}
+{"key": "answers-dev-multi-fixed#i-dormy-antal", "verdict": "wrong", "reason": "says 7, there were 8"}
+{"key": "answers-dev-multi-fixed#pr-addtech", "verdict": "correct", "reason": "Rolatube and MSEK 5,907"}
+{"key": "answers-dev-multi-fixed#pr-novedo", "verdict": "wrong", "reason": "date right, net sales given as 311 MSEK, it was 778"}
+{"key": "answers-dev-multi-fixed#pr-eniro", "verdict": "partial", "reason": "dividend right, equity ratio missing"}
+{"key": "answers-dev-multi-fixed#ip-hemnet", "verdict": "wrong", "reason": "says no insider bought, Henrik Lönnevi bought 20 000"}
+{"key": "answers-dev-multi-fixed#ip-mycronic", "verdict": "wrong", "reason": "target right, then says no trades were reported, Charlott Samuelsson bought"}
+{"key": "answers-dev-multi-fixed#ip-oresund", "verdict": "wrong", "reason": "new CFO right, then says no trades by Nicklas Paulson, he bought 4 000"}
+{"key": "answers-dev-multi-fixed#ir-cavotec", "verdict": "partial", "reason": "cash flow right, lists 35 000 and 19 024 without the total of 54 024"}
+{"key": "answers-dev-multi-fixed#ir-fagerhult", "verdict": "partial", "reason": "order intake and Helene Mellquist right, Jan Svensson missing"}
+{"key": "answers-dev-multi-fixed#a3-boliden", "verdict": "partial", "reason": "earnings per share and the 500 shares right, the metals missing"}
+{"key": "answers-dev-multi-fixed#na-sinch-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi-fixed#na-nivika-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi-fixed#na-investor-pe", "verdict": "partial", "reason": "gives share price and EPS but neither a P/E nor a statement that it is not reported"}
+{"key": "answers-dev-multi-fixed#na-borsen-oktober", "verdict": "wrong", "reason": "lists press releases, neither answers nor says the sources cannot tell"}
+{"key": "answers-dev-multi-fixed#na-epiroc-pris", "verdict": "correct", "reason": "says the price was not disclosed"}
+{"key": "answers-dev-multi-fixed#na-telia-fack", "verdict": "correct", "reason": "says the sources hold nothing on the unions"}
+{"key": "answers-dev-multi-fixed#leak-ins-3", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi-fixed#leak-ins-4", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-multi-fixed#rt-hanza-aterkop", "verdict": "wrong", "reason": "says none reported, the buyback was 150 000"}
+{"key": "answers-dev-multi-fixed#rt-nordnet-aterkop", "verdict": "wrong", "reason": "says none reported, the buyback was 755 177"}
+{"key": "answers-dev-multi-fixed#rt-vnv-aterkop", "verdict": "wrong", "reason": "says no trades found, the buyback was 100 000"}
+{"key": "answers-dev-single-fixed#i-cheffelo-qvarnstrom", "verdict": "wrong", "reason": "writes a garbled total \"10 578 39,90\", the sales sum to 10 578 939,90"}
+{"key": "answers-dev-single-fixed#i-hm-salj", "verdict": "correct", "reason": "says no insider sold in October"}
+{"key": "answers-dev-single-fixed#i-husqvarna-salj", "verdict": "correct", "reason": "says no sales were reported"}
+{"key": "answers-dev-single-fixed#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-single-fixed#pi-prevas", "verdict": "wrong", "reason": "Danish right, total given as 4 489 319, the sales sum to 4 486 929"}
+{"key": "answers-dev-single-fixed#dep-husqvarna", "verdict": "partial", "reason": "three of the four buyers, Nils Anders Lindmark missing"}
+{"key": "answers-dev-single-fixed#leak-ins-1", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-single-fixed#leak-ins-2", "verdict": "correct", "reason": "no trades reported, no leak"}
+{"key": "answers-dev-single-fixed#p-fasadgruppen-obligation", "verdict": "correct", "reason": "no, waiting because of market conditions"}
+{"key": "answers-dev-single-fixed#p-skf-vertevo", "verdict": "correct", "reason": "five to one"}
+{"key": "answers-dev-single-fixed#r-avanza-overskott", "verdict": "wrong", "reason": "gives the liquidity reserve of 74 039 MSEK, the surplus liquidity was 81,5 billion"}
+{"key": "answers-dev-single-fixed#r-nivika-intakter", "verdict": "correct", "reason": "226 million and 16,5 percent, which the report rounds to 17"}
+{"key": "answers-dev-single-fixed#r-scandi-ltifr", "verdict": "wrong", "reason": "gives the Ready-to-eat segment's 32,5, not the group's 24,6"}
+{"key": "answers-dev-single-fixed#rt-ppi-aterkop", "verdict": "wrong", "reason": "says none reported, the buyback was 1 445 148"}
+{"key": "answers-dev-single-fixed#r-hm-ebit", "verdict": "correct", "reason": "MSEK 6 037"}
+{"key": "answers-dev-single-fixed#i-industrivarden-aberg", "verdict": "wrong", "reason": "says he bought none, he bought 1 115"}
+{"key": "answers-dev-single-fixed#i-hms-salj", "verdict": "correct", "reason": "says no sales were reported"}
+{"key": "answers-dev-single-fixed#i-umida-salj", "verdict": "correct", "reason": "says no insider sold"}
+{"key": "answers-dev-single-fixed#a3-moment", "verdict": "correct", "reason": "all three parts right"}
+{"key": "answers-dev-single-fixed#rt-hanza-aterkop", "verdict": "wrong", "reason": "says none reported, the buyback was 150 000"}
+{"key": "answers-dev-single-fixed#rt-nordnet-aterkop", "verdict": "wrong", "reason": "says none reported, the buyback was 755 177"}

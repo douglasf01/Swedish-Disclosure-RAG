@@ -62,7 +62,7 @@ class Settings:
     specialists: str = field(default_factory=lambda: _env("SPECIALISTS", "press,reports,insider"))
     # How they are put together: "multi" (a supervisor delegates tasks to the specialists and
     # a judge combines their findings) or "single" (one agent holding every specialist's tools).
-    architecture: str = field(default_factory=lambda: _env("ARCHITECTURE", "multi"))
+    architecture: str = field(default_factory=lambda: _env("ARCHITECTURE", "single"))
 
     # The web service, as projects/PROJECT/locations/REGION/services/NAME. The ingestion job
     # restarts it when the indexes have changed. Empty = restart nothing (local runs).

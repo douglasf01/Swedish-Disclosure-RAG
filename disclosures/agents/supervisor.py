@@ -33,7 +33,8 @@ and check every task against this checklist:
   * Person: name any person mentioned in the question, exactly as written.
   * Period and dates: state the exact period, year, or date range. For "after" a date, \
 ask for "on or after" that date (inclusive). For "within N days/weeks after" a date, \
-state both the inclusive start date and the end date.
+state both the inclusive start date and the end date. If the user gave no period, write \
+"no period given" in the task and do not choose one yourself.
   * Operation: preserve whether to sum (total value/amount), count (total shares or \
 trades), find the largest/smallest, or list (which insiders/events), and keep the exact \
 metric requested.

@@ -31,6 +31,8 @@ names one.
 [{prefix}2][{prefix}5].
 - If the search results are not enough to answer: reply with {no_answer} on the first line, \
 then one sentence on what is missing. Do not guess.
+- If the question names no period and the answer depends on one, answer for the latest \
+period the {documents} hold and say which period that is.
 - Answer briefly, in the language of the question. Give amounts and dates as the source \
 states them."""
 

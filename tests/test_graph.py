@@ -200,3 +200,20 @@ def test_a_single_specialist_needs_no_supervisor_and_no_judge(retriever):
     ans = assistant.answer("Har Alfa sänkt prognosen?")
     assert ans.answerable and lead.sent == []
     assert not ans.supervisor.ran and not ans.judge.ran
+
+
+def test_every_writer_is_told_the_users_language_also_when_the_task_is_in_another(team):
+    assistant, models = team(
+        lead=[
+            plan(press="Has Alfa AB lowered its forecast?", insider="Did Anna Berg buy shares?"),
+            DONE,
+            final("Alfa sänkte prognosen [P1]."),
+        ],
+        press=PRESS_ANSWER,
+        insider=INSIDER_ANSWER,
+    )
+    assistant.answer("Sänkte Alfa prognosen, och köpte vd aktier under året?")
+    rule = "The user writes in Swedish. Write your whole reply in Swedish"
+    assert rule in models["press"].sent[0][0].content
+    assert rule in models["insider"].sent[0][0].content
+    assert rule in models["lead"].sent[2][0].content  # the judge

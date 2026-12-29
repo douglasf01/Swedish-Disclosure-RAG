@@ -26,7 +26,8 @@ from langchain_core.language_models import BaseChatModel
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
-from .base import Finding, Source, Specialist, Usage, today
+from .base import Finding, Source, Specialist, Usage, in_language, spoken, today
+from .followup import Turn, standalone
 from .judge import Judge, Verdict
 from .supervisor import Assignment, Supervisor
 
@@ -48,6 +49,7 @@ def timed(started: float) -> int:
 class State(TypedDict, total=False):
     question: str
     as_of: str | None
+    tongue: str | None  # the user's language, "sv" or "en", when it could be told
     assignments: list[Assignment]  # the round about to run: the plan, then the follow-ups
     reviewed: bool  # the supervisor has read the first round's findings
     # Written by several nodes in the same step, so new values are appended, not assigned.
@@ -63,6 +65,7 @@ class Task(TypedDict):
 
     question: str
     as_of: str | None
+    tongue: str | None
 
 
 @dataclass
@@ -77,6 +80,7 @@ class Answer:
     team: list[str] = field(default_factory=list)  # every specialist the supervisor could ask
     supervisor: Step = field(default_factory=lambda: Step(ran=False))
     judge: Step = field(default_factory=lambda: Step(ran=False))
+    question: str = ""  # what was answered: a follow-up is rewritten to stand on its own
 
 
 class MultiAgent:
@@ -89,6 +93,7 @@ class MultiAgent:
 
     def __init__(self, specialists: list[Specialist], model: BaseChatModel) -> None:
         self.specialists = {s.name: s for s in specialists}
+        self.model = model
         self.supervisor = Supervisor(model, self.specialists)
         self.judge = Judge(model)
         self.graph = self._build()
@@ -142,37 +147,49 @@ class MultiAgent:
         if not state["assignments"]:
             return "judge"
         return [
-            Send(a.specialist, Task(question=a.question, as_of=state["as_of"]))
+            Send(
+                a.specialist,
+                Task(question=a.question, as_of=state["as_of"], tongue=state.get("tongue")),
+            )
             for a in state["assignments"]
         ]
 
     @staticmethod
     def _consult(specialist: Specialist):
         def node(task: Task) -> dict:
-            finding = specialist.run(task["question"], task["as_of"])
+            # The user's language, not the task's: the supervisor may write a task in English.
+            finding = specialist.run(task["question"], task["as_of"], task["tongue"])
             return {"findings": [finding], "usage": [finding.usage]}
 
         return node
 
     def _rule(self, state: State) -> dict:
         started = time.monotonic()
-        verdict = self.judge.rule(state["question"], today(state["as_of"]), state["findings"])
+        verdict = self.judge.rule(
+            state["question"], today(state["as_of"]), state["findings"], state.get("tongue")
+        )
         u = verdict.usage
         step = Step(verdict.combined, timed(started), u.tokens_in, u.tokens_out)
         return {"verdict": verdict, "usage": [verdict.usage], "judging": step}
 
-    def answer(self, question: str, as_of: str | None = None) -> Answer:
+    def answer(
+        self, question: str, as_of: str | None = None, history: list[Turn] | None = None
+    ) -> Answer:
         started = time.monotonic()
-        state = self.graph.invoke({"question": question, "as_of": as_of})
+        asked = question
+        question, rewrite = standalone(self.model, history, question)
+        state = self.graph.invoke(
+            {"question": question, "as_of": as_of, "tongue": spoken(asked, question)}
+        )
         verdict: Verdict = state["verdict"]
         steps = state["supervising"]
         return Answer(
-            text=verdict.text,
+            text=in_language(verdict.text, asked, question),
             answerable=verdict.answerable,
             citations=verdict.citations,
             findings=state["findings"],
-            tokens_in=sum(u.tokens_in for u in state["usage"]),
-            tokens_out=sum(u.tokens_out for u in state["usage"]),
+            tokens_in=rewrite.tokens_in + sum(u.tokens_in for u in state["usage"]),
+            tokens_out=rewrite.tokens_out + sum(u.tokens_out for u in state["usage"]),
             latency_ms=timed(started),
             team=list(self.specialists),
             supervisor=Step(
@@ -182,4 +199,5 @@ class MultiAgent:
                 sum(s.tokens_out for s in steps),
             ),
             judge=state["judging"],
+            question=question,
         )

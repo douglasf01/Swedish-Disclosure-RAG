@@ -104,3 +104,14 @@ def test_bigquery_load_replaces_the_table_with_typed_rows():
     assert rows[0]["correction"] is False and rows[0]["transaction_date"] is None
     assert config.write_disposition == "WRITE_TRUNCATE"
     assert {f.name: f.field_type for f in config.schema}["published"] == "TIMESTAMP"
+
+
+def test_lower_and_like_ignore_case_for_swedish_letters_too(warehouse):
+    sql = (
+        "SELECT LOWER('Åberg') AS low, UPPER('öst') AS up, 'Karl Gunnar Åberg' LIKE '%åberg' AS hit, "
+        "'Åberg' LIKE 'å_erg' AS one, 'Berg' LIKE '%åberg%' AS miss, '50%' LIKE '50!%' ESCAPE '!' AS esc "
+        "FROM trades LIMIT 1"
+    )
+    assert warehouse.query(sql) == [
+        {"low": "åberg", "up": "ÖST", "hit": 1, "one": 1, "miss": 0, "esc": 1}
+    ]

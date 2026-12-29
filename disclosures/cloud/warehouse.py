@@ -93,8 +93,34 @@ def _only_trades(action: int, table: str | None, *_) -> int:
     return sqlite3.SQLITE_OK
 
 
+def _lower(value):
+    return value.lower() if isinstance(value, str) else value
+
+
+def _upper(value):
+    return value.upper() if isinstance(value, str) else value
+
+
+def _like(pattern, value, escape=None):
+    """LIKE that ignores case for every letter, as SQLite's own does for a to z only."""
+    if pattern is None or value is None:
+        return None
+    parts, chars = [], iter(str(pattern))
+    for ch in chars:
+        if escape and ch == escape:
+            parts.append(re.escape(next(chars, "")))
+        else:
+            parts.append({"%": ".*", "_": "."}.get(ch, re.escape(ch)))
+    return re.fullmatch("".join(parts), str(value), re.IGNORECASE | re.DOTALL) is not None
+
+
 class SqliteWarehouse:
-    """Queries the insider-trade table of the local SQLite store, read-only."""
+    """Queries the insider-trade table of the local SQLite store, read-only.
+
+    SQLite's LOWER, UPPER and LIKE know the letters a to z only, so LOWER('Åberg') stays
+    'Åberg' and never matches '%åberg%'. BigQuery handles every letter. The three are
+    replaced here, so that a query finds the same rows in both.
+    """
 
     dialect = "SQLite"
 
@@ -113,6 +139,10 @@ class SqliteWarehouse:
         # A new read-only connection per query: cheap, and safe to call from several threads.
         con = sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True)
         con.row_factory = sqlite3.Row
+        con.create_function("lower", 1, _lower, deterministic=True)
+        con.create_function("upper", 1, _upper, deterministic=True)
+        con.create_function("like", 2, _like, deterministic=True)
+        con.create_function("like", 3, _like, deterministic=True)
         con.set_authorizer(_only_trades)
         try:
             rows = con.execute(scoped, (until or NO_CUTOFF,)).fetchmany(MAX_ROWS + 1)

@@ -40,6 +40,8 @@ brackets, for example [{prefix}1].
 reported, and cite that result.
 - Reply with {no_answer} on the first line, then one sentence on what is missing, only when \
 the table cannot hold what is asked (for example the reason for a trade). Do not guess.
+- If the question names no period, answer for all trades in the table and say so, for \
+example "among all trades reported up to {today}".
 - Answer briefly, in the language of the question."""
 
 

@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from .base import NO_ANSWER, REFUSAL, Finding, Source, Usage, check_citations
+from .base import NO_ANSWER, REFUSAL, Finding, Source, Usage, check_citations, reply_rule
 
 PROMPT = """You are the editor of an analyst assistant for companies listed on Nasdaq \
 Stockholm. Today's date is {today}. Specialists have each answered part of a user's \
@@ -35,6 +35,7 @@ question open, tell the user which part the sources did not cover. That sentence
 source id.
 - If the findings together do not answer any part of the question: reply with {no_answer} \
 on the first line, then one sentence on what is missing.
+- Keep what a finding says about the period it covers.
 - Answer briefly, in the language of the question."""
 
 
@@ -63,7 +64,9 @@ class Judge:
     def __init__(self, model: BaseChatModel) -> None:
         self.model = model
 
-    def rule(self, question: str, today: str, findings: list[Finding]) -> Verdict:
+    def rule(
+        self, question: str, today: str, findings: list[Finding], tongue: str | None = None
+    ) -> Verdict:
         answered = [f for f in findings if f.answerable]
         if not answered:
             # A single specialist's own explanation of what is missing is worth passing on.
@@ -74,7 +77,7 @@ class Judge:
         briefs = "\n\n---\n\n".join(_brief(f) for f in findings)
         reply = self.model.invoke(
             [
-                SystemMessage(PROMPT.format(today=today, no_answer=NO_ANSWER)),
+                SystemMessage(PROMPT.format(today=today, no_answer=NO_ANSWER) + reply_rule(tongue)),
                 HumanMessage(f"Question: {question}\n\n{briefs}"),
             ]
         )

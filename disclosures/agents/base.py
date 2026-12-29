@@ -25,6 +25,136 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, Tool
 MAX_STEPS = 5  # rounds of tool calls before a specialist has to answer
 NO_ANSWER = "NO_ANSWER"
 REFUSAL = "I could not find support for an answer in the sources."
+REFUSAL_SV = "Jag hittade inget stöd för ett svar i källorna."
+SWEDISH = frozenset(
+    [
+        "och",
+        "att",
+        "det",
+        "som",
+        "är",
+        "för",
+        "med",
+        "inte",
+        "har",
+        "den",
+        "av",
+        "på",
+        "till",
+        "vid",
+        "eller",
+        "hur",
+        "vad",
+        "vem",
+        "när",
+        "var",
+        "många",
+        "mycket",
+        "inga",
+        "enligt",
+        "under",
+        "efter",
+        "från",
+        "finns",
+        "ingen",
+        "några",
+        "aktier",
+        "köpte",
+        "sålde",
+        "vilket",
+        "vilken",
+        "vilka",
+        "ett",
+        "om",
+    ]
+)
+ENGLISH = frozenset(
+    [
+        "the",
+        "and",
+        "of",
+        "to",
+        "is",
+        "was",
+        "for",
+        "that",
+        "not",
+        "has",
+        "have",
+        "with",
+        "what",
+        "how",
+        "who",
+        "when",
+        "did",
+        "does",
+        "were",
+        "which",
+        "many",
+        "much",
+        "during",
+        "after",
+        "from",
+        "are",
+        "there",
+        "been",
+        "any",
+        "this",
+        "shares",
+        "bought",
+        "sold",
+    ]
+)
+
+
+def language(text: str) -> str | None:
+    """ "sv" or "en" by the common words of each, None when the text is too short to tell."""
+    # Each word once: an English title in a Swedish question repeats "the" and "of".
+    words = set(re.findall(r"[A-Za-zÅÄÖåäö]+", text))
+    lower = {w.lower() for w in words}
+    # å, ä and ö mark a Swedish word, but not in a capitalised one, which is often a name
+    # (Åberg, Industrivärden) and stands the same in an English sentence.
+    marked = {w for w in words if w.islower() and set(w) & set("åäö")}
+    sv = len((lower & SWEDISH) | marked)
+    en = len(lower & ENGLISH)
+    if sv + en < 2 or sv == en:
+        return None
+    return "sv" if sv > en else "en"
+
+
+def in_language(text: str, *asked: str) -> str:
+    """The fixed refusal in Swedish when the user wrote Swedish. Any other text as it is.
+
+    The models answer in the language of the question. The refusal is not written by a
+    model, so it is matched here. `asked` is the user's message and then the question it
+    was rewritten to, which settles it when the message is too short to tell.
+    """
+    if text != REFUSAL:
+        return text
+    return REFUSAL_SV if spoken(*asked) == "sv" else REFUSAL
+
+
+def spoken(*asked: str) -> str | None:
+    """The language of the first of `asked` that is long enough to tell, "sv" or "en"."""
+    return next((found for a in asked if (found := language(a))), None)
+
+
+def reply_rule(tongue: str | None) -> str:
+    """One more rule for a system prompt: the language to reply in, named outright.
+
+    "In the language of the question" is not enough for a small model: it replies in
+    Swedish to an English question about Swedish documents, and says what is missing in
+    English. Nothing is added when the language could not be told.
+    """
+    name = {"sv": "Swedish", "en": "English"}.get(tongue or "")
+    if not name:
+        return ""
+    return (
+        f"\n- The user writes in {name}. Write your whole reply in {name}, also when you say "
+        "what is missing."
+    )
+
+
 CITATION = re.compile(r"\[([A-Z]\d+(?:\s*,\s*[A-Z]\d+)*)\]")  # [P1] or [P1, R3]
 
 
@@ -199,11 +329,13 @@ class Specialist:
         """Run one tool call. Whatever it returns to the model must be registered in `sources`."""
         raise NotImplementedError
 
-    def run(self, question: str, as_of: str | None = None) -> Finding:
+    def run(self, question: str, as_of: str | None = None, tongue: str | None = None) -> Finding:
+        """Answer `question`. `tongue` is the user's language, when it is known."""
         started = time.monotonic()
         sources = self.sources()
         finding = Finding(self.name, question, text="", answerable=False)
-        messages = [SystemMessage(self.system_prompt(today(as_of))), HumanMessage(question)]
+        system = self.system_prompt(today(as_of)) + reply_rule(tongue or language(question))
+        messages = [SystemMessage(system), HumanMessage(question)]
 
         reply = self.model.invoke(messages)
         for _ in range(self.max_steps):

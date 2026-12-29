@@ -67,5 +67,5 @@ def build_assistant(cfg: Settings, retrievers: dict[str, Retriever]) -> MultiAge
     if not specialists:
         raise RuntimeError("no specialist could be built. Check SPECIALISTS and the indexes")
     if cfg.architecture == "single":
-        return Direct(SingleAgent(specialists, model), [s.name for s in specialists])
+        return Direct(SingleAgent(specialists, model), [s.name for s in specialists], model)
     return MultiAgent(specialists, model)

@@ -6,6 +6,7 @@ import pytest
 
 from disclosures.agents import (
     REFUSAL,
+    REFUSAL_SV,
     Direct,
     InsiderSpecialist,
     PressSpecialist,
@@ -24,7 +25,7 @@ def single(retriever, warehouse):
     def make(*replies):
         model = ScriptedModel(*replies)
         parts = [PressSpecialist(retriever, model), InsiderSpecialist(warehouse, model)]
-        return Direct(SingleAgent(parts, model), ["press", "insider"]), model
+        return Direct(SingleAgent(parts, model), ["press", "insider"], model), model
 
     return make
 
@@ -66,7 +67,18 @@ def test_one_agent_gets_an_error_for_a_tool_it_does_not_have(single):
     assistant, _ = single(tool_call("reports_search", query="x"), final("Inget [P1]."))
     ans = assistant.answer("Vad står i rapporten?")
     assert ans.findings[0].tool_calls[0]["result"].startswith("error: unknown tool")
-    assert not ans.answerable and ans.text == REFUSAL
+    assert not ans.answerable and ans.text == REFUSAL_SV  # refused in the user's language
+
+
+def test_the_fixed_refusal_follows_the_language_of_the_user():
+    from disclosures.agents.base import in_language
+
+    assert in_language(REFUSAL, "Vad var omsättningen under kvartalet?") == REFUSAL_SV
+    assert in_language(REFUSAL, "What were the net sales in the quarter?") == REFUSAL
+    # A follow-up too short to tell is settled by the question it was rewritten to.
+    assert in_language(REFUSAL, "Och 2025?", "Vad var omsättningen under 2025?") == REFUSAL_SV
+    assert in_language(REFUSAL, "Och 2025?") == REFUSAL
+    assert in_language("Den var 5 [R1].", "Vad var den?") == "Den var 5 [R1]."
 
 
 class LastFirst:
@@ -105,3 +117,49 @@ def test_azure_openai_is_one_more_provider_behind_the_same_interface():
     assert hasattr(model, "bind_tools") and hasattr(model, "with_structured_output")
     with pytest.raises(ValueError):
         chat_model(replace(cfg, azure_endpoint=""))
+
+
+def test_a_rewrite_that_is_empty_or_too_long_falls_back_to_the_users_words():
+    from disclosures.agents.followup import Turn, standalone
+
+    earlier = [Turn("Vad köper Beta?", "Gamma [P1].")]
+    for reply in ("", "x" * 501):
+        model = ScriptedModel(final(reply))
+        assert standalone(model, earlier, "Och priset?")[0] == "Och priset?"
+    model = ScriptedModel()
+    assert standalone(model, [], "Vad köper Beta?")[0] == "Vad köper Beta?" and not model.sent
+
+
+def test_the_rewrite_reads_only_the_latest_turns_and_the_start_of_each_answer():
+    from disclosures.agents.followup import MAX_ANSWER, MAX_TURNS, Turn, standalone
+
+    earlier = [Turn(f"fråga {i}", "a" * 5000) for i in range(10)]
+    model = ScriptedModel(final("Vad är priset?"))
+    question, usage = standalone(model, earlier, "Och priset?")
+    sent = model.sent[0][-1].content
+    assert question == "Vad är priset?" and (usage.tokens_in, usage.tokens_out) == (300, 40)
+    assert "fråga 3" not in sent and "fråga 4" in sent and MAX_TURNS == 6
+    assert "a" * (MAX_ANSWER + 1) not in sent
+
+
+def test_the_language_of_a_question_is_told_by_its_words_not_by_the_names_in_it():
+    from disclosures.agents.base import language, reply_rule
+
+    assert language("Hur många aktier köpte Karl Åberg under oktober?") == "sv"
+    assert language("Karl Åberg bought 1 115 shares in Industrivärden during October.") == "en"
+    assert language("Och 2025?") is None
+    assert language("Vilket nummer är expansionen The Wolves of the North för The Lord?") == "sv"
+    assert "in English" in reply_rule("en") and reply_rule(None) == ""
+
+
+def test_one_agent_is_told_the_users_language_from_the_message_before_the_rewrite(single):
+    from disclosures.agents import Turn
+
+    assistant, model = single(
+        final("What were the net sales of Alfa in 2025?"),  # the rewrite, in English
+        tool_call("press_search", query="nettoomsättning"),
+        final("Den var 5 [P1]."),
+    )
+    earlier = [Turn("Vad var omsättningen för Alfa under 2026?", "Den var 4 [P1].")]
+    assistant.answer("Och vad var den under året innan dess?", history=earlier)
+    assert "The user writes in Swedish" in model.sent[1][0].content
