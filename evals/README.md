@@ -128,7 +128,7 @@ LLM_PROVIDER=google uv run python -m evals.answers --architecture single  # the 
 
 An answer is saved as soon as it is finished, so a run that stops half way continues with
 `--resume`. Every setup was run three times, because one run says little: two runs of the
-same setup give different verdicts on 32 to 67 of the 340 questions. The first run of a
+same setup give different verdicts on 30 to 67 of the 340 questions. The first run of a
 setup is in `results/claude-haiku-5-5/`, the second and third in its `repeat/` and
 `repeat2/` folders.
 
@@ -212,21 +212,65 @@ What the numbers say:
 ## Reranking
 
 With `--search-mode hybrid+rerank` a reranking model (`BAAI/bge-reranker-v2-m3`, on the
-laptop's CPU) reorders the passages of every search before the agent sees them. These
-runs are not all made yet. So far `single` has been run twice with the reranker, on 29 and
-30 December, on the same 340 dev questions:
+laptop's CPU) reorders the passages of every search before the agent sees them. Under
+"Search alone" it puts the right document first far more often. Whether the answers get
+better was measured on the 340 dev questions on 29 and 30 December, with three runs of
+`single` and one run of `multi`, against the three runs of each without it under "Dev
+results". `multi` got one run because a run takes an hour and a half on the laptop. 286
+answers of the four runs were graded by hand.
 
-| Setup | Right of 340 | Mean | Median seconds | Cents per question |
+| Setup | Right of 340, per run | Mean | Median seconds | Cents per question |
 |---|---|---|---|---|
 | `single` | 291, 276, 287 | 284.7 | 3.0 | 0.15 |
-| `single` with the reranker | 287, 304 (two runs so far) | 295.5 | 19 | 0.14 |
+| `single` with the reranker | 287, 304, 288 | 293.0 | 18.3 | 0.14 |
+| `multi` | 278, 281, 286 | 281.7 | 8.1 | 0.31 |
+| `multi` with the reranker | 282 | 282 | 29.3 | 0.30 |
 
-- **No conclusion yet.** The first run with the reranker lies inside the spread of the
-  runs without it and the second lies above all of them. Two runs with the reranker
-  differ on 41 verdicts, as many as two runs without. The third run of `single` and a
-  run of `multi` are being made, and this section is rewritten when they are graded.
-- **It is slow without a GPU.** The median answer took about 19 seconds against 3.0,
-  nearly all of it the reranking model on the CPU.
+For `single`, counted per question in how many of the three runs it was answered right, 46
+questions were right in more runs with the reranker and 34 in fewer (sign test p = 0.22).
+Two runs with the reranker differ on 30 to 41 verdicts, and a run with it differs from a
+run without it on 43 to 52. For `multi`, the run with the reranker against the first run
+without it has 40 questions better and 36 worse (p = 0.73).
+
+Right answers of `single` by category, summed over the three runs:
+
+| Category | Answers | Without | With the reranker |
+|---|---|---|---|
+| press | 192 | 179 | 184 |
+| reports | 192 | 151 | 160 |
+| insider | 168 | 145 | 146 |
+| press+reports | 60 | 41 | 49 |
+| insider+press | 96 | 87 | 85 |
+| insider+reports | 84 | 58 | 66 |
+| all-three | 36 | 29 | 30 |
+| routing-trap | 48 | 21 | 18 |
+| no-answer | 96 | 95 | 93 |
+| leak | 48 | 48 | 48 |
+
+- **`single` gains 8 questions on average, which these runs cannot tell from chance.** That
+  is 2.4 percentage points. Two of the three runs with the reranker lie inside the spread of
+  the runs without it, and the third, 304, is the best run of any setup.
+- **The gain sits where a figure has to be found in a report.** The three categories that
+  need a report went from 250 right of 336 to 275. Of the 876 answers to questions that
+  have an answer, 63 were wrong without the reranker and 39 with it, while the partly
+  right (68 and 66) and the refusals (34 and 33) stayed the same. That fits the search
+  table, where reranking raises how often the right report passage comes first from 0.70
+  to 0.94.
+- **`multi` does not gain.** Its run with the reranker was right on 282, inside the 278 to
+  286 of the runs without it. In the three categories that need a report it was right on
+  80 of 112, against 82, 78 and 83 without. Of its 292 answers to questions that have an
+  answer 234 were correct, 24 partly right, 11 wrong and 23 refusals, against 234, 19, 11
+  and 28 on average without. One run cannot show a difference of a few questions, so this
+  rules out a large gain and nothing more.
+- **It does nothing for the questions that fail for another reason.** Routing traps stay
+  the weak category (21 and 18 right of 48), since the agent still looks in the wrong
+  source, and sums added up wrong are as common (14 answers without and 21 with).
+- **It is slow without a GPU.** The median answer of `single` took 18 to 21 seconds against
+  3.0, and of `multi` 29 seconds against 8.1, nearly all of it the reranking model on the
+  CPU. The model cost is the same.
+- No answer cited a document from after its question's date. The string rule flagged
+  `leak-ins-1` in all three runs of `single`, the same false alarm as under "The knowledge
+  graph".
 
 ## Holdout
 
@@ -484,14 +528,14 @@ rules passed, and what it doubts is graded by hand. The model that screens is Cl
 doubted the 7 that Sonnet doubted and one more, and both models called 11 answers with a
 planted wrong figure wrong and the same 11 answers untouched right
 (`screen-check-claude-sonnet-5-6.json` and `screen-check-claude-haiku-5-5.json` in the
-results folder). The table counts the fourteen dev runs graded so far.
+results folder). The table counts the sixteen dev runs.
 
 | | Answers |
 |---|---|
-| Passed by the rules and screened | 3 422 |
-| Doubted by the screen | 162 |
-| Of those, not right when read by hand | 93 |
-| Of those, right after all | 69 |
+| Passed by the rules and screened | 3 898 |
+| Doubted by the screen | 189 |
+| Of those, not right when read by hand | 110 |
+| Of those, right after all | 79 |
 
 So about 3 in 100 answers that the rules passed were not right, about 7 in a
 run of 340 questions. `single` had more of them than `multi`, which is why the gap between

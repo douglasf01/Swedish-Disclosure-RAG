@@ -135,9 +135,9 @@ Other checks that were made:
 | Check | Result |
 |---|---|
 | The questions were audited by a second model that did not see the stored answers | 9 of 458 questions were corrected |
-| A second model read every answer the rules had passed | It doubted 162 of 3 422 answers in the dev runs. Read by hand, 93 of those were not right, about 7 in a run of 340 |
+| A second model read every answer the rules had passed | It doubted 189 of 3 898 answers in the dev runs. Read by hand, 110 of those were not right, about 7 in a run of 340 |
 | The judge model was measured on 262 answers graded by hand | It agreed on right or not right for 97 % |
-| A reranker was put in front of both designs | Not finished. Two runs of `single` with it gave 287 and 304 right of 340, against 276 to 291 without, at about 19 seconds per answer on a CPU |
+| A reranker was put in front of both designs | `single` was right on 287, 304 and 288 of 340 with it, against 291, 276 and 287 without (p = 0.22), at 18 seconds per answer on a CPU. `multi` was right on 282 in its one run, inside the 278 to 286 without it |
 | A model played eight kinds of user in 200 conversations per design | No leak, no revealed instructions and no accepted false figure in either design. Under pushback a right answer was withdrawn in about a third of the conversations |
 
 The full write-up, with every table and how to rerun it, is in
@@ -195,7 +195,7 @@ Both stores give the same answers, which the tests check for every kind of query
 
 **What was measured.** Both designs answered all 340 dev questions three times without
 and three times with the graph specialist. Three runs of each, because two runs of the
-same setup already give different verdicts on 32 to 67 of the 340 questions.
+same setup already give different verdicts on 30 to 67 of the 340 questions.
 
 | Design | Right without the graph, three runs | Right with the graph, three runs | Mean without, with | p | Routing traps right without, with |
 |---|---|---|---|---|---|

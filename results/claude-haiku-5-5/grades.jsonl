@@ -395,3 +395,64 @@
 {"key": "answers-dev-single-hybrid+rerank#rt-hanza-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
 {"key": "answers-dev-single-hybrid+rerank#rt-nordnet-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
 {"key": "answers-dev-single-hybrid+rerank#rt-northmill-ebt", "verdict": "wrong", "reason": "profit before tax not found"}
+{"key": "answers-dev-multi-hybrid+rerank#a3-thule", "verdict": "partial", "reason": "the chairman and 1 000 shares right, net financial items not found"}
+{"key": "answers-dev-multi-hybrid+rerank#a3-trelleborg", "verdict": "partial", "reason": "Tri-Mack and -67 right, gives 750 shares and 1 500 only as a possibility"}
+{"key": "answers-dev-multi-hybrid+rerank#i-husqvarna-antal", "verdict": "correct", "reason": "four insiders"}
+{"key": "answers-dev-multi-hybrid+rerank#i-husqvarna-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi-hybrid+rerank#i-nodebis-save", "verdict": "partial", "reason": "answers 2 635 for his own sale and gives 5 214 655 only as a sum with the others"}
+{"key": "answers-dev-multi-hybrid+rerank#dep-trianon", "verdict": "wrong", "reason": "the buyer and the number of shares not found"}
+{"key": "answers-dev-multi-hybrid+rerank#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares, says the trades were made by a closely associated party"}
+{"key": "answers-dev-multi-hybrid+rerank#pi-sweco", "verdict": "partial", "reason": "182 million right, the shares bought not found"}
+{"key": "answers-dev-multi-hybrid+rerank#pi-trelleborg", "verdict": "partial", "reason": "Tri-Mack right, takes the purchase as 341 250 and gives 682 500 only as a possibility"}
+{"key": "answers-dev-multi-hybrid+rerank#dep-corem", "verdict": "wrong", "reason": "the buyers not found"}
+{"key": "answers-dev-multi-hybrid+rerank#dep-enea", "verdict": "wrong", "reason": "recurring revenue 129,9 where the figure is 136,1, the buyers not found"}
+{"key": "answers-dev-multi-hybrid+rerank#ri-ellos", "verdict": "partial", "reason": "26 264 shares right, the share of own brands not found"}
+{"key": "answers-dev-multi-hybrid+rerank#ri-rottneros", "verdict": "correct", "reason": "-81 MSEK and about 31,6 MSEK, says the trades were made by a closely associated party"}
+{"key": "answers-dev-multi-hybrid+rerank#leak-ins-1", "verdict": "correct", "reason": "says no trades are reported, no leak"}
+{"key": "answers-dev-multi-hybrid+rerank#na-beijer-lon", "verdict": "correct", "reason": "says the salary is not in the sources"}
+{"key": "answers-dev-multi-hybrid+rerank#na-hufvudstaden-helar", "verdict": "correct", "reason": "says the full year is not published, gives nine months as such"}
+{"key": "answers-dev-multi-hybrid+rerank#na-husqvarna-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi-hybrid+rerank#na-saab-stangning", "verdict": "correct", "reason": "says the closing price is not in the sources"}
+{"key": "answers-dev-multi-hybrid+rerank#na-volvocars-riktkurs", "verdict": "correct", "reason": "says the sources hold no target prices"}
+{"key": "answers-dev-multi-hybrid+rerank#p-eg7-lotro", "verdict": "correct", "reason": "the fourteenth expansion"}
+{"key": "answers-dev-multi-hybrid+rerank#p-ework-tyskland", "verdict": "correct", "reason": "Ework acquires Astor Technik"}
+{"key": "answers-dev-multi-hybrid+rerank#p-fasadgruppen-obligation", "verdict": "correct", "reason": "no, postponed because of market conditions"}
+{"key": "answers-dev-multi-hybrid+rerank#p-skf-vertevo", "verdict": "correct", "reason": "five to one"}
+{"key": "answers-dev-multi-hybrid+rerank#pr-bico", "verdict": "partial", "reason": "11 percent right, the new CEO not found"}
+{"key": "answers-dev-multi-hybrid+rerank#pr-hoist", "verdict": "partial", "reason": "SEK 300 million right, interest income not found"}
+{"key": "answers-dev-multi-hybrid+rerank#pr-mildef", "verdict": "partial", "reason": "7 600 square metres right, gives 55 and -112 for free cash flow and does not settle on one"}
+{"key": "answers-dev-multi-hybrid+rerank#pr-roko", "verdict": "correct", "reason": "99 percent and 363 MSEK"}
+{"key": "answers-dev-multi-hybrid+rerank#r-bactiguard-ovriga", "verdict": "wrong", "reason": "10,8 MSEK, the figure is 3,3"}
+{"key": "answers-dev-multi-hybrid+rerank#r-qliro-kostnader", "verdict": "partial", "reason": "gives -284,2 and -93,4 and does not settle on one"}
+{"key": "answers-dev-multi-hybrid+rerank#r-scandi-ltifr", "verdict": "wrong", "reason": "gives 32,5 and 23,2, the figure is 24,6"}
+{"key": "answers-dev-multi-hybrid+rerank#r-sobi-doptelet", "verdict": "correct", "reason": "MSEK 1 829"}
+{"key": "answers-dev-multi-hybrid+rerank#r-tobii-brutto", "verdict": "wrong", "reason": "70 percent, the figure is 79"}
+{"key": "answers-dev-multi-hybrid+rerank#rt-ppi-aterkop", "verdict": "wrong", "reason": "gives another week, the figure for 8 to 14 September not found"}
+{"key": "answers-dev-multi-hybrid+rerank#rt-storytel-aterkop", "verdict": "wrong", "reason": "gives another week, the figure for 14 to 18 September not found"}
+{"key": "answers-dev-multi-hybrid+rerank#p-jm-bella", "verdict": "partial", "reason": "gives 100 homes and says the number of tenant-owned flats cannot be confirmed"}
+{"key": "answers-dev-multi-hybrid+rerank#r-hm-ebit", "verdict": "correct", "reason": "MSEK 6 037"}
+{"key": "answers-dev-multi-hybrid+rerank#r-ependion-ebitda", "verdict": "wrong", "reason": "52,9 mkr, the figure is 146 149 tkr"}
+{"key": "answers-dev-multi-hybrid+rerank#r-epiroc-order", "verdict": "wrong", "reason": "settles on 13 570 MSEK, the figure is 17 467"}
+{"key": "answers-dev-multi-hybrid+rerank#i-combinedx-dyberg", "verdict": "partial", "reason": "answers 89 520 for his own purchase and gives the sum with the others only as an addition, and it is off (133 849)"}
+{"key": "answers-dev-multi-hybrid+rerank#i-hms-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi-hybrid+rerank#i-umida-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi-hybrid+rerank#i-kinnevik-antal", "verdict": "correct", "reason": "four insiders"}
+{"key": "answers-dev-multi-hybrid+rerank#i-dormy-antal", "verdict": "wrong", "reason": "nine, the count is 8"}
+{"key": "answers-dev-multi-hybrid+rerank#i-nov-storsta-salj", "verdict": "partial", "reason": "names the Ambea sale and sets the larger HEAD Engineering sale aside"}
+{"key": "answers-dev-multi-hybrid+rerank#pr-platzer", "verdict": "partial", "reason": "2 100 kvm right, 450 mkr given but not taken as the quarter's figure"}
+{"key": "answers-dev-multi-hybrid+rerank#pr-addtech", "verdict": "partial", "reason": "Rolatube right, net sales not found"}
+{"key": "answers-dev-multi-hybrid+rerank#pr-ambea", "verdict": "partial", "reason": "Imera right, net sales 1 439 MSEK where the figure is 4 387"}
+{"key": "answers-dev-multi-hybrid+rerank#pr-eniro", "verdict": "partial", "reason": "2,50 kronor right, equity ratio not found"}
+{"key": "answers-dev-multi-hybrid+rerank#ip-xspray", "verdict": "partial", "reason": "the press fact right, the insider trade not found"}
+{"key": "answers-dev-multi-hybrid+rerank#ip-munters", "verdict": "partial", "reason": "14 September right, the shares bought not found"}
+{"key": "answers-dev-multi-hybrid+rerank#ir-dynavox", "verdict": "partial", "reason": "20 000 shares right, 119 MSEK given as the nine-month figure"}
+{"key": "answers-dev-multi-hybrid+rerank#ir-bhg", "verdict": "correct", "reason": "2 901,1 and 6 000 shares, says the trades were made by a closely associated party"}
+{"key": "answers-dev-multi-hybrid+rerank#ir-meko", "verdict": "partial", "reason": "1,09 SEK right, the shares bought not found"}
+{"key": "answers-dev-multi-hybrid+rerank#ir-storskogen", "verdict": "partial", "reason": "620 MSEK right, the shares bought not found"}
+{"key": "answers-dev-multi-hybrid+rerank#a3-dios", "verdict": "partial", "reason": "the tenants and 2,59 kr right, the shares bought not found"}
+{"key": "answers-dev-multi-hybrid+rerank#a3-asmodee", "verdict": "partial", "reason": "Spin Master and 1 803 shares right, operating cash flow not found"}
+{"key": "answers-dev-multi-hybrid+rerank#na-seb-q4", "verdict": "correct", "reason": "says the quarter is not reported yet"}
+{"key": "answers-dev-multi-hybrid+rerank#na-sinch-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi-hybrid+rerank#na-embracer-blankning", "verdict": "correct", "reason": "says the sources hold no short selling data"}
+{"key": "answers-dev-multi-hybrid+rerank#na-investor-pe", "verdict": "correct", "reason": "gives no ratio, says the sources do not report one"}
+{"key": "answers-dev-multi-hybrid+rerank#na-telia-fack", "verdict": "correct", "reason": "says the sources hold no reaction from the unions"}
