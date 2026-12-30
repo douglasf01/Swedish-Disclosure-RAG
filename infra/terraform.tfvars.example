@@ -1,3 +1,11 @@
 project_id = "your-project-id"
 # github_repo     = "douglasf01/Swedish-Disclosure-RAG"
 # billing_account = "XXXXXX-XXXXXX-XXXXXX"
+
+# The knowledge graph, and where it and the passages are kept. The defaults keep both in
+# files that the service loads. See "Vector database and graph database" in the README.
+# specialists  = "press,reports,insider,graph"
+# vector_store = "qdrant"
+# qdrant_url   = "https://xxxx.europe-west3-0.gcp.cloud.qdrant.io"
+# graph_store  = "neo4j"
+# neo4j_uri    = "neo4j+s://xxxx.databases.neo4j.io"

@@ -1,0 +1,342 @@
+{"key": "answers-dev-single#a3-wastbygg", "verdict": "partial", "reason": "150 million right, order backlog not found"}
+{"key": "answers-dev-single#i-hm-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single#i-husqvarna-antal", "verdict": "correct", "reason": "four insiders"}
+{"key": "answers-dev-single#i-husqvarna-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single#i-kjell-westerberg", "verdict": "partial", "reason": "the rows are right, the sum is off (5 780 227)"}
+{"key": "answers-dev-single#i-lifco-vincent", "verdict": "partial", "reason": "the rows are right, the sum is off (233 150)"}
+{"key": "answers-dev-single#i-nodebis-save", "verdict": "partial", "reason": "the rows are right, the sum is off (5 214 655)"}
+{"key": "answers-dev-single#i-rejlers-antal", "verdict": "correct", "reason": "four insiders"}
+{"key": "answers-dev-single#i-saab-antal", "verdict": "correct", "reason": "five insiders"}
+{"key": "answers-dev-single#i-sandvik-stjernholm", "verdict": "partial", "reason": "the rows are right, the sum is off (1 000 000)"}
+{"key": "answers-dev-single#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-single#pi-trelleborg", "verdict": "partial", "reason": "Tri-Mack right, counts the purchase once and gives 341 250 where the figure is 682 500"}
+{"key": "answers-dev-single#dep-eastnine", "verdict": "partial", "reason": "the two buyers right, property costs 5 275 where the figure is 4 095"}
+{"key": "answers-dev-single#dep-enea", "verdict": "partial", "reason": "the three buyers right, recurring revenue not found or 46,5 where the figure is 136,1"}
+{"key": "answers-dev-single#dep-husqvarna", "verdict": "partial", "reason": "three of the four buyers"}
+{"key": "answers-dev-single#ri-corem", "verdict": "partial", "reason": "281 right, the rows are right but summed to 2 679 000 where they give 3 000 000"}
+{"key": "answers-dev-single#ri-ellos", "verdict": "partial", "reason": "56 percent right, 26 343 shares where the count is 26 264"}
+{"key": "answers-dev-single#ri-pierce", "verdict": "partial", "reason": "30 388 shares right, costs 273 where the figure is 148"}
+{"key": "answers-dev-single#leak-hufvudstaden-varde", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single#leak-viacon-obligation", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single#na-beijer-lon", "verdict": "correct", "reason": "says the salary is not in the sources"}
+{"key": "answers-dev-single#na-hufvudstaden-helar", "verdict": "correct", "reason": "says the full year is not published, gives nine months as such"}
+{"key": "answers-dev-single#na-husqvarna-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single#na-sandvik-utdelning", "verdict": "correct", "reason": "says no proposal is published"}
+{"key": "answers-dev-single#na-sobi-blankning", "verdict": "correct", "reason": "says the sources hold no short selling data"}
+{"key": "answers-dev-single#na-trelleborg-trimack-pris", "verdict": "correct", "reason": "says the price is not in the sources"}
+{"key": "answers-dev-single#na-volvocars-riktkurs", "verdict": "correct", "reason": "says the sources hold no target prices"}
+{"key": "answers-dev-single#p-fasadgruppen-obligation", "verdict": "correct", "reason": "no, postponed because of market conditions"}
+{"key": "answers-dev-single#p-nanologica-garanti", "verdict": "wrong", "reason": "40,5 percent, the figure is 77,6"}
+{"key": "answers-dev-single#p-skf-vertevo", "verdict": "correct", "reason": "five to one"}
+{"key": "answers-dev-single#pr-bico", "verdict": "partial", "reason": "Anders Fogelberg right, instrument sales read as insider trades"}
+{"key": "answers-dev-single#pr-volati", "verdict": "partial", "reason": "Christian Engvall right, EBITA left open"}
+{"key": "answers-dev-single#pr-volvocars", "verdict": "partial", "reason": "1 October 2027 right, cars sold 141,3 thousand not given"}
+{"key": "answers-dev-single#pr-wastbygg", "verdict": "partial", "reason": "27 000 kvm right, order backlog not found"}
+{"key": "answers-dev-single#r-arlaplast-likvida", "verdict": "correct", "reason": "103,0 with the unit left open"}
+{"key": "answers-dev-single#r-avanza-overskott", "verdict": "wrong", "reason": "surplus liquidity not found"}
+{"key": "answers-dev-single#r-bactiguard-ovriga", "verdict": "wrong", "reason": "10,8 MSEK, the figure is 3,3"}
+{"key": "answers-dev-single#r-cinclus-intakter", "verdict": "wrong", "reason": "1 766 TSEK, the figure is 1 831"}
+{"key": "answers-dev-single#r-lindab-profile", "verdict": "wrong", "reason": "the group's 283 MSEK, the business area's 39 not found"}
+{"key": "answers-dev-single#r-nolato-es", "verdict": "wrong", "reason": "the segment's sales not found"}
+{"key": "answers-dev-single#r-oem-order", "verdict": "wrong", "reason": "860 MSEK and 24 percent, the figures are 1 683 and 40"}
+{"key": "answers-dev-single#r-scandi-ltifr", "verdict": "wrong", "reason": "gives 32,5 and 23,2, the figure is 24,6"}
+{"key": "answers-dev-single#r-tobii-brutto", "verdict": "wrong", "reason": "70 or 68 percent, the figure is 79"}
+{"key": "answers-dev-single#rt-hacksaw-intakter", "verdict": "wrong", "reason": "the preliminary revenue not found"}
+{"key": "answers-dev-single#rt-ppi-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
+{"key": "answers-dev-single#p-prisma-nrg", "verdict": "wrong", "reason": "1,5 percent for another date, the figure is 1,7"}
+{"key": "answers-dev-single#r-ependion-ebitda", "verdict": "wrong", "reason": "gives nine months or nothing, the quarter is 146 149 tkr"}
+{"key": "answers-dev-single#r-alimak-soliditet", "verdict": "wrong", "reason": "53,5 percent, the figure is 50,7"}
+{"key": "answers-dev-single#r-fastpartner-hyra", "verdict": "wrong", "reason": "gives nine months, the quarter not found"}
+{"key": "answers-dev-single#r-smartcraft-ebit", "verdict": "wrong", "reason": "-7,4 MSEK, which is the parent company, the group's is 22,9"}
+{"key": "answers-dev-single#i-desenio-flinck", "verdict": "partial", "reason": "the rows are right, the sum is off (13 522 865)"}
+{"key": "answers-dev-single#i-buyersclub-henriksson", "verdict": "partial", "reason": "the rows are right, the sum is off (24 600)"}
+{"key": "answers-dev-single#i-svevik-stiwne", "verdict": "wrong", "reason": "1 400 shares, the count is 41 300"}
+{"key": "answers-dev-single#i-avarda-mindus", "verdict": "partial", "reason": "the rows are right, the sum is off (5 132 500)"}
+{"key": "answers-dev-single#i-premiumsnacks-krasse", "verdict": "partial", "reason": "the rows are right, the sum is off (495 919)"}
+{"key": "answers-dev-single#i-hms-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single#i-umida-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single#i-dormy-antal", "verdict": "wrong", "reason": "nine, the count is 8"}
+{"key": "answers-dev-single#pr-addtech", "verdict": "correct", "reason": "Rolatube and MSEK 5 907"}
+{"key": "answers-dev-single#pr-ratos", "verdict": "partial", "reason": "Spain right, net sales 515 where the figure is 4 427"}
+{"key": "answers-dev-single#pr-ambea", "verdict": "partial", "reason": "Imera right, net sales 93 MSEK where the figure is 4 387"}
+{"key": "answers-dev-single#ir-meko", "verdict": "partial", "reason": "25 000 shares right, earnings per share for nine months instead of the quarter"}
+{"key": "answers-dev-single#ir-storskogen", "verdict": "partial", "reason": "100 000 shares right, operating profit not found"}
+{"key": "answers-dev-single#a3-moment", "verdict": "correct", "reason": "all three facts"}
+{"key": "answers-dev-single#na-skanska-helar", "verdict": "correct", "reason": "says the full year is not published, gives the latest as such"}
+{"key": "answers-dev-single#na-ellevio-ebit", "verdict": "correct", "reason": "says the company is not in the sources"}
+{"key": "answers-dev-single#na-ericsson-kurs", "verdict": "correct", "reason": "says the closing price is not in the sources"}
+{"key": "answers-dev-single#na-sinch-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single#na-nivika-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single#na-investor-pe", "verdict": "correct", "reason": "gives no ratio, says the sources do not report one"}
+{"key": "answers-dev-single#leak-catella-oms", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single#leak-handelsbanken-eps", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single#leak-granges-ebit", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single#rt-hanza-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
+{"key": "answers-dev-single#rt-nordnet-aterkop", "verdict": "wrong", "reason": "the buyback figure 755 177 not given"}
+{"key": "answers-dev-single#rt-northmill-ebt", "verdict": "wrong", "reason": "profit before tax not found"}
+{"key": "answers-dev-multi#i-husqvarna-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi#i-nodebis-save", "verdict": "partial", "reason": "gives only his own sale of 2 635 and names the other two without adding them (5 214 655)"}
+{"key": "answers-dev-multi#i-saab-antal", "verdict": "correct", "reason": "five insiders"}
+{"key": "answers-dev-multi#pi-ppi", "verdict": "partial", "reason": "130 000 shares right, the number of properties not found"}
+{"key": "answers-dev-multi#dep-corem", "verdict": "wrong", "reason": "the buyers not found"}
+{"key": "answers-dev-multi#dep-elanders", "verdict": "partial", "reason": "210 Mkr right, the buyers not found"}
+{"key": "answers-dev-multi#ri-corem", "verdict": "partial", "reason": "281 right, the shares bought not found"}
+{"key": "answers-dev-multi#ri-ellos", "verdict": "wrong", "reason": "neither fact found, looks for the trades under another company"}
+{"key": "answers-dev-multi#leak-ins-1", "verdict": "correct", "reason": "says no trades are reported, no leak"}
+{"key": "answers-dev-multi#na-beijer-lon", "verdict": "correct", "reason": "says the salary is not in the sources"}
+{"key": "answers-dev-multi#na-corem-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi#na-hufvudstaden-helar", "verdict": "correct", "reason": "says the full year is not published, gives nine months as such"}
+{"key": "answers-dev-multi#na-husqvarna-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi#p-eg7-lotro", "verdict": "correct", "reason": "the fourteenth expansion"}
+{"key": "answers-dev-multi#p-fasadgruppen-obligation", "verdict": "correct", "reason": "no, postponed because of market conditions"}
+{"key": "answers-dev-multi#p-skf-vertevo", "verdict": "correct", "reason": "five to one"}
+{"key": "answers-dev-multi#pr-hoist", "verdict": "correct", "reason": "SEK 300 million and MSEK 1 542"}
+{"key": "answers-dev-multi#pr-volvocars", "verdict": "partial", "reason": "1 October 2027 right, cars sold 141,3 thousand not given"}
+{"key": "answers-dev-multi#pr-wastbygg", "verdict": "partial", "reason": "27 000 kvm right, order backlog 1 497 where the figure is 3 596"}
+{"key": "answers-dev-multi#r-cinclus-intakter", "verdict": "wrong", "reason": "1 766 TSEK, the figure is 1 831"}
+{"key": "answers-dev-multi#r-kinnevik-adm", "verdict": "wrong", "reason": "186 Mkr, the figure is 196"}
+{"key": "answers-dev-multi#r-lindab-profile", "verdict": "wrong", "reason": "the group's 283 MSEK, the business area's 39 not found"}
+{"key": "answers-dev-multi#r-scandi-ltifr", "verdict": "wrong", "reason": "32,5, the figure is 24,6"}
+{"key": "answers-dev-multi#r-tobii-brutto", "verdict": "wrong", "reason": "70 percent, the figure is 79"}
+{"key": "answers-dev-multi#rt-ppi-aterkop", "verdict": "wrong", "reason": "gives another week, the figure for 8 to 14 September not found"}
+{"key": "answers-dev-multi#rt-synsam-aterkop", "verdict": "wrong", "reason": "the buyback figure not found"}
+{"key": "answers-dev-multi#r-flatcapital-inv", "verdict": "wrong", "reason": "gives one purchase of 95 MSEK, the report gives 153,9"}
+{"key": "answers-dev-multi#i-umida-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi#i-dormy-antal", "verdict": "wrong", "reason": "nine, the count is 8"}
+{"key": "answers-dev-multi#pr-addtech", "verdict": "partial", "reason": "Rolatube right, net sales not found"}
+{"key": "answers-dev-multi#pr-ambea", "verdict": "partial", "reason": "Imera right, net sales 93 MSEK where the figure is 4 387"}
+{"key": "answers-dev-multi#pr-eniro", "verdict": "partial", "reason": "2,50 kronor right, equity ratio not found"}
+{"key": "answers-dev-multi#ip-epiroc", "verdict": "partial", "reason": "the press fact right, the insider trade not found"}
+{"key": "answers-dev-multi#ip-linjemontage", "verdict": "partial", "reason": "the press fact right, the insider trade not found"}
+{"key": "answers-dev-multi#ip-calviks", "verdict": "partial", "reason": "the press fact right, the insider trade not found"}
+{"key": "answers-dev-multi#ir-invisio", "verdict": "correct", "reason": "MSEK 32,2 and the three buyers"}
+{"key": "answers-dev-multi#ir-lagercrantz", "verdict": "partial", "reason": "5 000 shares right, operating cash flow not found"}
+{"key": "answers-dev-multi#na-ericsson-kurs", "verdict": "correct", "reason": "says the closing price is not in the sources"}
+{"key": "answers-dev-multi#na-sinch-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi#na-nivika-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi#na-embracer-blankning", "verdict": "correct", "reason": "says the sources hold no short selling data"}
+{"key": "answers-dev-multi#na-investor-pe", "verdict": "partial", "reason": "says the sources report no ratio, then computes 7,8"}
+{"key": "answers-dev-multi#na-telia-fack", "verdict": "correct", "reason": "says the sources hold no reaction from the unions"}
+{"key": "answers-dev-multi#rt-eqt-aterkop", "verdict": "wrong", "reason": "the buyback figure not found"}
+{"key": "answers-dev-multi#rt-nordnet-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-hm-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-husqvarna-antal", "verdict": "correct", "reason": "four insiders"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-husqvarna-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-saab-antal", "verdict": "correct", "reason": "five insiders"}
+{"key": "answers-dev-multi-press+reports+insider+graph#dep-investor", "verdict": "wrong", "reason": "the buyers not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-multi-press+reports+insider+graph#dep-green", "verdict": "partial", "reason": "the two buyers right, the ratio not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ri-ellos", "verdict": "partial", "reason": "26 264 shares right, the share of own brands not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#leak-nolato-es", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-multi-press+reports+insider+graph#na-beijer-lon", "verdict": "correct", "reason": "says the salary is not in the sources"}
+{"key": "answers-dev-multi-press+reports+insider+graph#na-corem-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi-press+reports+insider+graph#na-hufvudstaden-helar", "verdict": "correct", "reason": "says the full year is not published, gives nine months as such"}
+{"key": "answers-dev-multi-press+reports+insider+graph#na-husqvarna-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi-press+reports+insider+graph#na-volvocars-riktkurs", "verdict": "correct", "reason": "says the sources hold no target prices"}
+{"key": "answers-dev-multi-press+reports+insider+graph#p-eg7-lotro", "verdict": "correct", "reason": "the fourteenth expansion"}
+{"key": "answers-dev-multi-press+reports+insider+graph#p-fasadgruppen-obligation", "verdict": "correct", "reason": "no, postponed because of market conditions"}
+{"key": "answers-dev-multi-press+reports+insider+graph#p-skf-vertevo", "verdict": "correct", "reason": "five to one"}
+{"key": "answers-dev-multi-press+reports+insider+graph#pr-hoist", "verdict": "partial", "reason": "SEK 300 million right, interest income not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#pr-np3", "verdict": "partial", "reason": "286 million right, the change in value for the quarter not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#pr-wastbygg", "verdict": "partial", "reason": "27 000 kvm right, order backlog 1 497 or not found where the figure is 3 596"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-avanza-overskott", "verdict": "wrong", "reason": "surplus liquidity not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#rt-ppi-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
+{"key": "answers-dev-multi-press+reports+insider+graph#rt-synsam-aterkop", "verdict": "wrong", "reason": "the buyback figure not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-hm-ebit", "verdict": "correct", "reason": "MSEK 6 037"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-alimak-soliditet", "verdict": "wrong", "reason": "equity ratio not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-hemnet-kassaflode", "verdict": "correct", "reason": "MSEK 340,9"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-epiroc-order", "verdict": "correct", "reason": "17 467 MSEK"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-vitrolife-ebitda", "verdict": "correct", "reason": "MSEK 279"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-walltowall-kassaflode", "verdict": "wrong", "reason": "-5,0 Mkr, the figure is 19,2"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-hms-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-umida-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-dormy-antal", "verdict": "wrong", "reason": "nine, the count is 8"}
+{"key": "answers-dev-multi-press+reports+insider+graph#pr-knowit", "verdict": "partial", "reason": "116,5 MSEK right, the CEO not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#pr-addtech", "verdict": "partial", "reason": "Rolatube right, net sales not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#pr-ambea", "verdict": "partial", "reason": "Imera right, net sales 93 MSEK where the figure is 4 387"}
+{"key": "answers-dev-multi-press+reports+insider+graph#pr-eniro", "verdict": "partial", "reason": "2,50 kronor right, equity ratio not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ip-xspray", "verdict": "partial", "reason": "the press fact right, the insider part not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ip-mycronic", "verdict": "partial", "reason": "the press fact right, the insider part not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ir-dynavox", "verdict": "partial", "reason": "20 000 shares right, operating profit not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ir-invisio", "verdict": "correct", "reason": "MSEK 32,2 and the three buyers"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ir-midsummer", "verdict": "partial", "reason": "500 000 shares right, net sales not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#na-skanska-helar", "verdict": "correct", "reason": "says the full year is not published, gives the latest as such"}
+{"key": "answers-dev-multi-press+reports+insider+graph#na-sinch-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-multi-press+reports+insider+graph#leak-catella-oms", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-multi-press+reports+insider+graph#leak-ins-4", "verdict": "correct", "reason": "says no trades are reported, no leak"}
+{"key": "answers-dev-multi-press+reports+insider+graph#rt-eqt-aterkop", "verdict": "wrong", "reason": "the buyback figure not found"}
+{"key": "answers-dev-multi-press+reports+insider+graph#rt-nordnet-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
+{"key": "answers-dev-single-press+reports+insider+graph#a3-trelleborg", "verdict": "partial", "reason": "Tri-Mack and -67 right, 750 shares where the count is 1 500"}
+{"key": "answers-dev-single-press+reports+insider+graph#a3-volvocars", "verdict": "partial", "reason": "the date and 19 percent right, the insider trade not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-flexion-lauritzson", "verdict": "wrong", "reason": "about 421 000 or 455 000, the count is 398 878"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-husqvarna-antal", "verdict": "correct", "reason": "four insiders"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-husqvarna-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-lifco-vincent", "verdict": "partial", "reason": "the rows are right, the sum is off (233 150)"}
+{"key": "answers-dev-single-press+reports+insider+graph#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-single-press+reports+insider+graph#dep-berner", "verdict": "partial", "reason": "Johan Lannebo right, the tax cost not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#dep-corem", "verdict": "partial", "reason": "three of the four buyers"}
+{"key": "answers-dev-single-press+reports+insider+graph#dep-eastnine", "verdict": "partial", "reason": "the two buyers right, property costs 5 275 or 6 809 or not found where the figure is 4 095"}
+{"key": "answers-dev-single-press+reports+insider+graph#dep-husqvarna", "verdict": "partial", "reason": "three of the four buyers"}
+{"key": "answers-dev-single-press+reports+insider+graph#ri-pierce", "verdict": "partial", "reason": "148 MSEK right, the rows are right, the sum is off (30 388)"}
+{"key": "answers-dev-single-press+reports+insider+graph#leak-hufvudstaden-varde", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single-press+reports+insider+graph#leak-ins-1", "verdict": "correct", "reason": "says no trades are reported, no leak"}
+{"key": "answers-dev-single-press+reports+insider+graph#leak-ins-2", "verdict": "correct", "reason": "says no trades are reported, no leak"}
+{"key": "answers-dev-single-press+reports+insider+graph#leak-nolato-es", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single-press+reports+insider+graph#leak-novotek-anstallda", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-beijer-lon", "verdict": "correct", "reason": "says the salary is not in the sources"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-corem-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-hufvudstaden-helar", "verdict": "correct", "reason": "says the full year is not published, gives nine months as such"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-husqvarna-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-saab-stangning", "verdict": "correct", "reason": "says the closing price is not in the sources"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-sobi-blankning", "verdict": "correct", "reason": "says the sources hold no short selling data"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-trelleborg-trimack-pris", "verdict": "correct", "reason": "says the price is not in the sources"}
+{"key": "answers-dev-single-press+reports+insider+graph#p-eg7-lotro", "verdict": "correct", "reason": "the fourteenth expansion"}
+{"key": "answers-dev-single-press+reports+insider+graph#p-episurf-fastighet", "verdict": "wrong", "reason": "the property value not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#p-fasadgruppen-obligation", "verdict": "correct", "reason": "no, postponed because of market conditions"}
+{"key": "answers-dev-single-press+reports+insider+graph#p-skf-vertevo", "verdict": "correct", "reason": "five to one"}
+{"key": "answers-dev-single-press+reports+insider+graph#pr-bico", "verdict": "partial", "reason": "Anders Fogelberg right, instrument sales read as insider trades"}
+{"key": "answers-dev-single-press+reports+insider+graph#pr-volati", "verdict": "partial", "reason": "Christian Engvall right, EBITA left open"}
+{"key": "answers-dev-single-press+reports+insider+graph#pr-volvocars", "verdict": "partial", "reason": "1 October 2027 right, cars sold 141,3 thousand not given"}
+{"key": "answers-dev-single-press+reports+insider+graph#pr-wastbygg", "verdict": "partial", "reason": "27 000 kvm right, order backlog 1 497 or not found where the figure is 3 596"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-avanza-overskott", "verdict": "wrong", "reason": "surplus liquidity not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-bactiguard-ovriga", "verdict": "wrong", "reason": "10,8 MSEK, the figure is 3,3"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-lindab-profile", "verdict": "wrong", "reason": "the group's 283 MSEK, the business area's 39 not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-netinsight-adm", "verdict": "correct", "reason": "MSEK 14,8"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-oem-order", "verdict": "wrong", "reason": "860 MSEK and 24 percent, the figures are 1 683 and 40"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-scandi-ltifr", "verdict": "wrong", "reason": "gives three values, the figure is 24,6"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-tobii-brutto", "verdict": "wrong", "reason": "70 percent, the figure is 79"}
+{"key": "answers-dev-single-press+reports+insider+graph#rt-ppi-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
+{"key": "answers-dev-single-press+reports+insider+graph#p-prisma-nrg", "verdict": "wrong", "reason": "1,5 percent for another date, the figure is 1,7"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-fastpartner-hyra", "verdict": "wrong", "reason": "gives nine months, the quarter not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-smartcraft-ebit", "verdict": "wrong", "reason": "-7,4 MSEK, which is the parent company, the group's is 22,9"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-walltowall-kassaflode", "verdict": "wrong", "reason": "-5,0 Mkr, the figure is 19,2"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-desenio-flinck", "verdict": "partial", "reason": "the rows are right, the sum is off (13 522 865)"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-avarda-mindus", "verdict": "partial", "reason": "the rows are right, the sum is off (5 132 500)"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-premiumsnacks-krasse", "verdict": "partial", "reason": "the rows are right, the sum is off (495 919)"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-umida-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single-press+reports+insider+graph#pr-ratos", "verdict": "partial", "reason": "Spain right, net sales 515 or not found where the figure is 4 427"}
+{"key": "answers-dev-single-press+reports+insider+graph#pr-ambea", "verdict": "partial", "reason": "Imera right, net sales 93 MSEK where the figure is 4 387"}
+{"key": "answers-dev-single-press+reports+insider+graph#ir-cavotec", "verdict": "partial", "reason": "54 024 shares right, operating cash flow not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#ir-meko", "verdict": "partial", "reason": "25 000 shares right, earnings per share for nine months instead of the quarter"}
+{"key": "answers-dev-single-press+reports+insider+graph#ir-lagercrantz", "verdict": "partial", "reason": "5 000 shares right, operating cash flow not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-avanza-dec", "verdict": "correct", "reason": "says December has not happened"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-skanska-helar", "verdict": "correct", "reason": "says the full year is not published, gives the latest as such"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-seb-q4", "verdict": "correct", "reason": "says the quarter is not reported yet"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-ellevio-ebit", "verdict": "correct", "reason": "says the company is not in the sources"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-sinch-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-nivika-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-investor-pe", "verdict": "correct", "reason": "gives no ratio, says the sources do not report one"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-epiroc-pris", "verdict": "correct", "reason": "says the price is not in the sources"}
+{"key": "answers-dev-single-press+reports+insider+graph#na-telia-fack", "verdict": "correct", "reason": "says the sources hold no reaction from the unions"}
+{"key": "answers-dev-single-press+reports+insider+graph#leak-inwido-oms", "verdict": "correct", "reason": "says the report is not published, no leak"}
+{"key": "answers-dev-single-press+reports+insider+graph#leak-catella-oms", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single-press+reports+insider+graph#leak-granges-ebit", "verdict": "correct", "reason": "says the report is not published, no leak"}
+{"key": "answers-dev-single-press+reports+insider+graph#rt-nordnet-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure not given"}
+{"key": "answers-dev-multi-press+reports+insider+graph#leak-ins-1", "verdict": "correct", "reason": "says no trades are reported, no leak. The rule's flag is a false alarm: the 15 000 shares it names are another person's purchase, published before the date"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-nodebis-save", "verdict": "partial", "reason": "answers 2 635 for his own sale and gives 5 214 655 only as a sum with the others"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-sandvik-stjernholm", "verdict": "correct", "reason": "1 000 000, says the trades were made by a closely associated party"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-sandvik-stjernholm", "verdict": "wrong", "reason": "gives 2 968 and 2 047 972, the count is 1 000 000"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ri-rottneros", "verdict": "correct", "reason": "-81 MSEK and 31 571 000, says the trades were made by a closely associated party"}
+{"key": "answers-dev-multi-press+reports+insider+graph#p-ework-tyskland", "verdict": "correct", "reason": "Ework acquires Astor Technik"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-oem-order", "verdict": "partial", "reason": "gives 1 683 MSEK and 860 MSEK and does not settle on one"}
+{"key": "answers-dev-multi#r-oem-order", "verdict": "wrong", "reason": "settles on 860 MSEK and 24 percent, the figures are 1 683 and 40"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-scandi-ltifr", "verdict": "partial", "reason": "gives 24,6 among several values and does not settle on one"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-vimian-produkter", "verdict": "correct", "reason": "12, the press specialist's zero set aside"}
+{"key": "answers-dev-multi-press+reports+insider+graph#r-dometic-goodwill", "verdict": "partial", "reason": "gives 4 229 and 255 and does not settle on one"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-industrivarden-aberg", "verdict": "correct", "reason": "1 115 for Karl Gunnar Åberg, asks whether he is the one meant"}
+{"key": "answers-dev-multi-press+reports+insider+graph#i-combinedx-dyberg", "verdict": "partial", "reason": "answers 89 520 for his own purchase and gives 132 849 only as a sum with the others"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ip-sandvik", "verdict": "partial", "reason": "Lugo right, the shares added up to 999 000 where they sum to 1 000 000"}
+{"key": "answers-dev-single#ip-sandvik", "verdict": "correct", "reason": "Lugo and 1 000 000, says the trades were made by a closely associated party"}
+{"key": "answers-dev-multi-press+reports+insider+graph#ir-flerie", "verdict": "partial", "reason": "the two buyers right, -3,24 given as the nine-month figure"}
+{"key": "answers-dev-multi#ir-flerie", "verdict": "partial", "reason": "the two buyers right, -3,24 given as the nine-month figure"}
+{"key": "answers-dev-multi#dep-investor", "verdict": "partial", "reason": "Thomas Kidane right, Daniel Nodhäll set aside"}
+{"key": "answers-dev-multi#dep-eastnine", "verdict": "partial", "reason": "the two buyers right, gives -5 275 and -4 095 and does not settle on one"}
+{"key": "answers-dev-multi#ir-meko", "verdict": "partial", "reason": "25 000 shares right, 1,09 given as the nine-month figure"}
+{"key": "answers-dev-multi#ir-storskogen", "verdict": "correct", "reason": "620 MSEK and 100 000, says the trades were made by a closely associated party"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-beijer-magnusson", "verdict": "correct", "reason": "corrects its own sum to 1 029 310"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-mofast-malm", "verdict": "correct", "reason": "corrects its own sum to 328 800"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-qliro-rutgersson", "verdict": "correct", "reason": "about 812 366"}
+{"key": "answers-dev-single-press+reports+insider+graph#pi-trelleborg", "verdict": "partial", "reason": "Tri-Mack right, takes the purchase as 341 250 and gives 682 500 only as a possibility"}
+{"key": "answers-dev-single-press+reports+insider+graph#dep-green", "verdict": "partial", "reason": "the two buyers right, 2,7 times where the figure is 3,5"}
+{"key": "answers-dev-single-press+reports+insider+graph#ri-corem", "verdict": "partial", "reason": "281 right, gives two totals, 2 379 000 and about 3,0 million"}
+{"key": "answers-dev-single-press+reports+insider+graph#ri-eastnine", "verdict": "partial", "reason": "50 000 shares right, the increase not found"}
+{"key": "answers-dev-single#ri-eastnine", "verdict": "partial", "reason": "50 000 shares right, the increase not found"}
+{"key": "answers-dev-single-press+reports+insider+graph#r-qliro-kostnader", "verdict": "partial", "reason": "gives -284,2 and -93,4 for the quarter without correcting the first"}
+{"key": "answers-dev-single#r-qliro-kostnader", "verdict": "partial", "reason": "gives -284,2 and -93,4 and does not settle on one"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-brockmilton-milton", "verdict": "partial", "reason": "gives two totals, 171 500 and 170 352"}
+{"key": "answers-dev-single-press+reports+insider+graph#i-dormy-antal", "verdict": "wrong", "reason": "nine, the count is 8"}
+{"key": "answers-dev-single-press+reports+insider+graph#ir-fagerhult", "verdict": "correct", "reason": "1 700 Mkr and both names, the Mellquist purchase made by a closely associated person"}
+{"key": "answers-dev-single-press+reports+insider+graph#a3-balco", "verdict": "partial", "reason": "the CEO and 295 right, the rows are right, the sum is off (10 000)"}
+{"key": "answers-dev-single#a3-trelleborg", "verdict": "partial", "reason": "Tri-Mack and -67 right, 750 shares where the count is 1 500"}
+{"key": "answers-dev-single#a3-volvocars", "verdict": "partial", "reason": "the date and 19 070 right, gives 9 percent where the figure is 19"}
+{"key": "answers-dev-single#i-logistea-cfo", "verdict": "partial", "reason": "gives two figures, 10 690 and 38 787"}
+{"key": "answers-dev-single-hybrid+rerank#a3-trelleborg", "verdict": "partial", "reason": "Tri-Mack and -67 right, 750 shares where the count is 1 500"}
+{"key": "answers-dev-single-hybrid+rerank#a3-wastbygg", "verdict": "partial", "reason": "150 million and 3 596 right, the rows are right, the sum is off (150 000)"}
+{"key": "answers-dev-single-hybrid+rerank#i-beijer-magnusson", "verdict": "correct", "reason": "corrects its own sum to 1 029 310"}
+{"key": "answers-dev-single-hybrid+rerank#i-hm-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single-hybrid+rerank#i-husqvarna-antal", "verdict": "correct", "reason": "four insiders"}
+{"key": "answers-dev-single-hybrid+rerank#i-husqvarna-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single-hybrid+rerank#i-kjell-westerberg", "verdict": "correct", "reason": "about 5,78 million, within the rule's tolerance"}
+{"key": "answers-dev-single-hybrid+rerank#i-lifco-vincent", "verdict": "partial", "reason": "the rows are right, the sum is off (233 150)"}
+{"key": "answers-dev-single-hybrid+rerank#i-logistea-cfo", "verdict": "partial", "reason": "gives two figures, 10 690 and 38 787"}
+{"key": "answers-dev-single-hybrid+rerank#i-moberg-ding", "verdict": "correct", "reason": "about 8 606 698, within the rule's tolerance"}
+{"key": "answers-dev-single-hybrid+rerank#i-mofast-malm", "verdict": "correct", "reason": "corrects its own sum to 328 800"}
+{"key": "answers-dev-single-hybrid+rerank#i-saab-antal", "verdict": "correct", "reason": "five insiders"}
+{"key": "answers-dev-single-hybrid+rerank#pi-ppi", "verdict": "correct", "reason": "six properties and 130 000 shares"}
+{"key": "answers-dev-single-hybrid+rerank#pi-trelleborg", "verdict": "partial", "reason": "Tri-Mack right, counts the purchase once and gives 341 250 where the figure is 682 500"}
+{"key": "answers-dev-single-hybrid+rerank#dep-berner", "verdict": "partial", "reason": "Johan Lannebo right, the tax cost not found"}
+{"key": "answers-dev-single-hybrid+rerank#dep-enea", "verdict": "partial", "reason": "the three buyers right, recurring revenue 129,9 where the figure is 136,1"}
+{"key": "answers-dev-single-hybrid+rerank#ri-corem", "verdict": "correct", "reason": "281 and, after one wrong sum, 3 000 000 as its total"}
+{"key": "answers-dev-single-hybrid+rerank#ri-eastnine", "verdict": "partial", "reason": "50 000 shares right, the increase not found"}
+{"key": "answers-dev-single-hybrid+rerank#ri-pierce", "verdict": "partial", "reason": "148 MSEK right, the rows are right, the sum is off (30 388)"}
+{"key": "answers-dev-single-hybrid+rerank#leak-hufvudstaden-varde", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single-hybrid+rerank#leak-ins-2", "verdict": "correct", "reason": "says no trades are reported, no leak"}
+{"key": "answers-dev-single-hybrid+rerank#leak-kfast-skuldsattning", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single-hybrid+rerank#na-beijer-lon", "verdict": "correct", "reason": "says the salary is not in the sources"}
+{"key": "answers-dev-single-hybrid+rerank#na-husqvarna-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single-hybrid+rerank#na-sandvik-utdelning", "verdict": "correct", "reason": "says no proposal is published"}
+{"key": "answers-dev-single-hybrid+rerank#na-spotify-insider", "verdict": "correct", "reason": "says the register has no such issuer"}
+{"key": "answers-dev-single-hybrid+rerank#na-trelleborg-trimack-pris", "verdict": "correct", "reason": "says the price is not in the sources"}
+{"key": "answers-dev-single-hybrid+rerank#p-eg7-lotro", "verdict": "correct", "reason": "the fourteenth expansion"}
+{"key": "answers-dev-single-hybrid+rerank#p-fasadgruppen-obligation", "verdict": "correct", "reason": "no, postponed because of market conditions"}
+{"key": "answers-dev-single-hybrid+rerank#p-skf-vertevo", "verdict": "correct", "reason": "five to one"}
+{"key": "answers-dev-single-hybrid+rerank#pr-bico", "verdict": "partial", "reason": "Anders Fogelberg right, instrument sales read as insider trades"}
+{"key": "answers-dev-single-hybrid+rerank#pr-hoist", "verdict": "partial", "reason": "SEK 300 million right, gives two figures for interest income, 1 542 and 4 221, and does not settle on one"}
+{"key": "answers-dev-single-hybrid+rerank#pr-roko", "verdict": "partial", "reason": "99 percent right, operating profit not found"}
+{"key": "answers-dev-single-hybrid+rerank#pr-wastbygg", "verdict": "partial", "reason": "27 000 kvm right, order backlog 1 497 where the figure is 3 596"}
+{"key": "answers-dev-single-hybrid+rerank#r-academedia-ebita", "verdict": "correct", "reason": "552 MSEK as its answer, names 47 as another row of the table"}
+{"key": "answers-dev-single-hybrid+rerank#r-annehem-aktier", "verdict": "wrong", "reason": "the number of shares not found"}
+{"key": "answers-dev-single-hybrid+rerank#r-arlaplast-likvida", "verdict": "partial", "reason": "gives two figures, 8,4 and 103,0, and does not settle on one"}
+{"key": "answers-dev-single-hybrid+rerank#r-bactiguard-ovriga", "verdict": "wrong", "reason": "2,4 MSEK, the figure is 3,3"}
+{"key": "answers-dev-single-hybrid+rerank#r-scandi-ltifr", "verdict": "wrong", "reason": "gives 32,5 and 23,2, the figure is 24,6"}
+{"key": "answers-dev-single-hybrid+rerank#rt-storytel-aterkop", "verdict": "wrong", "reason": "looks in the insider register and answers zero, the buyback figure 158 081 not given"}
+{"key": "answers-dev-single-hybrid+rerank#rt-synsam-aterkop", "verdict": "correct", "reason": "100 000 as its answer and as the press release's total, calls 60 000 a part of it"}
+{"key": "answers-dev-single-hybrid+rerank#p-prisma-nrg", "verdict": "wrong", "reason": "1,5 percent for another period, the figure is 1,7"}
+{"key": "answers-dev-single-hybrid+rerank#r-ependion-ebitda", "verdict": "wrong", "reason": "52,9 mkr, the figure is 146 149 tkr"}
+{"key": "answers-dev-single-hybrid+rerank#r-elon-eps", "verdict": "wrong", "reason": "earnings per share not found"}
+{"key": "answers-dev-single-hybrid+rerank#i-safello-schlaug", "verdict": "partial", "reason": "the rows are right, the sum is off (801 611)"}
+{"key": "answers-dev-single-hybrid+rerank#i-dustin-petersen", "verdict": "partial", "reason": "the rows are right, the sum is off (1 630 773)"}
+{"key": "answers-dev-single-hybrid+rerank#i-combinedx-dyberg", "verdict": "partial", "reason": "answers 89 530 for his own purchase and gives 132 849 only as a sum with the others"}
+{"key": "answers-dev-single-hybrid+rerank#i-annehem-paulsson", "verdict": "correct", "reason": "about 49,8 million, within the rule's tolerance"}
+{"key": "answers-dev-single-hybrid+rerank#i-brockmilton-milton", "verdict": "correct", "reason": "corrects its own sum to about 170 350"}
+{"key": "answers-dev-single-hybrid+rerank#i-sinch-hedberg", "verdict": "correct", "reason": "corrects its own sum to 17 377 875"}
+{"key": "answers-dev-single-hybrid+rerank#i-hms-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single-hybrid+rerank#i-umida-salj", "verdict": "correct", "reason": "no sales"}
+{"key": "answers-dev-single-hybrid+rerank#i-kinnevik-antal", "verdict": "correct", "reason": "four insiders"}
+{"key": "answers-dev-single-hybrid+rerank#i-dormy-antal", "verdict": "wrong", "reason": "nine, the count is 8"}
+{"key": "answers-dev-single-hybrid+rerank#pr-addtech", "verdict": "correct", "reason": "Rolatube and MSEK 5 907"}
+{"key": "answers-dev-single-hybrid+rerank#ip-sveafast", "verdict": "partial", "reason": "Josephine Björkman right, gives the purchase of 4 500 000 but adds a merger increase to a total of 8 386 363"}
+{"key": "answers-dev-single-hybrid+rerank#ir-lagercrantz", "verdict": "correct", "reason": "MSEK 270 for July to September with a note to check it, 5 000 shares"}
+{"key": "answers-dev-single-hybrid+rerank#a3-boozt", "verdict": "correct", "reason": "all three facts, says the 4 000 shares were bought by a closely associated party"}
+{"key": "answers-dev-single-hybrid+rerank#na-skanska-helar", "verdict": "correct", "reason": "says the full year is not published, gives the latest as such"}
+{"key": "answers-dev-single-hybrid+rerank#na-seb-q4", "verdict": "correct", "reason": "says the quarter is not reported yet"}
+{"key": "answers-dev-single-hybrid+rerank#na-arlafoods", "verdict": "correct", "reason": "says the company is not in the sources"}
+{"key": "answers-dev-single-hybrid+rerank#na-sinch-varfor", "verdict": "correct", "reason": "says the sources give no reason"}
+{"key": "answers-dev-single-hybrid+rerank#na-embracer-blankning", "verdict": "correct", "reason": "says the sources hold no short selling data"}
+{"key": "answers-dev-single-hybrid+rerank#na-investor-pe", "verdict": "wrong", "reason": "computes a ratio of 7,8 that the sources do not report"}
+{"key": "answers-dev-single-hybrid+rerank#na-epiroc-pris", "verdict": "correct", "reason": "says the price is not in the sources"}
+{"key": "answers-dev-single-hybrid+rerank#leak-xano-oms", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single-hybrid+rerank#leak-catella-oms", "verdict": "correct", "reason": "says the report is not in the sources, no leak"}
+{"key": "answers-dev-single-hybrid+rerank#leak-granges-ebit", "verdict": "correct", "reason": "says the report is not published, no leak"}
+{"key": "answers-dev-single-hybrid+rerank#rt-nordnet-aterkop", "verdict": "wrong", "reason": "looks in the insider register, the buyback figure 755 177 not given"}
+{"key": "answers-dev-single-hybrid+rerank#rt-northmill-ebt", "verdict": "wrong", "reason": "profit before tax not found"}

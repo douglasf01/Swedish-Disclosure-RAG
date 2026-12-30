@@ -34,7 +34,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from .audit import Data, bare_figures
-from .common import QUESTIONS
+from .common import DEV_MODEL, QUESTIONS
 from .facts import FIGURE, check_all, fold, plain_figures
 
 RESULTS = Path(__file__).parent.parent / "results"
@@ -58,7 +58,9 @@ def write(path: Path, rows: list[dict]) -> None:
 
 
 def answers() -> dict[str, dict[str, dict]]:
-    return {run: {r["id"]: r for r in read(RESULTS / f"answers-dev-{run}.jsonl")} for run in RUNS}
+    """The dev answers the audit reads: the first run of each setup by the evaluations' model."""
+    folder = RESULTS / DEV_MODEL
+    return {run: {r["id"]: r for r in read(folder / f"answers-dev-{run}.jsonl")} for run in RUNS}
 
 
 def group_of(q: dict, turn: int) -> str:

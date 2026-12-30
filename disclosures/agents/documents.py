@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from langchain_core.language_models import BaseChatModel
 
-from ..retrieve import Filters, Retriever
+from ..retrieve import Filters, Search
 from .base import NO_ANSWER, Sources, Specialist, day_end, tool
 
 LATEST = 10  # documents the latest tool lists
@@ -41,7 +41,7 @@ class DocumentSpecialist(Specialist):
     documents: str  # what the corpus holds, in the plural, e.g. "press releases"
     categories: str  # examples of the exchange's categories in this corpus
 
-    def __init__(self, retriever: Retriever, model: BaseChatModel) -> None:
+    def __init__(self, retriever: Search, model: BaseChatModel) -> None:
         self.retriever = retriever
         filters = {
             "company": {

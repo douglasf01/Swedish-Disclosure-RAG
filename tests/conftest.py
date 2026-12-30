@@ -66,7 +66,7 @@ def _usage(tokens_in, tokens_out):
     }
 
 
-def tool_call(name, **args):
+def tool_call(name, /, **args):
     """A model reply that calls one tool."""
     call = {"name": name, "args": args, "id": "call-1"}
     return AIMessage("", tool_calls=[call], usage_metadata=_usage(100, 10))
@@ -195,3 +195,77 @@ def warehouse(tmp_path):
     store.replace_trades(con, "2026-01-01T00:00:00Z", "2027-01-01T00:00:00Z", TRADES)
     con.close()
     return SqliteWarehouse(tmp_path / "store.db")
+
+
+# --- the knowledge graph ------------------------------------------------------------------
+
+GRAPH_RELEASES = [
+    *RELEASES,
+    release(
+        4,
+        "Beta AB",
+        "Återköp av aktier i Beta under vecka 30",
+        "2026-07-27T06:00:00Z",
+        "Beta har återköpt 10 000 egna aktier.",
+        "Förändringar i återköpta aktier",
+    ),
+    release(
+        5,
+        "Delta Group AB",
+        "Delta lägger bud på Gamma",
+        "2026-08-01T06:00:00Z",
+        "Delta Group offentliggör ett uppköpserbjudande till aktieägarna i Gamma.",
+    ),
+]
+
+GRAPH_TRADES = [
+    trade("2026-03-05T09:00:00Z", "Alfa AB", "Anna Berg", "Förvärv", 1000.0, 50.0, lei="LEI-ALFA")
+    | {"position": "Verkställande direktör (VD)"},
+    # The same company and person, written differently.
+    trade(
+        "2026-09-15T09:00:00Z",
+        "Alfa Aktiebolag (publ)",
+        "Anna Maria Berg",
+        "Förvärv",
+        2000.0,
+        40.0,
+        lei="LEI-ALFA",
+    )
+    | {"position": "Verkställande direktör (VD)"},
+    trade("2026-04-01T09:00:00Z", "Alfa AB", "Bo Ek", "Förvärv", 300.0, 55.0, lei="LEI-ALFA")
+    | {"position": "Styrelseledamot"},
+    trade("2026-09-16T09:00:00Z", "Beta AB", "Bo Ek", "Avyttring", 500.0, 100.0, lei="LEI-BETA")
+    | {"position": "Styrelseordförande"},
+    # A trade by a closely associated party.
+    trade("2026-09-20T09:00:00Z", "Beta AB", "Bo Ek", "Förvärv", 900.0, 95.0, lei="LEI-BETA")
+    | {"position": "Styrelseordförande", "notifier": "Ek Invest AB", "closely_associated": 1},
+    trade("2026-05-02T09:00:00Z", "Gamma AB", "Cia Dal", "Förvärv", 10.0, 5.0, lei="LEI-GAMMA")
+    | {"position": "Styrelseledamot"},
+    # Filed with another company's LEI by mistake.
+    trade("2026-05-03T09:00:00Z", "Gamma AB", "Cia Dal", "Förvärv", 20.0, 5.0, lei="LEI-BETA")
+    | {"position": "Styrelseledamot"},
+    # "Delta Group AB" in the press releases.
+    trade("2026-08-20T09:00:00Z", "Delta AB", "Dan Fors", "Förvärv", 70.0, 12.0, lei="LEI-DELTA")
+    | {"position": "Ekonomichef/finanschef/finansdirektör"},
+]
+
+
+@pytest.fixture
+def graph_con(tmp_path):
+    """A store holding GRAPH_RELEASES, REPORTS and GRAPH_TRADES."""
+    con = store.connect(tmp_path / "graph-store.db")
+    store.add_releases(con, GRAPH_RELEASES)
+    for rel in GRAPH_RELEASES:
+        store.set_release_text(con, rel.id, rel.text)
+    report = REPORTS[0]
+    store.add_reports(con, [Report(**{**report.__dict__, "release_id": 3})])
+    store.set_report_text(con, report.id, report.text)
+    store.replace_trades(con, "2026-01-01T00:00:00Z", "2027-01-01T00:00:00Z", GRAPH_TRADES)
+    return con
+
+
+@pytest.fixture
+def graph(graph_con):
+    from disclosures.graph import build
+
+    return build(graph_con)

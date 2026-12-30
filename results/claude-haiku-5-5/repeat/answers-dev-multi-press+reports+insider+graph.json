@@ -1,0 +1,70 @@
+{
+  "split": "dev",
+  "model": "claude-haiku-5-5",
+  "judge": "manual",
+  "run": "multi-press+reports+insider+graph",
+  "minutes": 14.8,
+  "questions": 340,
+  "answered": 0.935,
+  "refused": 0.771,
+  "routed": 0.993,
+  "cited_gold": 0.877,
+  "citation_precision": 0.801,
+  "contains": null,
+  "leaks": 1,
+  "routed_right": 0.993,
+  "mean_latency_ms": 10389,
+  "median_latency_ms": 9429,
+  "mean_tool_calls": 7.77,
+  "total_cost_usd": 1.3026,
+  "graded": 340,
+  "right": 0.859,
+  "right_interval": [
+    0.818,
+    0.892
+  ],
+  "partial": 0.059,
+  "faithful": null,
+  "right_by_kind": {
+    "all-three": [
+      11,
+      12
+    ],
+    "insider": [
+      52,
+      56
+    ],
+    "insider+press": [
+      27,
+      32
+    ],
+    "insider+reports": [
+      19,
+      28
+    ],
+    "leak": [
+      16,
+      16
+    ],
+    "no-answer": [
+      32,
+      32
+    ],
+    "press": [
+      59,
+      64
+    ],
+    "press+reports": [
+      12,
+      20
+    ],
+    "reports": [
+      54,
+      64
+    ],
+    "routing-trap": [
+      10,
+      16
+    ]
+  }
+}

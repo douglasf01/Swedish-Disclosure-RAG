@@ -9,6 +9,7 @@ press and reports corpora use the same class with different indexes.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Protocol
 
 import numpy as np
 from rank_bm25 import BM25Okapi
@@ -34,11 +35,40 @@ class Filters:
     event: str | None = None
 
 
-def _iso(value: str, end_of_day: bool = False) -> str:
+def iso(value: str, end_of_day: bool = False) -> str:
     """Accept 'YYYY-MM-DD' as well as full timestamps. ISO strings then compare correctly."""
     if len(value) == 10:
         return value + ("T23:59:59Z" if end_of_day else "T00:00:00Z")
     return value
+
+
+class Search(Protocol):
+    """What the agents and the web service ask of a corpus, wherever its passages are kept.
+
+    `Retriever` below searches index files in memory. `disclosures.cloud.vectors` holds
+    the one that searches a vector database.
+    """
+
+    version: str  # of the index files it loaded, empty when there are none
+
+    def search(
+        self,
+        query: str,
+        k: int = 8,
+        filters: Filters | None = None,
+        mode: str | None = None,
+        per_release: int = 2,
+    ) -> list[Hit]: ...
+
+    def latest(self, k: int = 10, filters: Filters | None = None) -> list[Chunk]: ...
+
+    def newest(self) -> str | None: ...
+
+    def passages(self) -> int: ...
+
+    def companies(
+        self, prefix: str = "", as_of: str | None = None, limit: int = 30
+    ) -> list[str]: ...
 
 
 class Retriever:
@@ -69,9 +99,9 @@ class Retriever:
     def mask(self, f: Filters) -> np.ndarray:
         keep = np.ones(len(self.index.chunks), dtype=bool)
         if f.as_of:
-            keep &= self.published <= _iso(f.as_of, end_of_day=True)
+            keep &= self.published <= iso(f.as_of, end_of_day=True)
         if f.since:
-            keep &= self.published >= _iso(f.since)
+            keep &= self.published >= iso(f.since)
         if f.company:
             keep &= np.char.find(self.company, f.company.lower()) >= 0
         if f.category:
@@ -150,6 +180,13 @@ class Retriever:
     def newest(self) -> str | None:
         """Publication time of the newest passage in the index."""
         return max((c.published for c in self.index.chunks), default=None)
+
+    def passages(self) -> int:
+        return len(self.index.chunks)
+
+    @property
+    def version(self) -> str:
+        return self.index.version
 
     def companies(self, prefix: str = "", as_of: str | None = None, limit: int = 30) -> list[str]:
         keep = self.mask(Filters(as_of=as_of, company=prefix or None))

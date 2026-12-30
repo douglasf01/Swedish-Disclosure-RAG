@@ -43,12 +43,25 @@ and the right response is a refusal.
 from __future__ import annotations
 
 import json
+import os
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
+
+from disclosures.config import Settings
 
 QUESTIONS = Path(__file__).parent / "questions.jsonl"
 SPLITS = ("dev", "holdout")
+
+ENV_FILE = Path(".env")
+RESULTS = Path("results")
+# The model that answers in development when a Claude API key is at hand, and its list
+# price in USD per million tokens in and out.
+DEV_MODEL = "claude-haiku-5-5"
+DEV_PRICES = {"claude-haiku-5-5": (0.10, 0.50)}
+# Models that accept having their thinking turned off. The service's Gemini model replies
+# without thinking, so the model that stands in for it in development does the same.
+THINKING_OFF = frozenset(["claude-haiku-5-5"])
 
 
 @dataclass(frozen=True)
@@ -91,6 +104,60 @@ def mentions(answer: str, expected: str) -> bool:
         return "".join(text.lower().split()).replace(",", ".")
 
     return plain(expected) in plain(answer)
+
+
+def read_env(path: Path = ENV_FILE) -> dict[str, str]:
+    """The NAME=value lines of a .env file. Quotes around a value are dropped."""
+    if not path.exists():
+        return {}
+    found = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        name, sep, value = line.strip().removeprefix("export ").partition("=")
+        if sep and name.strip() and not name.startswith("#"):
+            found[name.strip()] = value.strip().strip("\"'")
+    return found
+
+
+def dev_settings(env_file: Path = ENV_FILE) -> Settings:
+    """The settings of an evaluation run, which may answer with another model than the service.
+
+    The service answers with Gemini, and its quota is shared by everything in the project. A
+    long evaluation uses it up and takes the live service down with it. So with a Claude API
+    key at hand (ANTHROPIC_API_KEY or CLAUDE_API, in the environment or in `.env`) the
+    evaluations answer with Claude instead, by default DEV_MODEL. Its thinking is always
+    turned off, since the service's model replies without thinking and the stand-in has to
+    work the same way. Only the evaluations read `.env`: the service never does, so it keeps
+    the model its own settings name.
+
+    An explicit LLM_PROVIDER always wins. `LLM_PROVIDER=google` gives the service's own model,
+    which is what the deploy gate uses and what a figure reported about the service must use.
+    Results from two models are not comparable, see `results_dir`.
+    """
+    for name, value in read_env(env_file).items():
+        os.environ.setdefault(name, value)
+    key = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("CLAUDE_API")
+    cfg = Settings()
+    if not key or os.environ.get("LLM_PROVIDER"):
+        return cfg
+    os.environ["ANTHROPIC_API_KEY"] = key  # the name the Claude client reads
+    model = os.environ.get("DEV_MODEL", DEV_MODEL)
+    cfg = replace(cfg, llm_provider="anthropic", llm_model=model)
+    if model in DEV_PRICES and not os.environ.get("PRICE_IN_PER_M"):
+        cfg = replace(cfg, price_in=DEV_PRICES[model][0], price_out=DEV_PRICES[model][1])
+    if model not in THINKING_OFF:
+        raise SystemExit(
+            f"DEV_MODEL={model} cannot have its thinking turned off, so it does not stand in "
+            f"for the service's model. Use one of: {', '.join(sorted(THINKING_OFF))}"
+        )
+    return replace(cfg, llm_thinking="off")
+
+
+def results_dir(cfg: Settings) -> Path:
+    """Where a run's results go: the service's model in results/, any other in a folder of its own.
+
+    That keeps a development run from overwriting, or being compared with, the service's.
+    """
+    return RESULTS if cfg.llm_provider == "google" else RESULTS / cfg.llm_model
 
 
 def load(split: str | None = None, path: Path = QUESTIONS) -> list[Question]:

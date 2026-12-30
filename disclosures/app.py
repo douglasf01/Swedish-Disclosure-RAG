@@ -5,7 +5,7 @@ POST /ask      answers a question, or a follow-up when earlier turns are sent al
 POST /compare  answers it with both designs at the same time, one line of JSON per design
                as each finishes. This is what the web client calls
 GET  /search   retrieval only, in one corpus (no model call)
-GET  /health   which indexes are loaded, their versions and how fresh they are
+GET  /health   which indexes and which graph are loaded, their versions and how fresh they are
 GET  /         a one-page web client
 """
 
@@ -28,11 +28,12 @@ from pydantic import BaseModel, Field
 from .agents import Answer, Direct, MultiAgent, Turn
 from .agents.base import today
 from .agents.graph import Step
+from .cloud.graph import GraphStore
 from .config import Settings
 from .index import CORPORA
-from .retrieve import Filters, Retriever
+from .retrieve import Filters, Search
 from .telemetry import cost_usd, log
-from .wiring import build_designs, load_retrievers
+from .wiring import build_designs, load_graph, load_retrievers
 
 STATIC = Path(__file__).parent / "static"
 FAILED = "The language model could not be reached."
@@ -142,8 +143,9 @@ class Limiter:
 
 def create_app(
     assistant: MultiAgent | Direct | dict[str, MultiAgent | Direct] | None = None,
-    retrievers: dict[str, Retriever] | None = None,
+    retrievers: dict[str, Search] | None = None,
     cfg: Settings | None = None,
+    graph: GraphStore | None = None,
 ) -> FastAPI:
     """The web service. Production loads the retrievers and builds both designs.
 
@@ -161,6 +163,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.retrievers = load_retrievers(cfg) if retrievers is None else retrievers
+        app.state.graph = graph if graph is not None or given is not None else load_graph(cfg)
         app.state.designs = given
         yield
 
@@ -169,7 +172,7 @@ def create_app(
     def designs() -> dict[str, MultiAgent | Direct]:
         # Built on the first question, so search and health checks work without model credentials.
         if app.state.designs is None:
-            app.state.designs = build_designs(cfg, app.state.retrievers)
+            app.state.designs = build_designs(cfg, app.state.retrievers, app.state.graph)
         return app.state.designs
 
     def caller(request: Request) -> str:
@@ -204,14 +207,21 @@ def create_app(
     def health() -> dict:
         # The ingestion job compares the versions with the indexes it just published.
         corpora = {
-            name: {
-                "passages": len(r.index.chunks),
-                "newest": r.newest(),
-                "version": r.index.version,
-            }
+            name: {"passages": r.passages(), "newest": r.newest(), "version": r.version}
             for name, r in app.state.retrievers.items()
         }
-        return {"status": "ok", "corpora": corpora}
+        # The sources the assistant can read, in the order of the SPECIALISTS setting.
+        names = [name.strip() for name in cfg.specialists.split(",")]
+        ready = {*corpora, "insider"} | ({"graph"} if app.state.graph is not None else set())
+        status = {
+            "status": "ok",
+            "corpora": corpora,
+            "specialists": [name for name in names if name in ready],
+        }
+        if app.state.graph is not None:
+            version = getattr(app.state.graph, "version", "")
+            status["graph"] = app.state.graph.counts() | {"version": version}
+        return status
 
     @app.get("/search")
     def search(

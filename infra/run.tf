@@ -57,16 +57,28 @@ resource "google_cloud_run_v2_service" "api" {
       resources {
         limits = {
           cpu    = "1"
-          memory = "4Gi" # the embedding model and both indexes in memory take about 1.7 GiB
+          memory = "4Gi" # the embedding model and both indexes in memory take about 1.7 GiB (less with vector_store = qdrant)
         }
         cpu_idle          = true # bill CPU only while handling requests
         startup_cpu_boost = true
       }
       dynamic "env" {
-        for_each = local.env
+        for_each = merge(local.env, local.store_env)
         content {
           name  = env.key
           value = env.value
+        }
+      }
+      dynamic "env" {
+        for_each = local.store_secrets
+        content {
+          name = env.key
+          value_source {
+            secret_key_ref {
+              secret  = google_secret_manager_secret.store[env.key].secret_id
+              version = "latest"
+            }
+          }
         }
       }
     }
@@ -112,10 +124,22 @@ resource "google_cloud_run_v2_job" "ingest" {
           }
         }
         dynamic "env" {
-          for_each = local.env
+          for_each = merge(local.env, local.store_env)
           content {
             name  = env.key
             value = env.value
+          }
+        }
+        dynamic "env" {
+          for_each = local.store_secrets
+          content {
+            name = env.key
+            value_source {
+              secret_key_ref {
+                secret  = google_secret_manager_secret.store[env.key].secret_id
+                version = "latest"
+              }
+            }
           }
         }
         env {

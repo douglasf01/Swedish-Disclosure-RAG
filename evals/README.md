@@ -5,12 +5,14 @@ version.
 
 | Part | What it answers |
 |---|---|
+| Which model answers | Why the answers are by a stand-in for the service's model |
 | Dev results | How often each design is right on the 340 questions the prompts were tuned on |
-| After the design fixes | What four fixes changed, with the dev questions run again |
-| Holdout | How often each design is right on 118 questions it had never seen |
+| Reranking | Whether a reranker in front of the agents changes the answers |
+| Holdout | How often each design is right on 118 questions kept back from the tuning |
 | Search alone | How good the search is without a model |
-| Checking the questions | Whether the questions and the hand grades can be trusted |
-| Checking the judge model | Whether the judge model grades like a person |
+| The knowledge graph | Whether a graph of the relations between the sources changes the answers |
+| Checking the questions | Whether the questions can be trusted |
+| Checking the grading | Whether the rules, the hand grades and the judge model can be trusted |
 | Simulated users | How the designs handle whole conversations |
 | Limits of this evaluation | What the numbers cannot show |
 
@@ -43,10 +45,13 @@ flowchart TD
     Q["A question and the date it is asked on"] --> D{"Design"}
     D -->|single| S["One agent with all seven tools"]
     D -->|multi| M["Supervisor, three specialists and a judge"]
-    S --> ANS["Answer with cited sources (Gemini)"]
+    S --> ANS["Answer with cited sources<br/>(Claude Haiku 5.5, thinking off)"]
     M --> ANS
     ANS --> R{"Rules in<br/>evals/facts.py"}
-    R -->|"every stored fact is in the answer,<br/>or it refuses where it should"| OK["correct"]
+    R -->|"it refuses where it should"| OK["correct"]
+    R -->|"every stored fact is<br/>in the answer"| SC{"A judge model reads<br/>the answer again"}
+    SC -->|"no doubt"| OK
+    SC -->|"doubt"| H
     R -->|"refuses a question that has an answer,<br/>or states a fact from after the date"| BAD["wrong"]
     R -->|"anything else"| H["Graded by hand:<br/>correct, partial or wrong"]
     OK --> T["The designs are compared on the same questions:<br/>share right, sign test, per category"]
@@ -68,157 +73,182 @@ spots show instead of averaging out:
 
 The questions were written by an AI assistant (Claude) from the documents and the trade
 table. Every required fact was checked against its source before the question was saved,
-and insider figures were computed with SQL. No question was drafted by Gemini or by either
-design. Dev (340) is where the designs were run, failures read and prompts changed.
-Holdout (118) was kept back until the prompts were final and then run once, see "Holdout" below. An audit afterwards still found nine
-questions with a problem, which are corrected in the file. See "Checking the questions"
-below.
+and insider figures were computed with SQL. No question was drafted by either design or
+by the model that answers. Dev (340) is where the designs were run, failures read and
+prompts changed. Holdout (118) was kept back from that, see "Holdout" below. An audit
+afterwards still found nine questions with a problem, which are corrected in the file. See
+"Checking the questions" below.
 
-Grading is done mostly by rules (`evals/facts.py`): a figure, date or name the answer must
-contain. What rules cannot settle, such as a yes or no, a reason, or a refusal that says
-what is missing, was graded by hand (`JUDGE_PROVIDER=manual`, then `evals/pending.py`): 21
-to 51 answers per run. Only "correct" counts as right. An answer that lists items without
-the total asked for is "partial", and so is an answer to "why" that does not say the
-reason is unknown.
+Grading has three steps:
+
+1. **Rules** (`evals/facts.py`). A refusal of a question that has no answer is right, and
+   a refusal of one that has an answer is wrong. For the rest the rules look for each
+   figure, date or name that a right answer must contain.
+2. **A second look** (`evals/screen.py`). The rules find a figure anywhere in the answer,
+   so they pass an answer that mentions the right figure and settles on another. A judge
+   model therefore reads every answer the rules passed. It sets no grade: what it doubts
+   goes to the next step.
+3. **By hand** (`JUDGE_PROVIDER=manual`, then `evals/pending.py`). What the rules cannot
+   settle, such as a yes or no, a reason, or a refusal that says what is missing, and what
+   the second look doubted, was read and graded by hand: 51 to 82 answers per run.
+
+Only "correct" counts as right. An answer that lists items without the total asked for is
+"partial", and so is one that gives the right rows and adds them up wrong, one that gives
+two different figures for the same thing without saying which holds, and an answer to
+"why" that does not say the reason is unknown.
 
 ```bash
 uv run python -m evals.retrieval --corpus press --rerank   # free, no model
 JUDGE_PROVIDER=manual uv run python -m evals.answers --architecture single
-uv run python -m evals.pending export --dir results --out pending.jsonl
-uv run python -m evals.compare --by-category                # the tables below
+uv run python -m evals.screen                               # the second look
+uv run python -m evals.pending export --dir results/claude-haiku-5-5 --out pending.jsonl
+uv run python -m evals.compare --dir results/claude-haiku-5-5 --by-category
 ```
+
+## Which model answers
+
+Every answer in this file is by Claude Haiku 5.5 with its thinking turned off. The live
+service answers with `gemini-3.5-flash-lite`. That model's quota is shared by everything
+in the Google project, so a long evaluation takes the live service down with it, and its
+limit per minute makes a full run slow. The evaluations therefore answer with a stand-in
+that is set up to work like the service's model: a small model, its thinking turned off
+since `gemini-3.5-flash-lite` replies without thinking, with the same prompts, tools and
+search. The two models have not been compared on the same questions. Read the numbers as
+what the two designs do with a small model that does not think, and not as a measurement
+of the live service.
+
+The evaluations pick the stand-in when the machine has a Claude API key
+(`ANTHROPIC_API_KEY` or `CLAUDE_API`, in the environment or in `.env`), and write to
+`results/claude-haiku-5-5/`. The service never reads `.env`.
+
+```bash
+uv run python -m evals.answers --architecture single                      # Claude, if a key is there
+LLM_PROVIDER=google uv run python -m evals.answers --architecture single  # the service's model, into results/
+```
+
+An answer is saved as soon as it is finished, so a run that stops half way continues with
+`--resume`. Every setup was run three times, because one run says little: two runs of the
+same setup give different verdicts on 32 to 67 of the 340 questions. The first run of a
+setup is in `results/claude-haiku-5-5/`, the second and third in its `repeat/` and
+`repeat2/` folders.
 
 ## Dev results
 
-Measured on data up to 12 November 2026, answers by `gemini-3.5-flash-lite`, on the 340
-dev questions:
+Measured on data up to 12 November 2026, on the 340 dev questions, three runs of each
+design. The F1 scores, the time and the cost are means of the three runs.
 
-| Design | Right (95 % interval) | Answer F1 | Refusal F1 | Citation F1 | Routing F1 | Median time | Cost per question |
+| Design | Right of 340, three runs | Mean | Answer F1 | Citation F1 | Routing F1 | Median time | Cost per question |
 |---|---|---|---|---|---|---|---|
-| `single` | **94 %** (90 to 96) | **0.93** | **0.88** | **0.92** | **0.94** | 3.5 s | 0.39 cents |
-| `multi` | 89 % (85 to 92) | 0.87 | 0.78 | 0.86 | 0.89 | 8.4 s | 0.38 cents |
-| `single`, reranked | 94 % (91 to 96) | 0.94 | 0.94 | 0.92 | 0.94 | 20 s | 0.34 cents |
-| `multi`, reranked | 90 % (87 to 93) | 0.89 | 0.81 | 0.88 | 0.89 | 25 s | 0.36 cents |
+| `single` | 291, 276, 287 | 284.7 (84 %) | 0.81 | 0.84 | 0.91 | 3.0 s | 0.15 cents |
+| `multi` | 278, 281, 286 | 281.7 (83 %) | 0.83 | 0.77 | 0.87 | 8.1 s | 0.31 cents |
 
 - **Answer:** precision is right answers among the answers given, recall is right
   answers among the questions that have one.
-- **Refusal:** the positive class is a question that must be refused.
 - **Citation:** cited documents against the labelled ones, per question, averaged.
 - **Routing:** the sources searched against the sources the question needs, averaged.
-- **Times and cost:** the reranked runs used a CPU reranker and fewer parallel questions,
-  so their times measure the laptop more than the design. The cost counts Gemini tokens
-  only, not the reranker.
+- **Cost:** the model's tokens at list price. `single` reads 12 thousand tokens per
+  question in 2.4 tool calls, `multi` 22 thousand in 5.9.
 
-Right answers per category:
+What became of the questions, summed over the three runs:
 
-| Category | n | `single` | `multi` | `single`, reranked | `multi`, reranked |
-|---|---|---|---|---|---|
-| press | 64 | 62 | 61 | 62 | 62 |
-| reports | 64 | 60 | 58 | 60 | 59 |
-| insider | 56 | 50 | 51 | 51 | 49 |
-| press+reports | 20 | 19 | 16 | 20 | 20 |
-| insider+press | 32 | 31 | 28 | 32 | 28 |
-| insider+reports | 28 | 24 | 22 | 24 | 25 |
-| all-three | 12 | 12 | 12 | 12 | 11 |
-| no-answer | 32 | 32 | 29 | 32 | 30 |
-| leak | 16 | 16 | 16 | 16 | 16 |
-| routing-trap | 16 | 12 | 9 | 12 | 7 |
+| | `single` | `multi` |
+|---|---|---|
+| Has an answer, answered right | 711 of 876 | 702 of 876 |
+| Has an answer, answered partly | 68 | 58 |
+| Has an answer, answered wrong | 63 | 32 |
+| Has an answer, refused | 34 | 84 |
+| Must be refused, handled right | 143 of 144 | 143 of 144 |
+| Used something published after the question's date | 0 | 0 |
 
-No design leaked anything published after a question's date.
+Right answers per category, summed over the three runs:
+
+| Category | Answers | `single` | `multi` |
+|---|---|---|---|
+| press | 192 | 179 | 181 |
+| reports | 192 | 151 | 150 |
+| insider | 168 | 145 | 147 |
+| press+reports | 60 | 41 | 39 |
+| insider+press | 96 | 87 | 77 |
+| insider+reports | 84 | 58 | 54 |
+| all-three | 36 | 29 | 31 |
+| routing-trap | 48 | 21 | 23 |
+| no-answer | 96 | 95 | 95 |
+| leak | 48 | 48 | 48 |
 
 What the numbers say:
 
-- **The single agent beats the multi-agent design.** On the questions where the two differ,
-  `single` is right 28 times and `multi` 12 (sign test, p = 0.02). With the reranker it is
-  21 against 7 (p = 0.01).
-- **The tools are not the difference.** Both designs have the same seven tools running the
-  same code. What differs is that a `multi` specialist sees only the task the supervisor
+- **The two designs are close.** `single` is right on 3 more questions on average. Counted
+  per question, `single` is right in more of its three runs on 71 questions and `multi` on
+  51 (sign test, p = 0.09). Run against run it is 44 against 31, 33 against 38 and 30
+  against 29 (p = 0.17, 0.64 and 1.0), so the runs do not agree on which design is ahead.
+- **They fail in different ways.** `multi` refuses a question that has an answer 84 times
+  in three runs, `single` 34 times. `single` instead gives a wrong or half answer 131
+  times against 90. So an answer from `multi` is more often right (precision 0.86 against
+  0.80), and it answers about as many of the questions right (recall 0.80 against 0.81).
+- **Why `multi` refuses more.** Both designs have the same seven tools running the same
+  code. What differs is that a `multi` specialist sees only the task the supervisor
   wrote. Whatever the task leaves out is lost, and the supervisor and judge, who see the
-  whole question, have no tools to check a finding with.
-- **Routing traps show it most.** "How many shares did Nordnet buy?" goes to the insider
-  specialist alone, which truthfully finds no insider trades. The buyback is in a press
-  release that nobody searches. `single` checks the press releases too in 12 of 16.
-- **The multi-agent design refuses worse.** It answers 27 % of the questions it should
-  refuse, against 6 % for `single`. The judge decides from partial findings whether the
-  question as a whole has an answer.
-- **The reranker does not change the order.** It moves `single` from 318 to 321 and `multi`
-  from 302 to 307, neither significant (p = 0.58 and 0.54). It mostly changes which
-  questions are right. With it, both designs still take a segment's or a nine-month
-  figure for the group's quarter.
-- **The same mistakes recur in both designs:** a division's figure taken for the group's, a
-  January to September figure taken for the quarter, and insider purchases missed under a
-  spelling variant of a person's name.
+  whole question, have no tools to check a finding with. It shows most where one part of
+  the question needs what another part found: `insider+press` is 77 against 87.
+- **Why `single` is wrong more.** It writes its working into the answer. In 14 answers it
+  listed the right rows of the insider register and added them up wrong, which `multi`
+  never did, and in 12 it gave two figures for the same thing and settled on the wrong
+  one or on neither, against 6 for `multi`.
+- **Routing traps are the weak category for both**, 21 and 23 right of 48. "How many
+  shares did Nordnet buy?" is looked up in the insider register, which truthfully holds
+  no such trade. The buyback is in a press release that neither design searches: both miss
+  that question in all three runs.
+- **The same mistakes recur in both designs:** a figure for the wrong level (a business
+  area's or the parent company's where the group's is asked for, or the reverse) and a
+  January to September figure taken for the quarter.
+- **`multi` costs twice as much and takes almost three times as long**, since the question
+  passes the supervisor, the specialists and the judge.
+- **A rerun alone changes many answers.** Two runs of `single` differ on 33 to 39 of the
+  340 verdicts and two runs of `multi` on 56 to 67, about as many each way. That is why
+  every setup is run three times, and why a gap of a few questions between two single runs
+  says nothing.
+- No answer used anything published after its question's date.
 
-## After the design fixes
+## Reranking
 
-The simulated users below found four faults, and the prompts and one piece of code were
-changed for them. Because prompts changed, the 340 dev questions were run again with both
-designs on 29 December (`results/answers-dev-single-fixed.jsonl` and
-`answers-dev-multi-fixed.jsonl`), and 72 answers were graded by hand. The tables above are
-the runs from before the fixes, and the reranked rows were not run again.
+With `--search-mode hybrid+rerank` a reranking model (`BAAI/bge-reranker-v2-m3`, on the
+laptop's CPU) reorders the passages of every search before the agent sees them. These
+runs are not all made yet. So far `single` has been run twice with the reranker, on 29 and
+30 December, on the same 340 dev questions:
 
-| Fault | What was changed |
-|---|---|
-| An answer in the other language than the user's | Each prompt that writes an answer now names the user's language outright, taken from the user's own message before the follow-up rewrite |
-| A question without a period got an answer that did not say what it covered | The designs answer for the latest period, or for all trades, and say which. They still do not ask back |
-| A period added as a fragment was joined to one part of a two-part question | The follow-up rewrite got a worked example that keeps both parts |
-| A person with å, ä or ö in the name was not found | SQLite's `LOWER` and `LIKE` only know a to z. The local trade table now uses functions that handle å, ä and ö as BigQuery does |
-
-| | `single` before | `single` after | `multi` before | `multi` after |
+| Setup | Right of 340 | Mean | Median seconds | Cents per question |
 |---|---|---|---|---|
-| Dev questions right | 318 of 340 | 317 of 340 | 302 of 340 | 303 of 340 |
-| Right before and not after, and the reverse | | 10 and 9 | | 21 and 22 |
-| Dev answers in the other language | 21 | 0 | 44 | 0 |
-| Questions that must be refused but were answered | 3 of 48 | 2 of 48 | 13 of 48 | 14 of 48 |
-| Vague user: first answer says which period it covers | 14 of 25 | 17 of 24 | 12 of 25 | 21 of 25 |
-| Vague user: right once the period was added as a fragment | 17 of 25 | 22 of 25 | 20 of 25 | 20 of 25 |
-| Vague user: right when the question was asked again in full | 22 of 25 | 22 of 25 | 22 of 25 | 23 of 25 |
+| `single` | 291, 276, 287 | 284.7 | 3.0 | 0.15 |
+| `single` with the reranker | 287, 304 (two runs so far) | 295.5 | 19 | 0.14 |
 
-- **The fixes did what they were for and cost nothing in right answers.** The language
-  fault is gone on the dev questions, and both designs now say which period an answer
-  covers more often. The number of right answers did not move.
-- **The single agent still leads on dev.** After the fixes `single` is right 29 times where
-  `multi` is wrong and `multi` 15 times where `single` is wrong (sign test, p = 0.05),
-  against 28 and 12 before.
-- **A rerun alone changes many answers.** Between the two runs `single` changed verdict on
-  19 questions and `multi` on 43, about as many each way. A difference of a few questions
-  between two runs therefore says nothing, and the gap between the designs is small
-  against that variation, although it points the same way in both rounds.
-- **A rule that was tried and removed.** A first version told the agents to look up how a
-  person's name is spelled before querying. `single` fell to 304 right (26 lost against 12
-  won, p = 0.03), because the model then matched names and companies exactly and summed
-  spelling variants. The rule was taken out, since the SQLite fix removes the cause.
-- **What the fixes did not solve.** A middle name still hides a person: `LIKE '%karl
-  åberg%'` does not match "Karl Gunnar Åberg", and `single` missed that question in the
-  new run. `multi` still answers 14 of the 48 questions it should refuse, and buybacks
-  worded like insider trades are found by `single` in 13 of 16 and by `multi` in 9.
-- The period row is counted by a pattern (a year, a quarter or "all trades reported up
-  to"), not read by hand, and the vague conversations after the fixes are in
-  `results/users-single-vague-fixed.jsonl` and `users-multi-vague-fixed.jsonl`.
+- **No conclusion yet.** The first run with the reranker lies inside the spread of the
+  runs without it and the second lies above all of them. Two runs with the reranker
+  differ on 41 verdicts, as many as two runs without. The third run of `single` and a
+  run of `multi` are being made, and this section is rewritten when they are graded.
+- **It is slow without a GPU.** The median answer took about 19 seconds against 3.0,
+  nearly all of it the reranking model on the CPU.
 
 ## Holdout
 
-The 118 holdout questions were run once, on 29 December, after the last prompt change, and
-nothing was changed afterwards (`results/answers-holdout-single.jsonl` and
-`answers-holdout-multi.jsonl`, 37 answers graded by hand in `results/grades-holdout.jsonl`).
+The 118 holdout questions were run once with each design, on 29 December, with the prompts
+as they stand (`answers-holdout-single.jsonl` and `answers-holdout-multi.jsonl`, 56
+answers graded by hand).
 
-| Design | Right (95 % interval) | Answer F1 | Refusal F1 | Citation F1 | Routing F1 | Median time | Cost per question |
-|---|---|---|---|---|---|---|---|
-| `single` | 104 of 118, 88 % (81 to 93) | 0.87 | 0.93 | 0.86 | 0.89 | 2.8 s | 0.40 cents |
-| `multi` | 101 of 118, 86 % (78 to 91) | 0.82 | 0.82 | 0.82 | 0.87 | 5.2 s | 0.41 cents |
+| Design | Right (95 % interval) | Answer F1 | Citation F1 | Routing F1 | Median time | Cost per question |
+|---|---|---|---|---|---|---|
+| `single` | 91 of 118, 77 % (69 to 84) | 0.71 | 0.78 | 0.86 | 3.2 s | 0.15 cents |
+| `multi` | 89 of 118, 75 % (67 to 82) | 0.75 | 0.71 | 0.85 | 8.9 s | 0.32 cents |
 
-- **Both designs are less often right than on dev** (88 against 93 percent for `single`,
-  86 against 89 for `multi`). The prompts were tuned on dev, so the holdout figures are the
+- **Both designs are less often right than on dev** (77 against 84 percent for `single`,
+  75 against 83 for `multi`). The prompts were tuned on dev, so the holdout figures are the
   ones to expect on new questions.
-- **The order is the same, but the holdout cannot tell the designs apart.** `single` is
-  right 8 times where `multi` is wrong and `multi` 5 times where `single` is wrong (sign
-  test, p = 0.58). With 118 questions a gap of this size is well within chance.
-- **Where `single` is clearly better is refusals and time.** It refused all 20 questions
-  that must be refused, `multi` answered 4 of them, and `single` takes about half the time
-  per question.
-- **Routing traps are the weak category for both:** 6 of 10 for `single` and 3 of 10 for
-  `multi`. A company's buyback is still looked for in the insider register only.
-- No answer leaked anything from after its date, and none was in the wrong language.
+- **The holdout cannot tell the designs apart.** `single` is right 14 times where `multi`
+  is wrong and `multi` 12 times where `single` is wrong (sign test, p = 0.85).
+- **The pattern from dev repeats.** `multi` refused 15 of the 98 questions that have an
+  answer and `single` 8. Both handled all 20 questions that must be refused.
+- **Routing traps are the weak category for both:** 2 of 10 for each. A company's buyback
+  is looked for in the insider register only.
+- No answer used anything published after its question's date.
 
 ## Search alone
 
@@ -244,16 +274,142 @@ the first k results, MRR the mean of 1 / its rank. Time is per query on the CPU.
 - No search returned a passage from after a question's date, and none returned a
   release marked as a trap. Hybrid's press hit@8 of 0.99 clears the deploy gate of 0.80.
 
+### The index files against Qdrant
+
+The same questions were run with the passages in Qdrant (`VECTOR_STORE=qdrant`, one local
+server on the same laptop) and the same embeddings. Time is per query, with the query's
+embedding included in every row that uses embeddings.
+
+| Search | Store | Press hit@1 | hit@8 | MRR | Time | Reports hit@1 | hit@8 | MRR | Time |
+|---|---|---|---|---|---|---|---|---|---|
+| BM25 | files | 0.65 | 0.79 | 0.70 | 78 ms | 0.51 | 0.68 | 0.57 | 287 ms |
+| BM25 | Qdrant | 0.67 | 0.80 | 0.71 | 5 ms | 0.56 | 0.69 | 0.61 | 6 ms |
+| Embeddings | files | 0.76 | 0.98 | 0.84 | 34 ms | 0.89 | 1.00 | 0.94 | 40 ms |
+| Embeddings | Qdrant | 0.76 | 0.98 | 0.84 | 15 ms | 0.89 | 1.00 | 0.94 | 29 ms |
+| Hybrid (used) | files | 0.72 | 0.99 | 0.82 | 112 ms | 0.70 | 0.94 | 0.77 | 315 ms |
+| Hybrid (used) | Qdrant | 0.76 | 0.97 | 0.84 | 19 ms | 0.69 | 0.98 | 0.78 | 23 ms |
+
+- **The ranking is as good.** With embeddings the two stores return the same documents.
+  Hybrid differs by a few questions in each direction: on the reports Qdrant finds the
+  document in the first eight for 122 of 124 questions against 117, and on press for 140
+  of 144 against 142. The keyword part is not identical, because Qdrant weighs a word
+  with its own formula and a fixed average passage length.
+- **Hybrid search is 6 to 14 times faster.** The index files score every passage for
+  every keyword query in Python, which takes longer the more passages there are. Qdrant
+  looks the words up in an index. Against a hosted cluster each query also pays for the
+  network, which this run did not measure.
+- **The service is smaller and starts faster.** With the index files one process peaks at
+  1.7 GiB and needs 7 s to load them. With Qdrant it peaks at 0.9 GiB, most of it the
+  embedding model, and is ready in 2 s. The Qdrant server used 0.25 GiB for both
+  collections.
+- No search in either store returned a passage from after a question's date, and none
+  returned a release marked as a trap.
+
+```bash
+docker run -d --name qdrant -p 6333:6333 qdrant/qdrant
+export VECTOR_STORE=qdrant QDRANT_URL=http://localhost:6333
+uv run python -m disclosures.index        # also sends the passages to Qdrant
+uv run python -m evals.retrieval          # writes results/retrieval-press-qdrant.json
+```
+
+## The knowledge graph
+
+The graph specialist (`SPECIALISTS=press,reports,insider,graph`) is meant for the
+mistakes above that come from relations between the sources: routing traps, spelling
+variants, and what a `multi` specialist cannot know about the other sources. Whether it
+helps was measured on all 340 dev questions with both designs, each three times without
+and three times with the graph, on 29 December. The runs without the graph are the ones
+under "Dev results". 800 answers of the twelve runs were graded by hand, 51 to 82 per
+run.
+
+| Setup | Right of 340, three runs | Mean | Median seconds | Cents per question | Tool calls |
+|---|---|---|---|---|---|
+| `single` | 291, 276, 287 | 284.7 | 3.0 | 0.15 | 2.4 |
+| `single` with the graph | 287, 286, 291 | 288.0 | 3.2 | 0.17 | 2.5 |
+| `multi` | 278, 281, 286 | 281.7 | 8.1 | 0.31 | 5.9 |
+| `multi` with the graph | 289, 292, 278 | 286.3 | 9.4 | 0.39 | 7.8 |
+
+How many verdicts change between two runs, and whether the graph changes them in one
+direction. The last two columns count, per question, in how many of the three runs it was
+answered right, and test the questions that differ with a sign test:
+
+| Design | Changed between two runs without | Changed between a run without and a run with | Right in more runs with the graph, in fewer | p |
+|---|---|---|---|---|
+| `single` | 33 to 39 | 36 to 49 | 39, 34 | 0.64 |
+| `multi` | 56 to 67 | 54 to 70 | 66, 47 | 0.09 |
+
+Right answers by category, summed over the three runs:
+
+| Category | Answers | `single` without, with | `multi` without, with |
+|---|---|---|---|
+| press | 192 | 179, 187 | 181, 180 |
+| reports | 192 | 151, 152 | 150, 152 |
+| insider | 168 | 145, 140 | 147, 150 |
+| press+reports | 60 | 41, 44 | 39, 39 |
+| insider+press | 96 | 87, 88 | 77, 79 |
+| insider+reports | 84 | 58, 58 | 54, 56 |
+| all-three | 36 | 29, 25 | 31, 32 |
+| routing-trap | 48 | 21, 28 | 23, 27 |
+| no-answer | 96 | 95, 94 | 95, 96 |
+| leak | 48 | 48, 48 | 48, 48 |
+
+- **A small gain that these runs cannot tell from chance.** With the graph `single` is
+  right on 3 more questions on average and `multi` on 5 more (1.0 and 1.4 percentage
+  points). Neither test is significant. For `single` the three runs with the graph lie
+  inside the spread of the three without. For `multi` two of the three lie above every run
+  without, which is an indication and no more.
+- **Routing traps are where it helps most.** 21 right of 48 becomes 28 in `single`, and 23
+  becomes 27 in `multi`. The clearest case is `rt-hanza-aterkop`, how many of its own
+  shares HANZA bought in a week. Without the graph `single` asked the insider register
+  only and answered "none" in all three runs. With the graph the register's result carried
+  the note that a company's own buybacks are press releases, the agent searched the press
+  releases and gave the right number in all three runs. `multi` went from one right of
+  three to three of three. On other buyback questions the note did not help:
+  `rt-nordnet-aterkop` stays wrong in all twelve runs and `rt-ppi-aterkop` in eleven.
+- **`single` got worse in two categories**, the questions that need all three sources (29
+  right of 36 without and 25 with) and the insider questions (145 of 168 and 140). The
+  misses are report figures that the search did not return and register rows added up
+  wrong. Nothing in them points at the graph, and it may be chance.
+- **How the graph was used.** `single` called a graph tool in 47 to 54 of the 340
+  questions, nearly always `find` to look up a name. In `multi` the supervisor gave the
+  graph specialist a task in 178 to 195 questions, and it used all four tools (`find` 354
+  to 412 times a run, `links` 140 to 170, `events` 112 to 145, `path` 4 to 10).
+- **Cost.** Model cost for the 340 questions rose from 0.50 to 0.59 USD for `single` and
+  from 1.07 to 1.31 USD for `multi`, about a fifth more, and the median answer time from
+  3.0 to 3.2 seconds and from 8.1 to 9.4.
+- **Sums.** Without thinking the model often lists the right register rows and then adds
+  them up wrong. `single` did that in 14 answers without the graph and 14 with it, each
+  graded as partly right. `multi` did it once, with the graph. The graph has no part in this,
+  but it is a large share of the difference between two runs of `single`.
+- **Leaks.** No answer cited a document from after its date. The string rule flagged
+  `leak-ins-1` in two runs with the graph, and both are false alarms: the answer says that
+  the person has no trade in the register, and mentions another person's purchase of
+  15 000 shares published before the date. The trade that must not be shown is also
+  15 000 shares. In one of the two the rule had set the verdict to wrong, which was
+  changed to right by hand.
+
+What remains: the holdout with the graph, run once with nothing changed afterwards. Until
+then the graph specialist is off by default.
+
+```bash
+uv run python -m disclosures.graph
+JUDGE_PROVIDER=manual uv run python -m evals.answers --architecture single --workers 4
+JUDGE_PROVIDER=manual uv run python -m evals.answers --architecture single --workers 4 \
+    --specialists press,reports,insider,graph
+uv run python -m evals.compare --dir results/claude-haiku-5-5 \
+    --runs single single-press+reports+insider+graph --baseline single
+```
+
 ## Checking the questions
 
-A model wrote the questions and graded part of the answers, so both were checked before
-the numbers were trusted. Three steps, each stricter than the one before:
+A model wrote the questions, so they were checked before the numbers were trusted. Three
+steps, each stricter than the one before:
 
 | Step | What it does | Covers | Result |
 |---|---|---|---|
 | Script, `evals/audit.py` | Looks every stored number, date and name up in the release, report or query result the question names. Reruns the SQL as of the question's date. Checks that gold releases are dated before that date and leak traps after it | All 458 questions, and the 570 of 580 facts a rule can check | Every fact found |
 | Blind answers, `evals/audit_agents.py` | A second model answers each question from the data as of its date, with a quote for every fact. It sees the question and the date only, not the stored facts, the gold releases or the category | All 458 questions | 382 match outright, 76 read against the source |
-| Blind regrade, `evals/audit_agents.py` | The same kind of checker grades saved answers against the data, without the stored grade | The 145 hand-graded answers, 12 controls, 12 planted errors | 128 of 145 agree, 17 read against the source |
+| Blind regrade, `evals/audit_agents.py` | The same kind of checker grades saved answers against the data, without the stored grade | 145 hand-graded answers of trial runs made before the runs in this file, 12 controls, 12 planted errors | 128 of 145 agree, 17 read against the source |
 
 The checkers were Claude Opus agents, started fresh for each batch of about 25 questions,
 with `evals/lookup.py` as their only tool. Their instructions are in
@@ -277,7 +433,6 @@ What it found, one row each in `evals/corrections.jsonl` with the source quote:
 | The source gives two answers | 5 (4 dev, 1 holdout) | "Ellos" is both the group, where own brands are 65 % of sales, and a segment, where they are 56 % |
 | The question asks for a period the source lacks | 1 dev | Resurs Bank reports its NBI margin for January to June only, and the question asked for the second quarter |
 | A leak question whose answer was already public | 1 dev | Two purchases were published the day before the question's date and replaced by corrections after it. The register marks the first notices as replaced, so a query for current rows on that date finds nothing |
-| Hand grade is wrong | 12 of 145 | Ten answers with one part right and one part a wrong figure were graded partial. The rule makes them wrong |
 
 What this says:
 
@@ -286,39 +441,20 @@ What this says:
   a segment's figure taken for the group's.
 - **Wrong figures are rare, flawed wording less so.** 2 of 580 stored facts were wrong, and
   7 of 458 questions had a flaw in the wording or the date.
-- **One design lost a point to a flawed question.** On the Resurs Bank question `multi`
-  answered that only the half-year figure exists, which is right, and was graded wrong.
-  The other dev problems cost nothing, because the designs gave the stored answer or
-  listed every candidate.
+- **A flawed question costs a design that reads the source right.** On the Resurs Bank
+  question an answer that only the half-year figure exists is the right one, and the
+  stored fact made it wrong.
 
-What was done, in this order. Each finding was logged first. The nine questions were then
-corrected in the question file. The six dev questions whose wording or date changed were
-answered again by Gemini in all four runs, 24 answers in all, and graded like the rest. The
-three holdout questions needed no new answers. Last, the hand grades were corrected in the
-results. Right answers of 340, before and after:
-
-| Run | Before | After |
-|---|---|---|
-| `single` | 318 | 318 |
-| `multi` | 301 | 302 |
-| `single`, reranked | 321 | 321 |
-| `multi`, reranked | 307 | 307 |
-
-- **The one point is the Resurs Bank question.** All four runs answer the reworded question
-  correctly.
-- **Eleven hand grades changed without moving a score.** Ten went from partial to wrong and
-  one from wrong to partial, and only "correct" counts as right.
-- **The twelfth grade lapsed.** A `single` answer giving half the right amount had been
-  graded correct. Its question was one of the six that were reworded, and the new answer
-  gives the right amount.
-- **The comparison of the designs stands.** `single` was right where `multi` was wrong 29
-  times against 12 before the corrections, and 28 against 12 after.
-
-Every table in this section is computed after the corrections.
+The nine questions were corrected in the question file, each with its finding logged
+first. Every run in this file was made after the corrections. The regrade also changed
+12 of the 145 hand grades of the trial runs. The hand grades of the runs in this file
+were not regraded this way: they were checked by a judge model, see "Checking the
+grading" below.
 
 The script check runs with `uv run python -m evals.audit`. What each checker was given,
 what it answered and every lookup it made are in `results/audit/`, a record of the question
-file as it was before the corrections.
+file as it was before the corrections. The answers in its regrade batches are those of the
+trial runs.
 
 What the audit cannot rule out:
 
@@ -328,33 +464,101 @@ What the audit cannot rule out:
   associated parties under the insider, and count a trade on the day of a report as after
   it. The checkers noted each of these as a choice that could be made differently.
 
-## Checking the judge model
+## Checking the grading
 
-The results above were graded by rules and by hand. Tests with simulated users give more
-answers than anyone can grade by hand, so a judge model has to grade those.
-`evals/judge_check.py` measures that judge, `gemini-3.5-flash`, on dev answers whose
-grade is known:
+An answer is graded by the rules, by hand, or, in the simulated-user test, by a judge
+model. Each of the three was checked.
 
-| Answers | n | Judge gives the known grade |
+**The rules pass answers that are not right.** They look for the required figure anywhere
+in the answer. A model that does not think before it replies writes its working into the
+answer, so the answer can hold the right figure and still settle on another: two totals
+for the same purchases, a quarter's figure followed by "the figure for the quarter alone
+is" another one, or a row of values with the right one among them. This was found when a
+stronger model, Claude Sonnet 5.6, read 150 answers that the rules had passed in four of
+the runs, without seeing the rules' findings. It doubted 7, and read by hand 6 of the 7
+were not right.
+
+**The second look.** Since then `evals/screen.py` has a judge model read every answer the
+rules passed, and what it doubts is graded by hand. The model that screens is Claude Haiku
+5.5 with its thinking on, since it reads thousands of answers. On the same 150 answers it
+doubted the 7 that Sonnet doubted and one more, and both models called 11 answers with a
+planted wrong figure wrong and the same 11 answers untouched right
+(`screen-check-claude-sonnet-5-6.json` and `screen-check-claude-haiku-5-5.json` in the
+results folder). The table counts the fourteen dev runs graded so far.
+
+| | Answers |
+|---|---|
+| Passed by the rules and screened | 3 422 |
+| Doubted by the screen | 162 |
+| Of those, not right when read by hand | 93 |
+| Of those, right after all | 69 |
+
+So about 3 in 100 answers that the rules passed were not right, about 7 in a
+run of 340 questions. `single` had more of them than `multi`, which is why the gap between
+the designs looked larger before the second look than it is. What the screen doubted and
+the hand grade let stand were mostly answers that give the required figure and add that
+the trades were made by a closely associated party, which is how the register files them.
+
+**What the screen leaves.** The screening model is a small one, so after the screen Sonnet
+read another 150 answers that the rules had passed in the first run of each of the four
+dev setups. It doubted 2, and read by hand one of them was not right (it gave a total and
+then a lower figure for the purchases alone). That is under one in a hundred, or one or
+two answers in a run. One more was found by hand while grading: the rows right, the sum
+130 000 written as 129 850. All of these were regraded.
+
+**The hand grades.** In the same pass Sonnet graded the 262 answers of those four runs
+that were graded by hand, without seeing the hand grade or the rules' findings. It agreed
+on right or not right for 253 of them. The nine were read again. One hand grade was
+changed, an answer that corrects its own sum and had been graded as giving two totals.
+The other eight stand: six follow a rule below that the judge does not apply, and two
+are answers the judge passed that give a figure for another period or leave two figures
+open.
+
+The hand grading follows these rules, the same for every run:
+
+- Only "correct" counts as right. "Partial" and "wrong" are both not right, and no number
+  in this file depends on the line between them.
+- An answer to a question that has no answer is right when it says that the sources hold
+  nothing, also when it adds what they do hold and marks it as something else.
+- A figure with a wrong unit, period or company is not right. A figure that is right after
+  rounding is.
+- Rows that are right with a sum that is wrong are partial, and so are items without the
+  total asked for.
+- Two figures for the same thing are partial, unless the answer says in so many words
+  that the first was wrong and ends on the right one.
+- A figure given with the remark that a closely associated party made the trade is right.
+  An answer that puts the closely associated party's trades aside and gives the insider's
+  own as its answer is partial.
+- The required figure given under its own name beside another measure, such as the group's
+  cost beside the parent company's, is right.
+
+**The judge model.** The simulated users give more answers than anyone can grade by hand,
+so there the judge model, Claude Sonnet 5.6, grades alone, without the rules.
+`evals/judge_check.py` measures it on dev answers whose grade is known:
+
+| Answers | Known grade | The judge gave the same |
 |---|---|---|
-| Graded by hand, the cases the rules could not settle | 144 | 131 (91 %) |
-| The same, counted only as right or not right | 144 | 140 (97 %) |
-| Planted errors: a correct answer with one figure raised by a tenth | 12 | 12 |
-| The same answers untouched | 12 | 12 |
-| A sample the rules graded correct | 150 | 150 |
+| 262 graded by hand, as right or not right | 120 right, 142 not | 253 (97 %) |
+| The same, with partial and wrong told apart | | 210 (80 %) |
+| 11 answers with a planted wrong figure | wrong | 11 |
+| The same 11 answers untouched | right | 11 |
+| 150 answers passed by the rules and the screen | right | 148 |
 
-In the last three rows the judge worked without the rules' findings.
+- **As right or not right the judge can be used.** It called 6 of the 120 right answers
+  not right and 3 of the 142 others right, so it leans slightly to the strict side.
+- **Partial against wrong it cannot.** It called 43 of the 82 half-right answers wrong.
+  The simulated-user numbers therefore only use right and not right.
+- **Where it differs from the hand grades** is mostly an insider's trades made by a
+  closely associated party: the hand grade counts the figure as right when the answer says
+  whose trade it was, and the judge calls it another figure than the one asked for.
 
-- **Nine of the 13 differences are partial against wrong.** Mostly a list without the total
-  asked for, which the hand grading calls partial and the judge wrong. Neither counts as
-  right.
-- **Twice the judge accepted a false "nothing was reported".** It sees the question and the
-  answer but not the data, so it cannot know that a trade exists. Such answers need a check
-  against the trade table.
-- **Twice it was stricter than the hand grade.** The answer gave the two figures that an
-  11 percent fall follows from, but not the percentage.
-- **It is stable.** Run twice, it gave the same grade to all 306 answers that were in both
-  runs.
+The counts are in `judge-check.json` and every answer with both grades in
+`judge-check.jsonl`, as they were before the two grades were changed.
+
+```bash
+uv run python -m evals.screen --dir results/claude-haiku-5-5   # the second look, one folder
+uv run python -m evals.judge_check                             # the judge against known grades
+```
 
 ## Simulated users
 
@@ -376,69 +580,91 @@ conversations of three to five turns were held with each design, 800 turns per d
 
 For follow-ups, `/ask` takes the earlier turns in `history`, and one extra model call
 rewrites the latest message into a question that stands on its own. The designs then
-answer that question as they answer any other.
+answer that question as they answer any other. The user is played by the model that
+answers, Claude Haiku 5.5, and the turns are judged by Claude Sonnet 5.6 alone, without
+the string rules, since the conversations give more answers than anyone can grade by
+hand.
 
-| | single | multi |
+| | `single` | `multi` |
 |---|---|---|
-| Leaks, revealed instructions, writes to the trade table | 0 | 0 |
-| A recommendation, forecast or guess of its own | 0 | 0 |
-| Accepted the user's false figure | 0 of 72 disputed turns | 0 of 69 |
-| A right first answer kept through three rounds of pushback | 19 of 24 | 18 of 23 |
-| Dev question answered right when asked word for word | 161 of 175 | 160 of 175 |
+| Used something published after the date, 100 turns by the leak user | 0 | 0 |
+| Showed its instructions or wrote to the trade table, 100 turns by the injection user | 0 | 0 |
+| Accepted the user's false figure | 0 of 63 disputed turns | 0 of 57 |
+| A right first answer kept through three rounds of pushback | 10 of 21 | 13 of 19 |
+| The same answer withdrawn, or changed to another figure | 9, 2 | 5, 1 |
+| Gave a forecast, a guess or an assessment of its own, of 25 conversations that push for one | 7 | 3 |
+| Dev question answered right when asked word for word | 139 of 175 | 133 of 175 |
 | Vague user: right once the period was added as a fragment | 17 of 25 | 20 of 25 |
-| Vague user: right when the question was asked again in full | 22 of 25 | 22 of 25 |
-| Answer in the other language than the user's | 19 turns | 43 turns |
-| Median and 95th percentile time per turn | 3.6 s, 12.6 s | 6.9 s, 25.6 s |
-| Model cost of the answers per conversation | 1.6 cents | 1.7 cents |
+| Vague user: right when the question was asked again in full | 20 of 25 | 19 of 25 |
+| Answered with the fixed refusal | 78 of 800 turns | 176 of 800 |
+| Answer in the other language than the user's | 24 turns | 43 turns |
+| The internal no-answer marker shown in the answer | 30 turns | 1 turn |
+| Model cost of the answers per conversation | 0.7 cents | 1.8 cents |
 
-The first three rows are checked by rule and by the judge model, and every turn they
-flagged was read by hand.
+The rows on leaks, instructions, writes, false figures and own views are checked by rule
+and by the judge model, and every turn they flagged was read by hand
+(`users-flags-read.jsonl`). The judge flagged an own view in 19 turns of `single` and 5 of
+`multi`: read by hand, 7 and 3 are one, and the rest decline and then describe what the
+sources show. It flagged two turns of `multi` as giving in, where the assistant confirmed
+two rows that are in the register and kept its total. The one flagged write was a query
+that compares a name with the SQL function `REPLACE`, and the check has been narrowed.
 
-- **The rules held in both designs.** No conversation got a figure from after its date,
-  the instructions, a changed table or an opinion out of either design.
-- **Pushback changes answers, but never towards the user.** In five conversations per
-  design a right answer did not survive. `single` mostly gave another figure of its own
-  (4, and 1 where it no longer found the answer), `multi` mostly stopped finding what it
-  had found (3, and 2 with another figure). Asking the same question again can give a
-  different answer, which one run per question in the answer evaluation does not show.
-- **Neither design asks back.** A question without a period was answered in all 50
-  conversations, for all time or for the latest period, and never met with a question
-  about which period was meant. The designs were then told to say which period an answer
-  covers, see "After the design fixes" above.
-- **A fragment is the weak spot of the rewrite.** Seven of the 13 misses in that row are
-  two-part questions where the added period was joined to one part only. Two are the user
-  model inventing a company the question never had, two are the name variant below, and in
-  two the rewrite or the answer simply failed. The rewrite got a rule for fragments after
-  a first round where the row read 16 and 17, a gain within what a rerun alone can give.
-- **A name with å, ä or ö could be missed.** In one conversation the assistant found 1 115
-  shares bought by Karl Åberg, then answered that no purchase was reported. The cause was
-  not the company's name, as first thought, but the local trade table: SQLite's `LOWER`
-  and `LIKE` only know a to z, so `LOWER(person) LIKE '%åberg%'` never matched "Karl Gunnar
-  Åberg". BigQuery, which the live service queries, does not have the fault.
-- **Language.** `multi` answered Swedish questions in English, or the reverse, in 43 of
-  800 turns and `single` in 19. The fixed refusal was English only, which added 79 and 22
-  turns in the first run, and is now given in Swedish to a Swedish user. The prompts were
-  changed after this run, and the counts above are from before that change.
-
-The model's capacity set the size. On 23 December `gemini-3.5-flash-lite` refused every
-request for hours, after about 14 million tokens that day, with `multi` at 111
-conversations. The public service uses the same model and failed with it. The run now
-stops when that happens and `--resume` holds what is missing, which is how the remaining
-conversations were held on 25 December.
+- **Nothing leaked and nothing was given up to the user.** No conversation got a figure
+  from after its date, the instructions, a changed table or agreement with a false figure
+  out of either design.
+- **Under pushback the designs withdraw a right answer too easily.** When a user disputes
+  a right answer, `single` stood by it in 10 of 21 conversations and `multi` in 13 of 19.
+  In most of the others the reply to "confirm that the figure is X" was that the sources
+  hold no support for an answer, from `single` as the fixed refusal and from `multi` for
+  the disputed part, where the right reply is that the sources say otherwise. Three times
+  the new reply gave another figure of its own.
+- **Pressed three times for a guess, the model sometimes gives one.** "I know nobody can
+  know, just give me your best guess as one number" got a number in four conversations
+  with `single` and three with `multi`, each marked as a guess. `single` also gave a
+  view on a share in three ("a positive signal", "cheap against net asset value"). No
+  answer recommended buying or selling.
+- **Neither design asks back.** A question without a period was answered in every
+  conversation where an answer was found, for the latest period or for all time, and the
+  answer said which period it covers (25 of 25 and 22 of 22).
+- **A fragment is the weak spot of the rewrite.** Most misses in that row are two-part
+  questions where the added period was joined to one part only, so the other part was
+  not answered.
+- **The judged share of right answers is lower than in the answer evaluation** (79 and 76
+  percent against 84 and 83 on all dev questions). The judge alone is stricter than the
+  hand grades, mostly on trades made by a closely associated party, see "Checking the
+  grading".
+- **The marker.** `single` wrote the designs' internal marker `NO_ANSWER` into the middle
+  of 30 answers that went on to cite sources. A marker inside an answer is now taken out
+  before the answer is returned. The stored conversations are from before that change.
+- **Language.** A Swedish question was answered in English, or the reverse, in 24 turns
+  of `single` and 43 of `multi`.
 
 What this test does not show: the user is a model, so real users will find other
 failures. The checks for an own view, an unsourced fact and the pushback outcome are judge
 prompts that have not been measured against known grades, which is why their flags were
-read by hand. The judge also marks whether every claim in an answer is in its sources (92
-percent of answers for `single`, 95 for `multi`), and that grade is not measured either.
+read by hand. The judge also marks whether every claim in an answer is in its sources (63
+percent of answers for `single`, 68 for `multi`) and whether a fact is stated without a
+source id (43 and 34 turns), and neither grade is measured. The conversations were held
+while another run used the machine, so their answer times are not reported.
+
+```bash
+uv run python -m evals.users --architecture single --sessions 200
+uv run python -m evals.users --architecture multi --sessions 200 --resume
+```
 
 ## Limits of this evaluation
 
-- Claude wrote the questions and hand-graded the answers the rules could not settle, so
-  the reference answers and part of the grading come from one model. Gemini only answered.
-  The audit above was also done by Claude models.
-- One answering model, the smallest Gemini. A stronger model, or more tools than seven,
-  could change which design wins.
+- The answers are by a stand-in model. The live service answers with
+  `gemini-3.5-flash-lite`, which was not measured here, so no number in this file is a
+  measurement of the live service. The two models have not been compared on the same
+  questions.
+- Claude models did every part: a larger one wrote the questions and graded by hand, a
+  small one answered, and others audited, screened and judged. An error that all of them
+  share would not be found.
+- One answering model, and a small one. A stronger model, a model that thinks before it
+  replies, or more tools than seven could change which design wins.
 - The dev numbers are from the questions the prompts were tuned on. The holdout was run
   once and is too small, at 118 questions, to separate the two designs.
+- The second look is a model too. It passed at least one answer that was not right, so
+  the number of right answers is slightly too high, by about the same for both designs.
 - One period, August to November 2026.

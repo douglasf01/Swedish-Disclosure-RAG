@@ -20,6 +20,8 @@ dependencies = [
     "langchain-openai>=1.8.10",
     "langchain-anthropic>=1.9.1",
     "anthropic[vertex]>=2.23.0",
+    "qdrant-client>=1.21.0",
+    "neo4j>=6.4.1",
 ]
 
 [dependency-groups]
@@ -45,3 +47,7 @@ line-length = 100
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = [
+    # Qdrant's local mode, which the tests use, says so on every payload index.
+    "ignore:Payload indexes have no effect in the local Qdrant:UserWarning",
+]

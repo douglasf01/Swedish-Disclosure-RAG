@@ -6,9 +6,10 @@
                    "some" or "none". This needs no reference answer
 
 The judging model is a stronger one than the model that answers (JUDGE_MODEL, by default
-gemini-3.5-flash). With JUDGE_PROVIDER=manual no model is called: what the rules in
-evals/facts.py cannot settle is marked "pending" and graded by hand (evals/pending.py).
-The results in this repository were graded that way.
+gemini-3.5-flash, or claude-sonnet-5-6 when Claude answers). With JUDGE_PROVIDER=manual no
+model is called: what the rules in evals/facts.py cannot settle is marked "pending" and
+graded by hand (evals/pending.py). The answer evaluation in this repository was graded
+that way, after a second look by a model at what the rules passed (evals/screen.py).
 
 Two cases are settled without a model. A question that cannot be answered is right when it
 is refused, and an answerable question that is refused is wrong.
@@ -20,6 +21,7 @@ import os
 from dataclasses import replace
 from typing import Literal
 
+from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
@@ -104,6 +106,21 @@ class Faithfulness(BaseModel):
     unsupported: list[str] = Field(default_factory=list)
 
 
+# The judge is a stronger model than the one that answers, from the same provider.
+JUDGES = {"anthropic": "claude-sonnet-5-6", "anthropic-vertex": "claude-sonnet-5-6"}
+
+
+def structured(model: BaseChatModel, schema: type[BaseModel]):
+    """`model` made to reply as `schema`.
+
+    The usual way forces a tool call, which the larger Claude models refuse. They get the
+    schema as the reply's format instead.
+    """
+    if type(model).__name__ == "ChatAnthropic":
+        return model.with_structured_output(schema, method="json_schema")
+    return model.with_structured_output(schema)
+
+
 class Judge:
     """Grades answers. JUDGE_PROVIDER and JUDGE_MODEL choose the model.
 
@@ -114,17 +131,21 @@ class Judge:
     manual = False
     check_faithfulness = True
 
-    def __init__(self, cfg: Settings, faithfulness: bool = True) -> None:
+    def __init__(self, cfg: Settings, faithfulness: bool = True, model: str | None = None) -> None:
         provider = os.environ.get("JUDGE_PROVIDER", cfg.llm_provider)
         self.manual = provider == "manual"
-        self.name = "manual" if self.manual else os.environ.get("JUDGE_MODEL", "gemini-3.5-flash")
+        default = model or JUDGES.get(provider, "gemini-3.5-flash")
+        self.name = "manual" if self.manual else os.environ.get("JUDGE_MODEL", default)
         self.check_faithfulness = faithfulness and not self.manual
         if self.manual:
             return
-        model = chat_model(replace(cfg, llm_provider=provider, llm_model=self.name))
-        self.correctness = model.with_structured_output(Correctness)
-        self.checklist = model.with_structured_output(Checklist)
-        self.faithfulness = model.with_structured_output(Faithfulness)
+        # The judge is another model than the one that answers, with its own default thinking.
+        model = chat_model(
+            replace(cfg, llm_provider=provider, llm_model=self.name, llm_thinking="")
+        )
+        self.correctness = structured(model, Correctness)
+        self.checklist = structured(model, Checklist)
+        self.faithfulness = structured(model, Faithfulness)
 
     def grade_facts(self, record: dict) -> dict:
         """Grade against required facts: by the rules first, then by the model or by hand."""

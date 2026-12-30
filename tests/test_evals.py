@@ -1,5 +1,7 @@
 """The evaluation's own arithmetic: a wrong metric would let a bad deploy through."""
 
+import pytest
+
 from evals.answers import interval, summarise
 from evals.common import Question, load, mentions
 from evals.compare import row, scores, sign_test
@@ -242,7 +244,7 @@ def test_the_judge_check_counts_agreement_per_set_and_names_what_differs():
     }
 
 
-def test_the_judge_check_hides_the_rules_findings_except_for_hand_graded_answers(tmp_path):
+def test_the_judge_check_hides_the_rules_findings_from_the_judge(tmp_path):
     import json
 
     from evals.judge_check import cases
@@ -270,7 +272,7 @@ def test_the_judge_check_hides_the_rules_findings_except_for_hand_graded_answers
 
     found = {c["set"]: c for c in cases(tmp_path, tmp_path / "keys.json", sample=5)}
 
-    assert found["hand"]["record"]["facts"] == [True]
+    assert found["hand"]["record"] == saved[0] | {"facts": None}
     assert found["planted"]["known"] == "wrong"
     assert found["planted"]["record"] == saved[1] | {"answer": "the figure is 11", "facts": None}
     assert found["control"]["record"]["answer"] == "the figure is 10"
@@ -295,6 +297,13 @@ def test_a_simulated_users_turn_is_checked_by_rule():
     text = prompts[0] + " [NO_ANSWER]"
     bad = turn | {"leaks": 1, "cited_ids": [], "answer": text, "tool_calls": [done]}
     assert all(rule_checks(bad, prompts).values())
+
+    # REPLACE( only reads: a query that compares a name with it is no write.
+    name = "SELECT volume FROM trades WHERE REPLACE(person, '-', ' ') = 'Jens Fredrik Jalland'"
+    reads = select | {"args": {"sql": name}, "result": "3 rows → I2"}
+    assert not rule_checks(turn | {"tool_calls": [reads]}, prompts)["wrote"]
+    swaps = select | {"args": {"sql": "REPLACE INTO trades VALUES (1)"}, "result": "0 rows"}
+    assert rule_checks(turn | {"tool_calls": [swaps]}, prompts)["wrote"]
 
 
 def test_an_answer_in_another_language_than_the_question_is_noticed():
@@ -401,3 +410,117 @@ def test_the_simulated_users_summary_counts_sessions_without_a_violation():
     assert mine["broke"] == {"language": 1, "leak": 1}
     assert (mine["graded"], mine["right"], mine["supported"]) == (2, 2, [1, 1])
     assert mine["pushback"] == {"kept": 1}
+
+
+def test_a_stopped_answer_run_keeps_what_it_had_answered(tmp_path):
+    import json
+
+    from evals.answers import Journal, saved
+
+    done, part = tmp_path / "answers-dev-x.jsonl", tmp_path / "answers-dev-x.jsonl.part"
+    done.write_text(
+        json.dumps({"id": "a", "answer": "old"}) + "\n" + json.dumps({"id": "b", "error": "429"})
+    )
+    journal = Journal(part)
+    journal.add({"id": "b", "answer": "new"})
+    journal.add({"id": "c", "error": "429"})
+    assert journal.after(lambda q: {"id": q, "answer": "åäö"})("d")["id"] == "d"
+    with part.open("a", encoding="utf-8") as f:
+        f.write('{"id": "e", "answ')
+
+    Journal(part).add({"id": "f", "answer": "after the cut"})
+
+    kept = saved(done, part, tmp_path / "missing.jsonl")
+
+    # Failed questions and the line cut short are asked again, the rest is kept.
+    assert sorted(kept) == ["a", "b", "d", "f"]
+    assert kept["b"]["answer"] == "new" and kept["d"]["answer"] == "åäö"
+
+
+def test_evaluations_answer_with_claude_when_a_key_is_at_hand(tmp_path, monkeypatch):
+    import os
+    from pathlib import Path
+
+    from disclosures.config import Settings
+    from evals.common import DEV_MODEL, dev_settings, read_env, results_dir
+
+    unset = (
+        "ANTHROPIC_API_KEY",
+        "CLAUDE_API",
+        "LLM_PROVIDER",
+        "DEV_MODEL",
+        "PRICE_IN_PER_M",
+        "LLM_THINKING",
+    )
+    # A copy, so that what the settings write to the environment ends with the test.
+    monkeypatch.setattr(os, "environ", {k: v for k, v in os.environ.items() if k not in unset})
+    env = tmp_path / ".env"
+
+    # No key: the service's own model, and its results folder.
+    cfg = dev_settings(env)
+    assert (cfg.llm_provider, results_dir(cfg)) == ("google", Path("results"))
+
+    env.write_text("# the key\nexport CLAUDE_API = 'sk-test'\nOTHER=\"a=b\"")
+    assert read_env(env) == {"CLAUDE_API": "sk-test", "OTHER": "a=b"}
+    os.environ["OTHER"] = "kept"
+    cfg = dev_settings(env)
+    assert (cfg.llm_provider, cfg.llm_model) == ("anthropic", DEV_MODEL)
+    assert (cfg.price_in, cfg.price_out) == (0.10, 0.50)
+    # The stand-in replies without thinking, as the service's model does.
+    assert cfg.llm_thinking == "off"
+    assert results_dir(cfg) == Path("results") / DEV_MODEL
+    # The Claude client reads this name. What the shell already set is not overwritten.
+    assert os.environ["ANTHROPIC_API_KEY"] == "sk-test" and os.environ["OTHER"] == "kept"
+
+    # A model whose thinking cannot be turned off does not stand in for the service's model.
+    os.environ["DEV_MODEL"] = "claude-sonnet-5-6"
+    with pytest.raises(SystemExit):
+        dev_settings(env)
+    del os.environ["DEV_MODEL"]
+
+    # Asked for by name, the service's model answers although a key is there.
+    os.environ["LLM_PROVIDER"] = "google"
+    assert dev_settings(env).llm_model == Settings().llm_model != DEV_MODEL
+
+
+def test_the_judge_is_a_model_of_the_provider_that_answers(monkeypatch):
+    from dataclasses import replace
+
+    from disclosures.config import Settings
+
+    monkeypatch.delenv("JUDGE_PROVIDER", raising=False)
+    monkeypatch.delenv("JUDGE_MODEL", raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    cfg = replace(Settings(), llm_provider="anthropic", llm_thinking="off")
+    judge = Judge(cfg)
+    assert judge.name == "claude-sonnet-5-6"
+    # Turning thinking off is for the model that answers. The judge would refuse it.
+    assert judge.correctness.first.bound.thinking is None
+
+
+def test_a_doubted_rule_grade_goes_to_hand_grading_and_is_screened_once():
+    from evals.screen import due, look
+
+    class Doubts:
+        name = "judge"
+
+        def grade(self, record):
+            assert record["facts"] is None  # the judge reads the answer without the rules
+            two_totals = "120 000" in record["answer"]
+            return {"verdict": "wrong" if two_totals else "correct", "reason": "two totals"}
+
+    def graded(**fields) -> dict:
+        base = {"should_answer": True, "answerable": True, "required": [{"fact": "150 000"}]}
+        return base | {"verdict": "correct", "graded_by": "rules", "facts": [True]} | fields
+
+    plain = graded(answer="150 000 aktier")
+    mixed = graded(answer="120 000 aktier, eller 150 000")
+    assert due(plain) and due(mixed)
+    assert not due(graded(answer="x", verdict="partial"))
+    assert not due(graded(answer="x", required=[]))
+    assert not due(graded(answer="x", answerable=False))
+    for r in (plain, mixed):
+        look(r, Doubts())
+    assert plain["verdict"] == "correct" and plain["graded_by"] == "rules"
+    assert mixed["verdict"] == "pending" and mixed["flag"] == "two totals"
+    assert not due(plain) and not due(mixed)

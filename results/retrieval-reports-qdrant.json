@@ -1,0 +1,41 @@
+{
+  "corpus": "reports",
+  "split": "dev",
+  "store": "qdrant",
+  "passages": 62020,
+  "rows": [
+    {
+      "mode": "bm25",
+      "questions": 124,
+      "hit@1": 0.556,
+      "hit@3": 0.653,
+      "hit@8": 0.685,
+      "mrr": 0.607,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 5.8
+    },
+    {
+      "mode": "dense",
+      "questions": 124,
+      "hit@1": 0.887,
+      "hit@3": 1.0,
+      "hit@8": 1.0,
+      "mrr": 0.937,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 28.6
+    },
+    {
+      "mode": "hybrid",
+      "questions": 124,
+      "hit@1": 0.685,
+      "hit@3": 0.847,
+      "hit@8": 0.984,
+      "mrr": 0.78,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 23.3
+    }
+  ]
+}

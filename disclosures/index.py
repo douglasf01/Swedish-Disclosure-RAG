@@ -15,6 +15,9 @@ An index's version is a fingerprint of its two files. The web service reports th
 it has loaded, so the job can tell whether the service has its latest indexes.
 
     uv run python -m disclosures.index [--only press] [--fresh]
+
+With VECTOR_STORE=qdrant the passages are also sent to the vector database, see
+`disclosures/cloud/vectors.py`.
 """
 
 from __future__ import annotations
@@ -274,7 +277,11 @@ def main() -> None:
     embedder = FastEmbedder(cfg.embed_model, cfg.model_cache)
     for corpus in args.only:
         print(f"{corpus}: ", end="")
-        rebuild(con, corpus, cfg.index_dir(corpus), embedder, args.fresh)
+        index = rebuild(con, corpus, cfg.index_dir(corpus), embedder, args.fresh)
+        if cfg.vector_store == "qdrant":
+            from .cloud.vectors import qdrant_retriever
+
+            print(f"{corpus} in Qdrant: {qdrant_retriever(cfg, corpus, embedder).sync(index)}")
 
 
 if __name__ == "__main__":

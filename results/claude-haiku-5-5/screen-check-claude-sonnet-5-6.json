@@ -1,0 +1,30 @@
+{
+  "judge": "claude-sonnet-5-6",
+  "hand": {
+    "answers": 212,
+    "agree": 184,
+    "differ": {
+      "correct -> wrong": 2,
+      "partial -> correct": 1,
+      "partial -> wrong": 25
+    }
+  },
+  "planted": {
+    "answers": 11,
+    "agree": 11,
+    "differ": {}
+  },
+  "control": {
+    "answers": 11,
+    "agree": 11,
+    "differ": {}
+  },
+  "rules": {
+    "answers": 150,
+    "agree": 143,
+    "differ": {
+      "correct -> partial": 1,
+      "correct -> wrong": 6
+    }
+  }
+}

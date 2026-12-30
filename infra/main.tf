@@ -31,6 +31,7 @@ locals {
     "monitoring.googleapis.com",
     "billingbudgets.googleapis.com",
     "cloudresourcemanager.googleapis.com",
+    "secretmanager.googleapis.com",
   ]
   # Placeholder images let Terraform create the service and job before the first build.
   # After that the image is set by scripts/deploy.sh or the deploy workflow.
@@ -44,6 +45,9 @@ locals {
     WAREHOUSE            = "bigquery"
     WAREHOUSE_DATASET    = google_bigquery_dataset.warehouse.dataset_id
     DAILY_QUESTION_CAP   = tostring(var.daily_question_cap)
+    SPECIALISTS          = var.specialists
+    VECTOR_STORE         = var.vector_store
+    GRAPH_STORE          = var.graph_store
   }
 }
 

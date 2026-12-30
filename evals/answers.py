@@ -32,6 +32,18 @@ With JUDGE_PROVIDER=manual nothing calls a judge model: what the rules cannot se
 "pending" and graded by hand with evals/pending.py. `uv run python -m evals.compare` then puts
 the runs side by side.
 
+Every answer is written to `<result file>.part` as soon as it is finished, so a run that is
+stopped, or that the model's quota stops, loses nothing. `--resume` picks it up from there:
+
+    uv run python -m evals.answers --architecture single --resume
+
+On a machine with a Claude API key (ANTHROPIC_API_KEY or CLAUDE_API, in the environment or in
+`.env`) the questions are answered by Claude and the results go to a folder named after the
+model, so that development does not use up the quota the live service answers with. The
+service's own model answers when asked for by name, and its results go to results/:
+
+    LLM_PROVIDER=google uv run python -m evals.answers --architecture single
+
 As a gate before a deploy, on a fixed sample of the dev questions:
 
     uv run python -m evals.answers --sample 40 --min-right 0.75
@@ -44,6 +56,7 @@ import json
 import math
 import random
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, replace
@@ -54,7 +67,16 @@ from disclosures.config import Settings
 from disclosures.telemetry import cost_usd
 from disclosures.wiring import ARCHITECTURES, build_assistant, load_retrievers
 
-from .common import QUESTIONS, SPLITS, Question, load, mentions, patient
+from .common import (
+    QUESTIONS,
+    SPLITS,
+    Question,
+    dev_settings,
+    load,
+    mentions,
+    patient,
+    results_dir,
+)
 from .facts import check_all
 from .judge import Judge
 
@@ -205,6 +227,52 @@ def summarise(records: list[dict]) -> dict:
     return summary
 
 
+def saved(*paths: Path) -> dict[str, dict]:
+    """The answers already on file by question, later files first in line.
+
+    Failed questions are left out so that they are asked again. So is a last line cut short,
+    which is what a run stopped in the middle of writing leaves behind.
+    """
+    kept: dict[str, dict] = {}
+    for path in paths:
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if "error" not in r:
+                kept[r["id"]] = r
+    return kept
+
+
+class Journal:
+    """Writes every finished answer to a file at once, so a stopped run loses nothing.
+
+    The run's own result file is written when the last question is done. Until then the
+    answers are here, one line each, and `--resume` reads them back.
+    """
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.lock = threading.Lock()
+        if path.exists() and not path.read_text(encoding="utf-8").endswith("\n"):
+            # A line cut short must not swallow the answer written after it.
+            with path.open("a", encoding="utf-8") as f:
+                f.write("\n")
+
+    def add(self, r: dict) -> dict:
+        if "error" not in r:
+            with self.lock, self.path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        return r
+
+    def after(self, call):
+        """`call`, with its answer written down in the same thread that made it."""
+        return lambda q: self.add(call(q))
+
+
 def label(cfg: Settings, team: str) -> str:
     """The name of a run, as its results file carries it: 'multi', 'single', 'multi-press', ..."""
     name = cfg.architecture
@@ -236,7 +304,7 @@ def main() -> None:
     )
     ap.add_argument("--no-judge", action="store_true", help="skip the judge model's grades")
     ap.add_argument("--min-right", type=float, help="fail unless the share right reaches this")
-    ap.add_argument("--out", type=Path, default=Path("results"))
+    ap.add_argument("--out", type=Path, help="results folder, by default the model's own")
     ap.add_argument("--repeat", type=int, default=1, help="answer every question this many times")
     ap.add_argument(
         "--resume",
@@ -245,7 +313,8 @@ def main() -> None:
     )
     args = ap.parse_args()
 
-    cfg = Settings()
+    cfg = dev_settings()
+    args.out = args.out or results_dir(cfg)
     if args.specialists:
         cfg = replace(cfg, specialists=args.specialists)
     if args.architecture:
@@ -305,6 +374,7 @@ def main() -> None:
         return old | {"expected": q.expected} | judge.grade(old | {"expected": q.expected})
 
     args.out.mkdir(parents=True, exist_ok=True)
+    print(f"answering with {cfg.llm_model}, results in {args.out}", flush=True)
     for k in range(1, args.repeat + 1):
         # Repeated runs measure how much the answers vary. Each gets its own file.
         stem = f"answers-{args.split}-{name}" + (f"-r{k}" if args.repeat > 1 else "")
@@ -317,12 +387,13 @@ def main() -> None:
                 records = list(pool.map(regrade, old))
             else:
                 path = args.out / f"{stem}.jsonl"
-                kept = {}
-                if args.resume and path.exists():
-                    with path.open(encoding="utf-8") as f:
-                        kept = {r["id"]: r for r in map(json.loads, f) if "error" not in r}
+                part = args.out / f"{stem}.jsonl.part"
+                if not args.resume:
+                    part.unlink(missing_ok=True)
+                kept = saved(path, part) if args.resume else {}
+                journal = Journal(part)
                 todo = [q for q in questions if q.id not in kept]
-                fresh = {r["id"]: r for r in pool.map(run, todo)}
+                fresh = {r["id"]: r for r in pool.map(journal.after(run), todo)}
                 records = [kept.get(q.id) or fresh[q.id] for q in questions]
         failed = [r for r in records if "error" in r]
         if failed:
@@ -341,6 +412,7 @@ def main() -> None:
             for r in records:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
         (args.out / f"{stem}.json").write_text(json.dumps(summary, indent=2))
+        (args.out / f"{stem}.jsonl.part").unlink(missing_ok=True)
         print(json.dumps(summary, indent=2))
 
     if args.min_right is not None and summary["leaks"]:

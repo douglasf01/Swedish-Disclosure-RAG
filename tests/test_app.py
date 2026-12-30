@@ -88,6 +88,19 @@ def test_search_and_health_need_no_model(retriever):
         assert "Swedish Disclosure RAG" in c.get("/").text
 
 
+def test_health_reports_the_knowledge_graph_when_one_is_loaded(retriever, graph):
+    from disclosures.cloud.graph import MemoryGraph
+
+    assistant = MultiAgent([PressSpecialist(retriever, ScriptedModel())], ScriptedModel())
+    app = create_app(assistant, {"press": retriever}, Settings(), graph=MemoryGraph(graph))
+    with TestClient(app) as c:
+        health = c.get("/health").json()
+    assert health["graph"] == {"nodes": len(graph.nodes), "edges": len(graph.edges), "version": ""}
+    assert health["specialists"] == ["press", "insider"]  # no reports index in this test
+    with client(retriever, []) as c:
+        assert "graph" not in c.get("/health").json()
+
+
 def test_a_follow_up_is_rewritten_with_the_earlier_turns_and_then_answered(retriever):
     lead = ScriptedModel(final("Vad betalar Beta för Gamma?"))
     worker = ScriptedModel(search(query="Beta Gamma pris"), final("400 MSEK [P1]."))

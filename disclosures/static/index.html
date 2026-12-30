@@ -157,13 +157,13 @@
   <div class="two rows">
     <section class="col" data-design="single">
       <h2 class="name">Single agent <span id="status-single" role="status"></span></h2>
-      <p class="what">One model with all seven tools.</p>
+      <p class="what" id="what-single">One model with all seven tools.</p>
       <p class="answer" id="answer-single"></p>
       <dl class="stats" id="stats-single" hidden></dl>
     </section>
     <section class="col" data-design="multi">
       <h2 class="name">Multi-agent <span id="status-multi" role="status"></span></h2>
-      <p class="what">Three specialists with their own tools, a supervisor and a judge.</p>
+      <p class="what" id="what-multi">Three specialists with their own tools, a supervisor and a judge.</p>
       <p class="answer" id="answer-multi"></p>
       <dl class="stats" id="stats-multi" hidden></dl>
     </section>
@@ -201,11 +201,13 @@
 <script>
 const $ = id => document.getElementById(id)
 const ORDER = ["single", "multi"]
-const TEAM = ["press", "reports", "insider"]  // drawn before any question has been asked
-const KINDS = {press: "press release", reports: "report", insider: "insider register"}
+let TEAM = ["press", "reports", "insider"]  // until the service says which sources it has
+const KINDS = {press: "press release", reports: "report", insider: "insider register", graph: "knowledge graph"}
 const DOCUMENT_TOOLS = ["search", "latest", "list_companies"]
-const TOOLSETS = {press: DOCUMENT_TOOLS, reports: DOCUMENT_TOOLS, insider: ["query_trades"]}
-const LABELS = {search: "Search", latest: "Newest first", list_companies: "Company names", query_trades: "SQL query"}
+const TOOLSETS = {press: DOCUMENT_TOOLS, reports: DOCUMENT_TOOLS, insider: ["query_trades"], graph: ["find", "links", "events", "path"]}
+const LABELS = {search: "Search", latest: "Newest first", list_companies: "Company names", query_trades: "SQL query",
+  find: "Find by name", links: "Relations", events: "Events", path: "Connection"}
+const NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 const REFUSALS = ["I could not find support for an answer in the sources.", "Jag hittade inget stöd för ett svar i källorna."]
 const EXAMPLES = [
   "Vad var Epirocs orderingång i tredje kvartalet 2026?",
@@ -236,7 +238,7 @@ const status = s => s.stopped_early ? "Stopped early" : s.answerable ? "Answered
 // The single agent's tools carry their source in the name: press_search, insider_query_trades.
 function split(call) {
   const cut = call.name.indexOf("_")
-  return TEAM.includes(call.name.slice(0, cut)) ? [call.name.slice(0, cut), call.name.slice(cut + 1)] : ["", call.name]
+  return call.name.slice(0, cut) in TOOLSETS ? [call.name.slice(0, cut), call.name.slice(cut + 1)] : ["", call.name]
 }
 
 // The tools of one source, drawn inside the box that can use them. With `calls`, a tool
@@ -590,12 +592,19 @@ for (const text of EXAMPLES) {
   $("examples").append(b)
 }
 
+for (const design of ORDER) draw(design)
+
 fetch("/health").then(r => r.json()).then(d => {
   const newest = d.corpora.press && d.corpora.press.newest
   if (newest) $("newest").textContent = ` The data runs from 2026-08-01 to ${newest.slice(0, 10)}.`
+  if (d.specialists && d.specialists.length) {
+    TEAM = d.specialists
+    const tools = TEAM.reduce((n, name) => n + (TOOLSETS[name] || []).length, 0)
+    $("what-single").textContent = `One model with all ${NUMBERS[tools] || tools} tools.`
+    $("what-multi").textContent = `${capital(NUMBERS[TEAM.length] || String(TEAM.length))} specialists with their own tools, a supervisor and a judge.`
+    for (const design of ORDER) if (!state[design]) draw(design)
+  }
 }).catch(() => {})
-
-for (const design of ORDER) draw(design)
 
 $("f").addEventListener("submit", async e => {
   e.preventDefault()

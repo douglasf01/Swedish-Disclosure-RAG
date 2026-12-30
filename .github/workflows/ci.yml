@@ -7,6 +7,24 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # The two databases the search and the knowledge graph can live in. With them the
+    # tests that compare each database with its file-based counterpart run too.
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.21.0
+        ports: ["6333:6333"]
+      neo4j:
+        image: neo4j:5-community
+        env:
+          NEO4J_AUTH: neo4j/testpassword
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p testpassword 'RETURN 1'"
+          --health-interval 10s --health-timeout 5s --health-retries 12
+    env:
+      TEST_QDRANT_URL: http://localhost:6333
+      TEST_NEO4J_URI: bolt://localhost:7687
+      TEST_NEO4J_PASSWORD: testpassword
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

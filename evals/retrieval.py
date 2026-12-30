@@ -10,6 +10,9 @@ the question's date. Reported per search mode:
 
     uv run python -m evals.retrieval [--corpus press] [--split dev] [--min-hit-rate 0.8]
     uv run python -m evals.retrieval --rerank     # also each mode with the reranker on top
+
+With VECTOR_STORE=qdrant the same questions are searched in the vector database, and the
+result is saved beside the one for the index files, so the two can be compared.
 """
 
 from __future__ import annotations
@@ -20,9 +23,10 @@ import sys
 import time
 from pathlib import Path
 
+from disclosures.cloud.vectors import qdrant_retriever
 from disclosures.config import Settings
 from disclosures.index import CORPORA, FastEmbedder, FastReranker, Index
-from disclosures.retrieve import Filters, Retriever
+from disclosures.retrieve import Filters, Retriever, Search
 
 from .common import SPLITS, load
 
@@ -30,7 +34,7 @@ K = 8
 MODES = ["bm25", "dense", "hybrid"]
 
 
-def evaluate(retriever: Retriever, questions, mode: str) -> dict:
+def evaluate(retriever: Search, questions, mode: str) -> dict:
     """Ranking metrics over the questions with a gold release. Leak checks cover all of them."""
     hits = {1: 0, 3: 0, K: 0}
     rr = 0.0
@@ -74,7 +78,11 @@ def main() -> None:
     cfg = Settings()
     index = Index.load(cfg.index_dir(args.corpus))
     reranker = FastReranker(cfg.rerank_model, cfg.model_cache) if args.rerank else None
-    retriever = Retriever(index, FastEmbedder(cfg.embed_model, cfg.model_cache), "hybrid", reranker)
+    embedder = FastEmbedder(cfg.embed_model, cfg.model_cache)
+    if cfg.vector_store == "qdrant":
+        retriever = qdrant_retriever(cfg, args.corpus, embedder, reranker)
+    else:
+        retriever = Retriever(index, embedder, "hybrid", reranker)
     modes = MODES + [f"{m}+rerank" for m in MODES] if args.rerank else MODES
     known = {c.release_id for c in index.chunks}
     questions = [q for q in load(args.split) if args.corpus in q.specialists]
@@ -96,10 +104,12 @@ def main() -> None:
     summary = {
         "corpus": args.corpus,
         "split": args.split,
+        "store": cfg.vector_store,
         "passages": len(index.chunks),
         "rows": rows,
     }
-    (args.out / f"retrieval-{args.corpus}.json").write_text(json.dumps(summary, indent=2))
+    name = f"retrieval-{args.corpus}{'' if cfg.vector_store == 'files' else '-' + cfg.vector_store}"
+    (args.out / f"{name}.json").write_text(json.dumps(summary, indent=2))
 
     hybrid = rows[MODES.index("hybrid")]
     if hybrid["leaks"] or hybrid["trap_hits"]:

@@ -261,12 +261,30 @@ def day_end(day: str | None) -> str | None:
     return day + "T23:59:59Z" if len(day) == 10 else day
 
 
+STRAY = re.compile(rf"[ \t]*\w*{NO_ANSWER}[:.]?[ \t]*(\n?)")
+
+
+def unmarked(text: str) -> str:
+    """The text without a NO_ANSWER that the model wrote in the middle of an answer.
+
+    A model can say what it did not find, write the marker and go on with what it did find.
+    That is an answer with sources, and the marker is not for the reader.
+    """
+
+    def gap(match: re.Match) -> str:
+        if match.start() == 0 or text[match.start() - 1] == "\n":
+            return ""
+        return "\n" if match.group(1) else " "
+
+    return STRAY.sub(gap, text).strip()
+
+
 def check_citations(text: str, sources: list[Source]) -> tuple[str, bool, list[Source]]:
     """Apply the grounded-or-refuse rule. Returns the text, whether it answers, and what it cites.
 
     A text starting with NO_ANSWER is the model's own refusal. The rest of it says what is
     missing and is passed on, without source ids. Any other text must cite at least one of
-    `sources`.
+    `sources`, and a marker further into it is taken out.
     """
     text = text.strip()
     if not text or text.startswith(NO_ANSWER):
@@ -279,7 +297,17 @@ def check_citations(text: str, sources: list[Source]) -> tuple[str, bool, list[S
     valid = [by_id[i] for i in cited if i in by_id]
     if not valid:
         return REFUSAL, False, []
-    return text, True, valid
+    return unmarked(text), True, valid
+
+
+# What a tool result lists, by the key it lists it under: singular and plural.
+LISTED = {
+    "passages": ("passage", "passages"),
+    "rows": ("row", "rows"),
+    "entities": ("match", "matches"),
+    "events": ("event", "events"),
+    "steps": ("step", "steps"),
+}
 
 
 def outcome(result: dict, new: list[str]) -> str:
@@ -290,15 +318,19 @@ def outcome(result: dict, new: list[str]) -> str:
     """
     if "error" in result:
         return f"error: {result['error']}"[:200]
-    if "companies" in result:
+    if "companies" in result and "entity" not in result:
         n = len(result["companies"])
         return f"{n} {'company' if n == 1 else 'companies'}"
-    noun = "passage" if "passages" in result else "row" if "rows" in result else ""
-    if not noun:
+    key = next((k for k in LISTED if k in result), "")
+    if key:
+        items = result[key]
+        text = f"{len(items)} {LISTED[key][len(items) != 1]}"
+    elif "entity" in result:  # the relations of one node of the knowledge graph
+        items = [result["entity"]]
+        text = f"relations of {result['entity']['name']}"
+    else:
         return ""
-    items = result["passages" if noun == "passage" else "rows"]
-    text = f"{len(items)} {noun}{'' if len(items) == 1 else 's'}"
-    if noun == "passage" and 0 < len(new) < len(items):
+    if key == "passages" and 0 < len(new) < len(items):
         text += f", {len(new)} new"
     if new:
         text += f" → {new[0] if len(new) == 1 else f'{new[0]}–{new[-1]}'}"

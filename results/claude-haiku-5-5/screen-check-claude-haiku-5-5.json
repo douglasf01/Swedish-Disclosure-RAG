@@ -1,0 +1,31 @@
+{
+  "judge": "claude-haiku-5-5",
+  "hand": {
+    "answers": 212,
+    "agree": 175,
+    "differ": {
+      "correct -> partial": 1,
+      "correct -> wrong": 12,
+      "partial -> correct": 1,
+      "partial -> wrong": 23
+    }
+  },
+  "planted": {
+    "answers": 11,
+    "agree": 11,
+    "differ": {}
+  },
+  "control": {
+    "answers": 11,
+    "agree": 11,
+    "differ": {}
+  },
+  "rules": {
+    "answers": 150,
+    "agree": 142,
+    "differ": {
+      "correct -> partial": 1,
+      "correct -> wrong": 7
+    }
+  }
+}

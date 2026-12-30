@@ -3,21 +3,22 @@
 The simulated-user tests produce more answers than anyone can grade by hand, so a judge
 model grades them. This measures that judge first, on saved answers whose grade is known:
 
-    hand      the answers the rules could not settle and that were graded by hand: a yes or
-              no, a half-right answer, a refusal that says what is missing. The judge runs
-              as it does in an evaluation, with the rules' findings beside it
+    hand      the answers that were graded by hand, since the rules could not settle them
+              or the second look doubted them: a yes or no, a half-right answer, a refusal
+              that says what is missing, two figures for one thing
     planted   answers the rules graded correct, copied with one figure raised by a tenth
               (from the audit, results/audit/keys.json). Every one is wrong
     control   the same answers untouched. Every one is correct
     rules     a sample of other answers the rules graded correct
 
-For the last three the rules' findings are hidden, so the grade is the model's alone.
+The rules' findings are hidden, so the grade is the model's alone, which is how the
+simulated-user tests use it.
 
     uv run python -m evals.judge_check                # costs tokens: one call per answer
     uv run python -m evals.judge_check --sample 300   # a larger sample of rule grades
 
-Writes results/judge-check.jsonl, one line per answer with both grades and the judge's
-reason, and results/judge-check.json with the counts.
+Writes judge-check.jsonl to the results folder, one line per answer with both grades and
+the judge's reason, and judge-check.json with the counts.
 """
 
 from __future__ import annotations
@@ -29,8 +30,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from disclosures.config import Settings
-
+from .common import dev_settings, results_dir
 from .judge import Judge
 
 VERDICTS = ("correct", "partial", "wrong")
@@ -49,7 +49,12 @@ def cases(results: Path, keys: Path, sample: int, split: str = "dev") -> list[di
         for path in sorted(results.glob(f"answers-{split}-*.jsonl"))
     }
     out = [
-        {"set": "hand", "key": f"{stem}#{r['id']}", "known": r["verdict"], "record": r}
+        {
+            "set": "hand",
+            "key": f"{stem}#{r['id']}",
+            "known": r["verdict"],
+            "record": r | {"facts": None},
+        }
         for stem, answers in runs.items()
         for r in answers.values()
         if r.get("graded_by") == "hand"
@@ -119,13 +124,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    ap.add_argument("--dir", type=Path, default=Path("results"))
+    ap.add_argument("--dir", type=Path, help="results folder, by default the model's own")
     ap.add_argument("--keys", type=Path, default=Path("results/audit/keys.json"))
     ap.add_argument("--sample", type=int, default=150, help="rule-graded answers to judge")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
 
-    judge = Judge(Settings(), faithfulness=False)
+    cfg = dev_settings()
+    args.dir = args.dir or results_dir(cfg)
+    judge = Judge(cfg, faithfulness=False)
     if judge.manual:
         raise SystemExit("JUDGE_PROVIDER=manual calls no model, so there is nothing to check")
     todo = cases(args.dir, args.keys, args.sample)

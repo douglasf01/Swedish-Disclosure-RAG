@@ -1,7 +1,7 @@
 """Settings, read from environment variables so the same image runs locally and in the cloud.
 
-`LLM_PROVIDER`, `STORAGE_PROVIDER` and `WAREHOUSE` choose an implementation in
-`disclosures/cloud/`. Everything else is plain configuration.
+`LLM_PROVIDER`, `STORAGE_PROVIDER`, `WAREHOUSE`, `VECTOR_STORE` and `GRAPH_STORE` choose an
+implementation in `disclosures/cloud/`. Everything else is plain configuration.
 """
 
 from __future__ import annotations
@@ -35,11 +35,23 @@ class Settings:
         default_factory=lambda: _env("RERANK_MODEL", "BAAI/bge-reranker-v2-m3-int8")
     )
 
+    # Where the passages are searched: "files" loads each index into the service's memory,
+    # "qdrant" keeps them in a Qdrant vector database. With no QDRANT_URL the client runs
+    # Qdrant's local mode on files under the data directory, which is for trying it out.
+    vector_store: str = field(default_factory=lambda: _env("VECTOR_STORE", "files"))
+    qdrant_url: str = field(default_factory=lambda: _env("QDRANT_URL", ""))
+    qdrant_api_key: str = field(default_factory=lambda: _env("QDRANT_API_KEY", ""))
+    # Prefix of the collection names, so several environments can share one cluster.
+    qdrant_prefix: str = field(default_factory=lambda: _env("QDRANT_PREFIX", "disclosures"))
+
     # Language model: "google" (the Gemini API with a key, otherwise Vertex AI), "azure"
     # (Azure OpenAI, where LLM_MODEL names the deployment), "anthropic" (the Claude API) or
     # "anthropic-vertex" (Claude on Vertex AI).
     llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER", "google"))
     llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "gemini-3.5-flash-lite"))
+    # "off" asks a Claude model not to think before it replies. Empty leaves the model's own
+    # default. Only some Claude models accept it, the others answer with an error.
+    llm_thinking: str = field(default_factory=lambda: _env("LLM_THINKING", ""))
     api_key: str = field(default_factory=lambda: _env("GEMINI_API_KEY", ""))  # empty = Vertex AI
     azure_endpoint: str = field(default_factory=lambda: _env("AZURE_OPENAI_ENDPOINT", ""))
     azure_api_key: str = field(default_factory=lambda: _env("AZURE_OPENAI_API_KEY", ""))
@@ -58,7 +70,16 @@ class Settings:
     warehouse: str = field(default_factory=lambda: _env("WAREHOUSE", "sqlite"))
     warehouse_dataset: str = field(default_factory=lambda: _env("WAREHOUSE_DATASET", "disclosures"))
 
-    # Which specialists the assistant may consult, comma-separated.
+    # Where the knowledge graph is queried: "files" loads the graph file into memory,
+    # "neo4j" queries a Neo4j graph database.
+    graph_store: str = field(default_factory=lambda: _env("GRAPH_STORE", "files"))
+    neo4j_uri: str = field(default_factory=lambda: _env("NEO4J_URI", ""))
+    neo4j_user: str = field(default_factory=lambda: _env("NEO4J_USER", "neo4j"))
+    neo4j_password: str = field(default_factory=lambda: _env("NEO4J_PASSWORD", ""))
+    neo4j_database: str = field(default_factory=lambda: _env("NEO4J_DATABASE", "neo4j"))
+
+    # Which specialists the assistant may consult, comma-separated. "graph" can be added: it
+    # follows relations between companies, people and events in the knowledge graph.
     specialists: str = field(default_factory=lambda: _env("SPECIALISTS", "press,reports,insider"))
     # How they are put together: "multi" (a supervisor delegates tasks to the specialists and
     # a judge combines their findings) or "single" (one agent holding every specialist's tools).
@@ -78,3 +99,11 @@ class Settings:
 
     def index_dir(self, corpus: str) -> Path:
         return self.data_dir / "index" / corpus
+
+    @property
+    def graph_path(self) -> Path:
+        return self.data_dir / "graph.json"
+
+    @property
+    def uses_graph(self) -> bool:
+        return "graph" in {name.strip() for name in self.specialists.split(",")}

@@ -9,3 +9,5 @@ models/
 infra/.terraform/
 infra/*.tfstate*
 infra/terraform.tfvars
+*.jsonl.part
+results/logs/

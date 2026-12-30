@@ -119,6 +119,22 @@ def test_azure_openai_is_one_more_provider_behind_the_same_interface():
         chat_model(replace(cfg, azure_endpoint=""))
 
 
+def test_claude_replies_get_room_for_the_thinking_that_counts_against_their_limit(monkeypatch):
+    from disclosures.cloud.llm import MAX_OUTPUT_TOKENS, chat_model
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-real-key")
+    model = chat_model(replace(Settings(), llm_provider="anthropic", llm_model="claude-haiku-5-5"))
+    assert type(model).__name__ == "ChatAnthropic" and model.max_tokens > MAX_OUTPUT_TOKENS
+    assert model.thinking is None
+
+    quiet = chat_model(
+        replace(
+            Settings(), llm_provider="anthropic", llm_model="claude-haiku-5-5", llm_thinking="off"
+        )
+    )
+    assert quiet.thinking == {"type": "disabled"}
+
+
 def test_a_rewrite_that_is_empty_or_too_long_falls_back_to_the_users_words():
     from disclosures.agents.followup import Turn, standalone
 

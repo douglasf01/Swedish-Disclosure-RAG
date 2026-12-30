@@ -15,6 +15,11 @@ from ..config import Settings
 
 MAX_OUTPUT_TOKENS = 2000
 MAX_RETRIES = 4  # for rate limits: the Gemini API's free tier allows few calls a minute
+# Claude's limit is set where no reply reaches it. A Claude model that thinks before it
+# replies has those tokens counted against the same limit, and a reply that hits the limit is
+# cut off in the middle. Only tokens that are written are paid for. The Python client refuses
+# more than 21 333 without streaming. LLM_THINKING=off turns the thinking off.
+CLAUDE_MAX_TOKENS = 20_000
 
 
 def chat_model(cfg: Settings) -> BaseChatModel:
@@ -53,9 +58,11 @@ def chat_model(cfg: Settings) -> BaseChatModel:
 
         options = {
             "model": cfg.llm_model,
-            "max_tokens": MAX_OUTPUT_TOKENS,
+            "max_tokens": CLAUDE_MAX_TOKENS,
             "max_retries": MAX_RETRIES,
         }
+        if cfg.llm_thinking == "off":
+            options["thinking"] = {"type": "disabled"}
         if cfg.llm_provider == "anthropic":
             # The Claude API, with ANTHROPIC_API_KEY read by the client.
             return ChatAnthropic(**options)
@@ -83,6 +90,7 @@ def role_model(cfg: Settings, role: str, provider: str, model: str) -> BaseChatM
         cfg,
         llm_provider=os.environ.get(f"{role}_PROVIDER", provider),
         llm_model=os.environ.get(f"{role}_MODEL", model),
+        llm_thinking="",
     )
     return chat_model(chosen)
 

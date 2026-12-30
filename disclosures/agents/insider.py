@@ -3,6 +3,9 @@
 Unlike the document specialists it does not retrieve passages. It queries a table, and
 each query result becomes a source it can cite. The warehouse keeps the SQL in bounds.
 See `disclosures/cloud/warehouse.py` for the rules.
+
+The register holds one source only. When the knowledge graph is switched on, a result also
+carries what the graph knows about the company asked for and the table cannot show.
 """
 
 from __future__ import annotations
@@ -11,8 +14,10 @@ import json
 
 from langchain_core.language_models import BaseChatModel
 
+from ..cloud.graph import NO_CUTOFF, GraphStore
 from ..cloud.warehouse import MAX_ROWS, VIEW, QueryError, Warehouse
 from .base import NO_ANSWER, Sources, Specialist, day_end, tool
+from .knowledge import register_notes
 
 REGISTER_URL = "https://marknadssok.fi.se/publiceringsklient"
 
@@ -54,8 +59,13 @@ class InsiderSpecialist(Specialist):
         "sum across companies and periods."
     )
 
-    def __init__(self, warehouse: Warehouse, model: BaseChatModel) -> None:
+    def __init__(
+        self, warehouse: Warehouse, model: BaseChatModel, graph: GraphStore | None = None
+    ) -> None:
+        """With a knowledge graph, a query result also says what the register cannot show
+        about the companies the query names (see `register_notes`)."""
         self.warehouse = warehouse
+        self.graph = graph
         self.tools = [
             tool(
                 "query_trades",
@@ -89,13 +99,18 @@ class InsiderSpecialist(Specialist):
         truncated = len(rows) > MAX_ROWS
         rows = rows[:MAX_ROWS]
         listing = "\n".join(json.dumps(row, ensure_ascii=False) for row in rows) or "(no rows)"
+        notes = []
+        if self.graph is not None:
+            notes = register_notes(self.graph, sql, day_end(as_of) or NO_CUTOFF)
         source = sources.add(
             sql,
             title="Query of the insider-trade register",
-            text=f"{sql}\n{listing}",
+            text="\n".join([sql, listing, *notes]),
             url=REGISTER_URL,
         )
         result = {"source": source.id, "rows": rows}
         if truncated:
             result["note"] = f"only the first {MAX_ROWS} rows are shown. Aggregate or filter"
+        if notes:
+            result["from_the_knowledge_graph"] = notes
         return result

@@ -1,7 +1,7 @@
 """Each specialist on its own: the tool loop, the two enforced rules, and its tools."""
 
 from disclosures.agents import REFUSAL, InsiderSpecialist, PressSpecialist, ReportsSpecialist
-from disclosures.agents.base import MAX_STEPS, outcome
+from disclosures.agents.base import MAX_STEPS, Source, check_citations, outcome
 
 from .conftest import ScriptedModel, final, search, tool_call, tool_result
 
@@ -144,3 +144,28 @@ def test_insider_specialist_gets_sql_errors_back(warehouse):
     assert "SELECT" in tool_result(model, call=1)["error"]
     assert "nope" in tool_result(model, call=2)["error"]
     assert not finding.answerable
+
+
+def test_a_marker_in_the_middle_of_an_answer_is_taken_out():
+    sources = [Source(id="R1", kind="reports", title="Q3", text="x", url="")]
+    cases = {
+        "Ingen utdelning hittades.\n\nNO_ANSWER\nPolicyn är 50 % [R1].": (
+            "Ingen utdelning hittades.\n\nPolicyn är 50 % [R1]."
+        ),
+        "Antalet saknas.\n\nNO_ANSWER: Rapporten anger 12 MSEK [R1].": (
+            "Antalet saknas.\n\nRapporten anger 12 MSEK [R1]."
+        ),
+        "**Net sales:** NO_ANSWER. The half year is 12 MSEK [R1].": (
+            "**Net sales:** The half year is 12 MSEK [R1]."
+        ),
+        "- one [R1]\n  - nested stays indented": "- one [R1]\n  - nested stays indented",
+    }
+    for given, shown in cases.items():
+        text, answers, cited = check_citations(given, sources)
+        assert (text, answers, [s.id for s in cited]) == (shown, True, ["R1"])
+    # At the start it is still a refusal, and what follows is passed on without source ids.
+    assert check_citations("NO_ANSWER\nInget om utdelning [R1].", sources) == (
+        "Inget om utdelning.",
+        False,
+        [],
+    )

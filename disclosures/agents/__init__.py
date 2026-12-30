@@ -3,6 +3,7 @@
 base.py         sources, findings, the tool loop and the citation check
 documents.py    press and reports specialists: search an index
 insider.py      insider specialist: writes SQL against the trade register
+knowledge.py    graph specialist: follows the relations in the knowledge graph
 followup.py     rewrites a follow-up question so that it stands on its own
 supervisor.py   plans which specialist gets which task, then reviews what they found
 judge.py        combines their findings into one answer
@@ -15,6 +16,7 @@ from .documents import PressSpecialist, ReportsSpecialist
 from .followup import Turn
 from .graph import Answer, MultiAgent
 from .insider import InsiderSpecialist
+from .knowledge import GraphSpecialist
 from .single import Direct, SingleAgent
 
 __all__ = [
@@ -23,6 +25,7 @@ __all__ = [
     "Answer",
     "Direct",
     "Finding",
+    "GraphSpecialist",
     "InsiderSpecialist",
     "MultiAgent",
     "PressSpecialist",

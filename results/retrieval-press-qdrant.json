@@ -1,0 +1,41 @@
+{
+  "corpus": "press",
+  "split": "dev",
+  "store": "qdrant",
+  "passages": 20132,
+  "rows": [
+    {
+      "mode": "bm25",
+      "questions": 144,
+      "hit@1": 0.674,
+      "hit@3": 0.743,
+      "hit@8": 0.799,
+      "mrr": 0.714,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 5.0
+    },
+    {
+      "mode": "dense",
+      "questions": 144,
+      "hit@1": 0.764,
+      "hit@3": 0.903,
+      "hit@8": 0.979,
+      "mrr": 0.841,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 15.3
+    },
+    {
+      "mode": "hybrid",
+      "questions": 144,
+      "hit@1": 0.757,
+      "hit@3": 0.917,
+      "hit@8": 0.972,
+      "mrr": 0.835,
+      "leaks": 0,
+      "trap_hits": 0,
+      "ms_per_query": 19.4
+    }
+  ]
+}

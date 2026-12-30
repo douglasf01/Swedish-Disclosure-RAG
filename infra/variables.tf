@@ -50,3 +50,47 @@ variable "scheduler_region" {
   type        = string
   default     = "europe-west1"
 }
+
+variable "specialists" {
+  description = "The sources the assistant may read, comma-separated. Add graph for the knowledge graph."
+  type        = string
+  default     = "press,reports,insider"
+}
+
+variable "vector_store" {
+  description = "Where the passages are searched: files (in the service's memory) or qdrant"
+  type        = string
+  default     = "files"
+  validation {
+    condition     = contains(["files", "qdrant"], var.vector_store)
+    error_message = "vector_store must be files or qdrant."
+  }
+}
+
+variable "qdrant_url" {
+  description = "Address of the Qdrant cluster, for vector_store = qdrant"
+  type        = string
+  default     = ""
+}
+
+variable "graph_store" {
+  description = "Where the knowledge graph is queried: files (in the service's memory) or neo4j"
+  type        = string
+  default     = "files"
+  validation {
+    condition     = contains(["files", "neo4j"], var.graph_store)
+    error_message = "graph_store must be files or neo4j."
+  }
+}
+
+variable "neo4j_uri" {
+  description = "Address of the Neo4j database, for graph_store = neo4j, e.g. neo4j+s://xxxx.databases.neo4j.io"
+  type        = string
+  default     = ""
+}
+
+variable "neo4j_user" {
+  description = "User name for the Neo4j database"
+  type        = string
+  default     = "neo4j"
+}

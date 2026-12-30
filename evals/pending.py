@@ -1,6 +1,8 @@
 """Grading by hand: the answers the rules could not settle, out to one file and back.
 
-With JUDGE_PROVIDER=manual the answer evaluation marks such answers "pending".
+With JUDGE_PROVIDER=manual the answer evaluation marks such answers "pending". So does
+evals/screen.py for an answer the rules passed and a judge model questions: its reason is
+in the export's `flag`.
 
     uv run python -m evals.pending export --dir results --out pending.jsonl
     # write one line per answer to grades.jsonl:
@@ -25,6 +27,17 @@ def records(path: Path) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+def save(path: Path, rows: list[dict]) -> None:
+    """Write a results file back, and count its summary again."""
+    with path.open("w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    summary_path = path.with_suffix(".json")
+    summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+    keep = {k: summary[k] for k in ("split", "model", "judge", "run", "minutes") if k in summary}
+    summary_path.write_text(json.dumps(keep | summarise(rows), indent=2))
+
+
 def export(directory: Path, out: Path) -> int:
     n = 0
     with out.open("w", encoding="utf-8") as f:
@@ -39,6 +52,7 @@ def export(directory: Path, out: Path) -> int:
                     "required": [f["fact"] for f in r.get("required", [])],
                     "found_by_rules": r.get("facts"),
                     "expected": r.get("expected", ""),
+                    "flag": r.get("flag", ""),
                     "answer": r["answer"],
                 }
                 f.write(json.dumps(item, ensure_ascii=False) + "\n")
@@ -59,15 +73,7 @@ def apply(grades_file: Path, directory: Path) -> int:
                 touched = True
                 changed += 1
         if touched:
-            with path.open("w", encoding="utf-8") as f:
-                for r in rows:
-                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
-            summary_path = path.with_suffix(".json")
-            summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
-            keep = {
-                k: summary[k] for k in ("split", "model", "judge", "run", "minutes") if k in summary
-            }
-            summary_path.write_text(json.dumps(keep | summarise(rows), indent=2))
+            save(path, rows)
     return changed
 
 
